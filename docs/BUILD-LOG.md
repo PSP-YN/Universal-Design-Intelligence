@@ -307,6 +307,6 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added a fairness protocol covering paired baseline/UDI trials, identical conditions, evidence capture and limits on claims.
 - Added `scripts/udi_benchmark.py` to create runs, validate evidence-backed 0–4 scores, renormalize N/A dimensions, calculate weighted scores, enforce critical-blocker overrides and compare runs from the same case.
 - Added seven unit tests for scoring, N/A handling, missing evidence, invalid scores, dimension mismatch, blocker overrides and repeat-trial metadata.
-- Added source-specific visual craft, research/content, accessibility/frontend and type/grid notes across 15 books, with PDF/EPUB locators and explicit coverage caveats.
+- Added source-specific visual craft, research/content, accessibility/frontend, type/grid, product-discovery, ethics and reliability notes across 21 books (with the existing interaction synthesis covering the other three), with PDF/EPUB locators and explicit coverage caveats.
 - Generated benchmark runs are gitignored because future runs may contain private project artifacts.
 - No model comparison result is claimed: scorecards remain templates until equivalent runs are performed and human-reviewed.

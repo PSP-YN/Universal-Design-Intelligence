@@ -119,6 +119,7 @@ Modes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieve
 - `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` — original evidence-backed design rules, locators, application guidance and validation checks.
 - `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md` — selected source-specific notes with locator and coverage caveats.
 - `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md` and `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md` — selected accessibility, frontend, typography and grid notes with locator caveats.
+- `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md` — product discovery, ethical choice architecture, reliable product state and specialist-source boundaries.
 - `benchmarks/` — repeatable cross-model software design cases, paired baseline/UDI protocol and evidence-backed scoring CLI (`python3 scripts/udi_benchmark.py`).
 - `docs/AI-TOOL-ADAPTERS.md` — handoff guidance for ChatGPT, Codex, Claude Code, Gemini, Cursor, Copilot, Antigravity, Figma AI/Make, v0 and Penpot.
 - `templates/design/` — product brief, UX audit, usability test and design-system specification.

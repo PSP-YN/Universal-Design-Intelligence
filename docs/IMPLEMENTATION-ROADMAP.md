@@ -15,6 +15,7 @@
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
 - [x] Add selected accessibility/frontend notes for A Web for Everyone, Inclusive Design for a Digital World, CSS: The Definitive Guide, Web Performance in Action, Learning React and HTML & CSS QuickStart Guide
 - [x] Add typography/grid notes for The Elements of Typographic Style and Making and Breaking the Grid
+- [x] Add product discovery, ethical choice-architecture and reliability notes for Designing User Interfaces, The Mom Test, Nudge, Designing Data-Intensive Applications and Thinking with Types; maintain the distinction between UI sources and specialist engineering sources
 - [ ] Cross-check book-derived rules against current primary documentation
 
 ## Stage 1 — Software/frontend foundation (active)
