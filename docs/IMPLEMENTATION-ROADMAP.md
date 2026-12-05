@@ -21,7 +21,8 @@
 - [x] Cross-check accessibility-related book-derived rules against current WCAG 2.2 primary documentation; record AA/AAA distinctions and testable implementation checks in the research addendum
 - [x] Cross-check React 19.3, Next.js 16.5 and Core Web Vitals against current official documentation; record project-version alignment and remaining verification gaps
 - [x] Cross-check modern CSS layout, cascade, logical properties and preference media features against current MDN documentation
-- [x] Automated functional, responsive, axe and screenshot checks across Chromium, Firefox and WebKit; current CSS cross-check is included\n- [ ] Verify CSS features on physical devices and assistive technologies; automated browser coverage does not replace real-device testing
+- [x] Automated functional, responsive, axe and screenshot checks across Chromium, Firefox and WebKit; current CSS cross-check is included
+- [ ] Verify CSS features on physical devices and assistive technologies; automated browser coverage does not replace real-device testing
 
 ## Stage 1 — Software/frontend foundation (active)
 - [x] Operating model, quality gates and agent contract
@@ -46,7 +47,8 @@
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
-- [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.\n- [ ] Expand visual baselines to additional component states, themes and responsive breakpoints.
+- [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
+- [ ] Expand visual baselines to additional component states, themes and responsive breakpoints.
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [ ] Publish versioned packages or define a stable local workspace distribution model
 - [ ] Manual keyboard-only, screen-reader and user task evaluation
@@ -140,7 +142,8 @@
 - [x] Controlled server-driven filtering, sorting and pagination modes.
 - [x] URL-synchronized query, sort, page and page-size state with refresh and browser history restoration.
 - [ ] Per-column filters and server selection across pages.
-- [x] Automated cross-browser interaction tests in Chromium, Firefox and WebKit.\n- [ ] Manual screen-reader validation.
+- [x] Automated cross-browser interaction tests in Chromium, Firefox and WebKit.
+- [ ] Manual screen-reader validation.
 
 
 ### Advanced form lifecycle — implemented
@@ -212,7 +215,8 @@
 - [x] Static workspace routes for Overview, Projects, Analytics, Team and Settings.
 - [x] Mobile overflow, active navigation, focus restoration, route behavior and axe checks.
 - [ ] Authentication, authorization, role-aware navigation, notifications, real backend integration and command-palette wiring remain application-level work.
-- [x] Automated cross-browser functional, responsive and axe testing in Chromium, Firefox and WebKit.\n- [ ] Manual screen-reader and touch testing remains required.
+- [x] Automated cross-browser functional, responsive and axe testing in Chromium, Firefox and WebKit.
+- [ ] Manual screen-reader and touch testing remains required.
 
 
 ### Visual regression and responsive QA — initial baseline
@@ -236,7 +240,8 @@
 - [x] Responsive overflow checks at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels.
 - [x] Automated axe checks for workspace, high-contrast dark settings and mobile navigation dialog.
 - [x] Keyboard-scrollable wide-table region with a visible small-screen scroll hint.
-- [x] Add Firefox/WebKit screenshot coverage for representative desktop/mobile states.\n- [ ] Add physical-device screenshot matrix and human visual review.
+- [x] Add Firefox/WebKit screenshot coverage for representative desktop/mobile states.
+- [ ] Add physical-device screenshot matrix and human visual review.
 - [ ] Manual screen-reader, zoom/reflow, touch-target and real-user usability testing.
 
 
@@ -301,7 +306,8 @@
 - [x] Use browser audit findings to fix and regression-test a component-lab overflow and mobile accessible-name defect.
 - [x] Verify packed `@udi/react` in an isolated consumer project, including ESM exports, TypeScript declarations and CSS imports.
 - [x] Verify title, author and publication year for all 24 books; record the two externally verified sources and unresolved exact editions.
-- [x] Ensure all 24 books are represented in the operational principles catalogue and a selected source/domain synthesis; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md.\n- [x] Add selected chapter-level synthesis for Observing the User Experience, Designing User Interfaces, CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide, with source locators and version caveats.
+- [x] Ensure all 24 books are represented in the operational principles catalogue and a selected source/domain synthesis; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md.
+- [x] Add selected chapter-level synthesis for Observing the User Experience, Designing User Interfaces, CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide, with source locators and version caveats.
 - [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
 - [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
 - [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
@@ -322,5 +328,6 @@
 - [ ] Conduct moderated/unmoderated task-based usability sessions with real target users; record consent, evidence and limitations.
 - [ ] Connect an explicitly selected Figma file and validate an actual Tokens Studio/Figma Variables round-trip.
 - [ ] Run paired baseline/UDI trials in at least two real AI tools, with identical prompts, project snapshots and human-reviewed scorecards.
-- [x] Locate external bibliographic records for Refactoring UI (2019) and The Mom Test (2013, ISBN 9781492180746).\n- [ ] Confirm whether the local extracted files match those exact records; their supplied front matter remains unavailable.
+- [x] Locate external bibliographic records for Refactoring UI (2019) and The Mom Test (2013, ISBN 9781492180746).
+- [ ] Confirm whether the local extracted files match those exact records; their supplied front matter remains unavailable.
 - [ ] Continue deeper chapter-by-chapter source synthesis where a concrete task requires it; current 24-book coverage is selected, not exhaustive.
