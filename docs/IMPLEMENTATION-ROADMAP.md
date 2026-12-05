@@ -80,6 +80,17 @@
 - [ ] Run paired baseline/UDI trials on at least two models; collect human-reviewed results before making comparative claims
 
 
+### Cross-model design benchmark — implemented foundation
+- [x] Add three standardized software design/implementation cases and a shared scoring rubric.
+- [x] Generate byte-identical task prompts for baseline and UDI-assisted conditions.
+- [x] Generate the private UDI context pack only for assisted runs; store SHA-256 fingerprint and UDI revision.
+- [x] Add strict evidence-backed dimension scores, acceptance-test completion, confidence and N/A validation.
+- [x] Enforce paired case/model/tool/revision/project/environment/trial metadata before comparison.
+- [x] Add paired score deltas and multi-trial median/range aggregation.
+- [x] Keep generated runs and context packs gitignored.
+- [ ] Execute and human-review paired trials with at least two real AI tools; no comparative performance claim until this is done.
+
+
 ### Navigation primitives — completed
 
 - [x] Breadcrumb navigation with a labelled landmark, ordered list, and current-page semantics.
