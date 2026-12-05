@@ -109,3 +109,29 @@ FormErrorSummary accepts `{ fieldId, label, message }` errors, renders only when
 ## Status
 
 Version 0.1.0. Starter primitives and a small async query client. Application-level tests, browser verification, accessibility review, visual regression and security review are required before being called stable.
+
+
+## CommandPalette
+
+CommandPalette is a controlled, searchable action launcher built on the native modal `<dialog>` element. Supply `open`, `onOpenChange`, and a list of commands with stable `id`, `label`, and `onSelect` fields. Optional `description`, `keywords`, `group`, and `disabled` fields refine discovery and behavior.
+
+- Ctrl+K / ⌘K opens the palette by default; set `enableGlobalShortcut={false}` to disable the global listener.
+- Arrow Up/Down wraps through results; Home/End jump to the first/last result; Enter selects an enabled command; Escape closes.
+- Search matches label, description and keywords; results are ranked with label matches first and grouped by their declared group.
+- The input exposes combobox/listbox semantics and active-descendant state. Native modal behavior provides focus containment and focus restoration.
+- Disabled commands remain discoverable but cannot execute.
+- This component does not implement routing, permissions, authorization or command execution; the application owns those responsibilities.
+
+Example:
+
+```tsx
+const [open, setOpen] = useState(false);
+<CommandPalette
+  open={open}
+  onOpenChange={setOpen}
+  commands={[
+    { id: "new", label: "Create project", group: "Workspace", onSelect: createProject },
+    { id: "settings", label: "Open settings", keywords: ["preferences"], onSelect: openSettings },
+  ]}
+/>
+```

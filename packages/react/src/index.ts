@@ -17,3 +17,4 @@ export * from "./Pagination.js";
 export * from "./DropdownMenu.js";
 export * from "./FormErrorSummary.js";
 export * from "./QueryClient.js";
+export * from "./CommandPalette.js";

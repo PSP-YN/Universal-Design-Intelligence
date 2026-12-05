@@ -144,3 +144,14 @@
 - [x] Add a browser-level hook integration example and verify loading, refetch and query-key changes with a simulated provider.
 - [ ] Add request lifecycle tests in a dedicated React renderer and integration test with a live backend.
 - [ ] Add URL query-state synchronization, mutation helpers and optional persistence only after use cases are validated.
+
+
+### Command palette — implemented
+
+- [x] Controlled native modal command palette with focus management.
+- [x] Ctrl/⌘+K shortcut with opt-out.
+- [x] Search across labels, descriptions and keywords with ranked results.
+- [x] Grouped results, disabled actions, empty state and active-descendant semantics.
+- [x] Arrow Up/Down, Home/End, Enter and Escape keyboard behavior.
+- [x] Component lab example and browser tests for shortcut, selection, disabled action, empty state and backdrop dismissal.
+- [ ] Manual screen-reader evaluation and mobile touch review remain open.

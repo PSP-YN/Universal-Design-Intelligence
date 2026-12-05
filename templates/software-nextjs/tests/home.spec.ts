@@ -290,3 +290,47 @@ test("async query hook loads, retains cached data during refetch and switches qu
   await expect(page.getByText("Loading simulated service data…")).toBeVisible();
   await expect(page.getByText("Design intelligence API")).toBeVisible();
 });
+
+test("command palette opens with shortcut, filters grouped commands and executes with Enter", async ({ page }) => {
+  await page.goto("/components");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "Command menu" });
+  await expect(dialog).toBeVisible();
+  const search = dialog.getByRole("combobox", { name: "Command menu" });
+  await expect(search).toBeFocused();
+  await search.fill("settings");
+  const option = dialog.getByRole("option", { name: /Open settings/ });
+  await expect(option).toBeVisible();
+  await expect(dialog.getByRole("option")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Settings selected" })).toBeVisible();
+});
+
+test("command palette supports arrow navigation, disabled commands and Escape", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  const dialog = page.getByRole("dialog", { name: "Command menu" });
+  const search = dialog.getByRole("combobox", { name: "Command menu" });
+  await expect(dialog.getByRole("option")).toHaveCount(5);
+  await expect(search).toHaveAttribute("aria-activedescendant", /udi-command/);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("End");
+  const disabled = dialog.getByRole("option", { name: /Export audit archive/ });
+  await expect(disabled).toHaveAttribute("aria-disabled", "true");
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "Open command palette" })).toBeFocused();
+});
+
+test("command palette reports empty search results and closes on backdrop click", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  const dialog = page.getByRole("dialog", { name: "Command menu" });
+  await dialog.getByRole("combobox", { name: "Command menu" }).fill("no-such-action");
+  await expect(dialog.getByRole("status")).toHaveText("No matching commands.");
+  await page.mouse.click(0, 0);
+  await expect(dialog).not.toBeVisible();
+});

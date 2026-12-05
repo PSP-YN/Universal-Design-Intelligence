@@ -146,3 +146,10 @@ Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertion
 ### GitHub CI workspace-order correction
 
 The first GitHub Actions run passed the React-library job but failed the Next.js job because the starter consumes the React package through a local file dependency and its compiled dist output is intentionally gitignored. The local developer environment had already built dist, which masked the missing CI prerequisite. Updated the starter CI job to install and build the React package before installing and checking the Next.js starter. This keeps generated build output out of Git while making the workflow reproducible from a clean checkout.
+
+
+## 2026-12-05 — Command palette component
+
+Added a reusable controlled CommandPalette component to @udi/react. It uses the native modal dialog, supports Ctrl/⌘+K, grouped command search with ranked matching, description/keyword matching, disabled actions, empty results, active-descendant semantics and Arrow/Home/End/Enter/Escape keyboard controls. Added semantic styling, a component-lab demonstration and Playwright browser coverage.
+
+The initial backdrop test clicked the dialog surface rather than the actual backdrop and failed; the test was corrected to click outside the modal at the viewport edge, then passed. This was a test-target issue, not a component behavior defect.
