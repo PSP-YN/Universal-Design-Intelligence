@@ -395,3 +395,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Updated benchmark tests for note-section enforcement and failure cleanup.
 - Real local smoke run for the SaaS dashboard case confirmed selected synthesis notes, private-book evidence, matching SHA-256 scorecard fingerprint, `--no-profile` behavior and Git ignore coverage; the temporary trial-99 artifact was removed after verification.
 - Python suite passed 41/41 after the changes.
+
+
+## 2026-12-06 — Current CSS specification and accessibility cross-check
+
+- Added current MDN cross-checks for Grid subgrid, container queries, logical properties, cascade layers, native CSS nesting, feature queries, reduced motion, color preferences and forced-colors behavior.
+- Recorded progressive-enhancement and real-browser validation guidance; did not infer full support for every advanced query type from basic container-query support.
+- Updated task routing so CSS/container-query/subgrid tasks receive the current CSS note, and updated source register and roadmap.
+- Modern CSS compatibility remains subject to Firefox/WebKit and target-device verification.

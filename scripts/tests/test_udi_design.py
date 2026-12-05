@@ -38,6 +38,11 @@ class UdiDesignTests(unittest.TestCase):
         self.assertLessEqual(len(notes), udi.NOTE_FILE_LIMIT)
         self.assertLessEqual(sum(len(content) for _, content in notes), udi.NOTE_CHAR_BUDGET)
 
+    def test_css_tasks_select_current_css_standards(self):
+        topics = udi.selected_topics("CSS container queries and logical properties", "design")
+        notes = udi.select_research_notes("CSS container queries and logical properties", topics, "design")
+        self.assertIn(udi.CURRENT_CSS_NOTE, [name for name, _ in notes])
+
     def test_typography_and_grid_tasks_select_type_grid_notes(self):
         topics = udi.selected_topics("responsive typography and grid system", "design")
         notes = udi.select_research_notes("responsive typography and grid system", topics, "design")

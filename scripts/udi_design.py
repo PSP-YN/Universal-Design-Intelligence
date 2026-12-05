@@ -46,6 +46,7 @@ RESEARCH_NOTE_FILES = {
 }
 CURRENT_ACCESSIBILITY_NOTE = "RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md"
 CURRENT_FRONTEND_NOTE = "CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md"
+CURRENT_CSS_NOTE = "CURRENT-CSS-STANDARDS-CROSSCHECK.md"
 NOTE_CHAR_BUDGET = 20000
 NOTE_FILE_LIMIT = 3
 
@@ -187,6 +188,8 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
     for topic in ordered_topics:
         if topic == "accessibility" and any(term in text for term in ("wcag", "focus not obscured", "target size", "keyboard accessibility")):
             name = CURRENT_ACCESSIBILITY_NOTE
+        elif topic == "frontend" and any(term in text for term in ("css", "container query", "subgrid", "cascade layers", "logical properties", "forced colors")):
+            name = CURRENT_CSS_NOTE
         elif topic == "frontend" and any(term in text for term in ("react", "next.js", "nextjs", "web vitals", "performance")):
             name = CURRENT_FRONTEND_NOTE
         elif topic == "visual" and any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):

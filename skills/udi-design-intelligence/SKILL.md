@@ -11,7 +11,7 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 
 1. Read `AGENTS.md`.
 2. Read `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md` and `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`.
-3. For source-specific synthesis, consult the visual craft, research/content, accessibility/frontend, interaction, type/grid, Refactoring UI and current-framework notes in `research/notes/`; preserve their locator and edition caveats. The context generator injects up to three relevant synthesis notes within a bounded character budget; open the full note when the task needs deeper coverage.
+3. For source-specific synthesis, consult the visual craft, research/content, accessibility/frontend, interaction, type/grid, Refactoring UI, current CSS and current-framework notes in `research/notes/`; preserve their locator and edition caveats. The context generator injects up to three relevant synthesis notes within a bounded character budget; open the full note when the task needs deeper coverage.
 4. For comparing AI outputs, use `benchmarks/PROTOCOL.md`, `benchmarks/cases.json` and `scripts/udi_benchmark.py`. Never claim a model wins without equivalent trials and human-reviewed evidence.
 5. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
 6. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.
