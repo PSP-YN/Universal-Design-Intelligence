@@ -337,6 +337,7 @@ The design-context generator now also includes a gitignored owner-specific desig
 
 ## 2026-12-06 — Source metadata verification
 
-- Verified bibliographic metadata directly from PDF title/copyright pages and EPUB package/title/copyright metadata for 11 sources: A Web for Everyone; Designing User Interfaces; CSS: The Definitive Guide; Learning React; Web Performance in Action; Content Design; Observing the User Experience; Mapping Experiences; Making and Breaking the Grid; Lean UX; HTML & CSS QuickStart Guide.
+- Verified bibliographic metadata directly from PDF title/copyright pages and EPUB package/title/copyright metadata for 22 of the 24 sources: A Web for Everyone; Don’t Make Me Think; Designing User Interfaces; CSS: The Definitive Guide; Learning React; Web Performance in Action; Content Design; Observing the User Experience; Mapping Experiences; Making and Breaking the Grid; Lean UX; HTML & CSS QuickStart Guide; About Face; Nudge; Grid Systems in Graphic Design; Thinking with Type; The Elements of Typographic Style; Strategic Writing for UX; Thinking with Types; The Design of Everyday Things; Designing Data-Intensive Applications; Inclusive Design for a Digital World.
 - Corrected Content Design attribution to Sarah Richards (Kristina Halvorson contributes a foreword, not co-authorship).
 - Confirmed Mapping Experiences is the third edition (July 2026), not an unspecified edition; confirmed other available edition statements and ISBNs.
+- Explicitly marked Refactoring UI and The Mom Test as having incomplete publication/edition metadata in the supplied extracted files rather than guessing; 22/24 source metadata records are now verified.
