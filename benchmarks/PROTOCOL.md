@@ -13,9 +13,9 @@ Compare AI-assisted design and implementation workflows on the same tasks. This 
 5. If testing UDI's value, run paired trials: baseline (no UDI pack) and UDI-assisted (same brief plus generated pack). Do not mix these results.
 6. Keep model outputs, prompts, screenshots, test logs and reviewer notes with the run. Remove credentials and private data.
 7. Run the same automated checks and acceptance tests. A passing build does not prove good UX; a screenshot does not prove functionality or accessibility.
-8. Score each dimension 0–4 using the rubric. Every non-N/A score needs evidence. A reviewer should score without being told which model produced the artifact when practical.
+8. Score each dimension 0–4 using the rubric. Every scored dimension needs evidence; N/A needs a reason. Every acceptance test must be marked pass, fail or not-applicable with evidence; `not-run` scorecards cannot be finalized. A reviewer should score without being told which model produced the artifact when practical.
 9. Record critical blockers separately. A blocker overrides the numeric score; do not hide it inside an average.
-10. Repeat trials before making broad claims. Report median/range and sample size; never generalize from one run.
+10. Compare only a paired baseline and UDI-assisted run with the same model/version, case and trial number. The CLI recalculates scores from source scorecards. Repeat trials before making broad claims. Use the CLI `aggregate` command to calculate median/range and paired score differences across matching trial numbers. Report sample size and conditions; never generalize from one run.
 
 ## Standard instruction to each AI
 

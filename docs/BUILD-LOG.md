@@ -310,3 +310,15 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added source-specific visual craft, research/content, accessibility/frontend, type/grid, product-discovery, ethics and reliability notes across 21 books (with the existing interaction synthesis covering the other three), with PDF/EPUB locators and explicit coverage caveats.
 - Generated benchmark runs are gitignored because future runs may contain private project artifacts.
 - No model comparison result is claimed: scorecards remain templates until equivalent runs are performed and human-reviewed.
+
+
+## 2026-12-06 — Benchmark validation hardening
+
+- Prevented scoring while any acceptance test remains `not-run`; every acceptance test now requires pass/fail/not-applicable, evidence and a reason for not-applicable.
+- Added confidence validation and stricter critical-blocker descriptions.
+- Restricted comparisons to a single paired baseline/UDI run with the same model/version, benchmark case and trial number.
+- Comparison now recalculates both scores from source scorecards instead of trusting stale embedded results and reports the paired score delta.
+- Added tests for unrun acceptance tests, missing acceptance evidence, N/A reasons, unpaired conditions, trial mismatch and stale-score recalculation.
+
+- Added paired multi-trial aggregation with strict matching of trial numbers, case, model/version and baseline/UDI condition; reports medians, ranges and paired-delta distribution.
+- Added aggregation tests for correct summaries and mismatched trial rejection.

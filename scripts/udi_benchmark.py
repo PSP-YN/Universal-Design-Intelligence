@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from datetime import date
+from statistics import median
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +96,8 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
         value = item.get("score")
         if value is None:
             raise ValueError(f"{key}: score is missing (use 0–4 or N/A)")
+        if item.get("confidence") not in {"low", "medium", "high"}:
+            raise ValueError(f"{key}: confidence must be low, medium or high")
         if value == "N/A":
             if not str(item.get("na_reason", "")).strip():
                 raise ValueError(f"{key}: N/A requires na_reason")
@@ -109,9 +112,24 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
     if active_weight == 0:
         raise ValueError("At least one dimension must be scored")
     score = round(weighted / active_weight * 100, 1)
+    acceptance = card.get("acceptance_tests")
+    if not isinstance(acceptance, list) or not acceptance:
+        raise ValueError("acceptance_tests must be a non-empty list")
+    for index, item in enumerate(acceptance, start=1):
+        if not isinstance(item, dict):
+            raise ValueError(f"acceptance test {index} must be an object")
+        if item.get("result") not in {"pass", "fail", "not-applicable"}:
+            raise ValueError(f"acceptance test {index}: result must be pass, fail or not-applicable; not-run is not scoreable")
+        if not str(item.get("evidence", "")).strip():
+            raise ValueError(f"acceptance test {index}: evidence is required")
+        if item.get("result") == "not-applicable" and not str(item.get("reason", "")).strip():
+            raise ValueError(f"acceptance test {index}: not-applicable requires reason")
+
+    if not isinstance(card.get("udi_assisted"), bool):
+        raise ValueError("udi_assisted must be true or false")
     blockers = card.get("critical_blockers", [])
-    if not isinstance(blockers, list):
-        raise ValueError("critical_blockers must be a list")
+    if not isinstance(blockers, list) or any(not isinstance(item, str) or not item.strip() for item in blockers):
+        raise ValueError("critical_blockers must be a list of non-empty descriptions")
     if blockers:
         status = "BLOCKED"
     elif score >= 90:
@@ -173,18 +191,85 @@ def score_run(path: Path) -> dict[str, Any]:
 
 
 def compare_runs(paths: list[Path]) -> None:
+    if len(paths) != 2:
+        raise ValueError("Compare exactly one baseline run with one UDI-assisted run")
     rows = []
     for path in paths:
         card_path = path / "scorecard.json" if path.is_dir() else path
         card = json.loads(card_path.read_text(encoding="utf-8"))
-        result = card.get("result") or calculate(card)
-        rows.append((card.get("model", "unknown"), card.get("case_id", ""), card.get("udi_assisted"), result))
-    if len({row[1] for row in rows}) > 1:
+        result = calculate(card)
+        rows.append((card.get("model", "unknown"), card.get("case_id", ""), card.get("udi_assisted"), card.get("trial", 1), result))
+    if rows[0][1] != rows[1][1]:
         raise ValueError("Compare runs from the same benchmark case only")
-    print("| Model | UDI-assisted | Score | Status |")
-    print("|---|---:|---:|---|")
-    for model, _, assisted, result in rows:
-        print(f"| {model} | {assisted} | {result['score_out_of_100']:.1f} | {result['status']} |")
+    if rows[0][0].strip().casefold() != rows[1][0].strip().casefold():
+        raise ValueError("Paired runs must use the same model name/version")
+    if rows[0][3] != rows[1][3]:
+        raise ValueError("Paired runs must use the same trial number")
+    if {rows[0][2], rows[1][2]} != {False, True}:
+        raise ValueError("Pair must contain exactly one baseline and one UDI-assisted run")
+    print("| Condition | Score | Status |")
+    print("|---|---:|---|")
+    for model, _, assisted, trial, result in rows:
+        condition = "UDI-assisted" if assisted else "Baseline"
+        print(f"| {condition} | {result['score_out_of_100']:.1f} | {result['status']} |")
+    delta = rows[1][4]["score_out_of_100"] - rows[0][4]["score_out_of_100"] if rows[0][2] is False else rows[0][4]["score_out_of_100"] - rows[1][4]["score_out_of_100"]
+    print(f"\nPaired score difference (UDI minus baseline): {delta:+.1f} points; model: {rows[0][0]}; trial: {rows[0][3]}")
+    print("This is one human-reviewed pair, not a general model-performance claim.")
+
+
+
+def aggregate_runs(baseline_paths: list[Path], udi_paths: list[Path]) -> dict[str, Any]:
+    if not baseline_paths or len(baseline_paths) != len(udi_paths):
+        raise ValueError("Provide equal non-zero numbers of baseline and UDI-assisted runs")
+
+    def load_group(paths: list[Path], expected_assisted: bool) -> dict[int, tuple[dict[str, Any], dict[str, Any]]]:
+        group: dict[int, tuple[dict[str, Any], dict[str, Any]]] = {}
+        for path in paths:
+            card_path = path / "scorecard.json" if path.is_dir() else path
+            card = json.loads(card_path.read_text(encoding="utf-8"))
+            if card.get("udi_assisted") is not expected_assisted:
+                condition = "UDI-assisted" if expected_assisted else "baseline"
+                raise ValueError(f"{card_path}: expected a {condition} run")
+            result = calculate(card)
+            trial = card.get("trial", 1)
+            if isinstance(trial, bool) or not isinstance(trial, int) or trial < 1:
+                raise ValueError(f"{card_path}: invalid trial number")
+            if trial in group:
+                raise ValueError(f"Duplicate trial number {trial} in comparison group")
+            group[trial] = (card, result)
+        return group
+
+    baseline = load_group(baseline_paths, False)
+    assisted = load_group(udi_paths, True)
+    if set(baseline) != set(assisted):
+        raise ValueError("Baseline and UDI-assisted groups must contain the same trial numbers")
+    all_cards = [entry[0] for group in (baseline, assisted) for entry in group.values()]
+    cases = {card.get("case_id") for card in all_cards}
+    models = {str(card.get("model", "")).strip().casefold() for card in all_cards}
+    if len(cases) != 1:
+        raise ValueError("All aggregate runs must use the same benchmark case")
+    if len(models) != 1 or not next(iter(models)):
+        raise ValueError("All aggregate runs must use the same model name/version")
+
+    trials = sorted(baseline)
+    baseline_scores = [baseline[t][1]["score_out_of_100"] for t in trials]
+    udi_scores = [assisted[t][1]["score_out_of_100"] for t in trials]
+    deltas = [assisted[t][1]["score_out_of_100"] - baseline[t][1]["score_out_of_100"] for t in trials]
+    summary = {
+        "case_id": next(iter(cases)),
+        "model": all_cards[0].get("model"),
+        "trial_count": len(trials),
+        "trial_numbers": trials,
+        "baseline_median": median(baseline_scores),
+        "baseline_range": [min(baseline_scores), max(baseline_scores)],
+        "udi_median": median(udi_scores),
+        "udi_range": [min(udi_scores), max(udi_scores)],
+        "paired_delta_median": median(deltas),
+        "paired_delta_range": [min(deltas), max(deltas)],
+        "interpretation": "Descriptive human-evaluated results for these paired trials only; not a universal model claim.",
+    }
+    print(json.dumps(summary, indent=2))
+    return summary
 
 
 def main() -> int:
@@ -201,14 +286,19 @@ def main() -> int:
     score.add_argument("path", type=Path)
     compare = sub.add_parser("compare", help="Compare scored runs from the same case")
     compare.add_argument("paths", nargs="+", type=Path)
+    aggregate = sub.add_parser("aggregate", help="Summarize repeated paired baseline/UDI trials")
+    aggregate.add_argument("--baseline", nargs="+", required=True, type=Path)
+    aggregate.add_argument("--udi", nargs="+", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.command == "new":
             create_run(args.case, args.model, args.udi, args.trial)
         elif args.command == "score":
             score_run(args.path)
-        else:
+        elif args.command == "compare":
             compare_runs(args.paths)
+        else:
+            aggregate_runs(args.baseline, args.udi)
     except (ValueError, FileExistsError, OSError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

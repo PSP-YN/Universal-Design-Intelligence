@@ -21,6 +21,11 @@ Use `--trial 2`, `--trial 3`, etc. for independent repetitions; each trial recei
 ```bash
 python3 scripts/udi_benchmark.py score benchmarks/runs/<run-id>
 python3 scripts/udi_benchmark.py compare benchmarks/runs/<baseline-run> benchmarks/runs/<udi-run>
+
+# After creating and evaluating matching trial 1, 2, 3, ... runs:
+python3 scripts/udi_benchmark.py aggregate \
+  --baseline benchmarks/runs/<baseline-1> benchmarks/runs/<baseline-2> benchmarks/runs/<baseline-3> \
+  --udi benchmarks/runs/<udi-1> benchmarks/runs/<udi-2> benchmarks/runs/<udi-3>
 ```
 
-The scoring tool rejects missing evidence, invalid scores and unexplained N/A dimensions. A critical blocker overrides the score. Compare only the same case and report the sample size and conditions.
+The scoring tool rejects missing evidence, invalid scores, unexplained N/A dimensions and acceptance tests left `not-run`. Every acceptance test needs a pass/fail/not-applicable result and evidence; N/A also needs a reason. Comparison requires exactly one baseline and one UDI-assisted run with the same case, model/version and trial number. It recalculates both scores from the scorecards rather than trusting stored results, then reports the paired difference. A critical blocker overrides the score. The `aggregate` command requires matching trial numbers, the same case and model/version; it reports median scores, ranges and paired-delta median/range. Aggregate repeated paired trials separately and report sample size and conditions; do not generalize from one pair.
