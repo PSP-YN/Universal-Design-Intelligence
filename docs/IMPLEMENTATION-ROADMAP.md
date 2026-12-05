@@ -27,7 +27,10 @@
 - [x] Expand React component set (dialogs, tabs, tables, alerts, loading feedback, native form fields, progress)
 - [x] Add action menu and pagination primitives with keyboard/browser coverage
 - [ ] Add comboboxes, select/listbox, date/time inputs and advanced data-grid interactions
-- [ ] Add visual regression baselines and multi-browser/device matrix
+- [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
+- [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
+- [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
+- [ ] Expand visual baselines across component states, themes and browser engines; add a multi-browser/device matrix.
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [ ] Publish versioned packages or define a stable local workspace distribution model
 - [ ] Manual keyboard, screen-reader and user task evaluation
@@ -181,3 +184,27 @@
 - [x] Mobile overflow, active navigation, focus restoration, route behavior and axe checks.
 - [ ] Authentication, authorization, role-aware navigation, notifications, real backend integration and command-palette wiring remain application-level work.
 - [ ] Manual screen-reader, touch and cross-browser testing remains required.
+
+
+### Visual regression and responsive QA — initial baseline
+
+- [x] Playwright screenshot baseline for the full enterprise workspace at 1440px desktop width.
+- [x] Playwright screenshot baseline for the open mobile navigation drawer at 390px.
+- [x] Stable screenshot preparation disables motion and caret rendering and waits for document fonts.
+- [x] Seven viewport widths (320, 360, 390, 768, 1024, 1280, 1440) checked for document/body horizontal overflow.
+- [x] Automated axe scans for dark high-contrast workspace settings and the open mobile navigation dialog.
+- [ ] Add baselines for light/dark/high-contrast component states and common form/table/dialog states.
+- [ ] Validate screenshot tolerances on GitHub-hosted Ubuntu and add Firefox/WebKit coverage.
+- [ ] Manual visual review at 200%/400% zoom, touch and real-device testing.
+
+
+### Design quality gates — implemented (initial coverage)
+
+- [x] WCAG contrast audit for 28 semantic text, action, status, badge and focus pairs across light, dark and high-contrast themes.
+- [x] Contrast audit runs in GitHub Actions and fails the build when thresholds are not met.
+- [x] Playwright screenshot baselines for landing desktop, workspace desktop/mobile and mobile navigation drawer.
+- [x] Responsive overflow checks at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels.
+- [x] Automated axe checks for workspace, high-contrast dark settings and mobile navigation dialog.
+- [x] Keyboard-scrollable wide-table region with a visible small-screen scroll hint.
+- [ ] Add Firefox/WebKit and real-device screenshot matrix; evaluate visual changes with human review.
+- [ ] Manual screen-reader, zoom/reflow, touch-target and real-user usability testing.

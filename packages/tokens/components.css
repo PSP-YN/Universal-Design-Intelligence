@@ -219,3 +219,9 @@
 .udi-dashboard__section-placeholder h3 { margin: 12px 0 0; }
 @media (max-width: 1120px) { .udi-dashboard__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.udi-dashboard__primary-grid { grid-template-columns: minmax(0, 1fr); }.udi-dashboard__activity-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .udi-dashboard__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }.udi-dashboard__metric { gap: 9px; padding: 14px; }.udi-dashboard__metric-label { font-size: .74rem; }.udi-dashboard__metric-note { font-size: .68rem; }.udi-dashboard__bottom-grid { grid-template-columns: minmax(0, 1fr); }.udi-dashboard__projects, .udi-dashboard__activity, .udi-dashboard__bottom-grid > .udi-card { padding: 15px; }.udi-dashboard__section-head { flex-direction: column; }.udi-dashboard__activity-list { grid-template-columns: minmax(0, 1fr); }.udi-dashboard__quick-action .udi-cluster { width: 100%; }.udi-dashboard__quick-action .udi-button { flex: 1 1 auto; } }
+
+
+/* Keep wide data tables readable on small screens and keyboard-scrollable. */
+.udi-table-wrap:focus-visible { outline: 3px solid var(--udi-color-focus, #8b4b22); outline-offset: 3px; }
+.udi-table__scroll-hint { display: none; }
+@media (max-width: 640px) { .udi-table { min-width: 36rem; } .udi-table-wrap { overscroll-behavior-inline: contain; scrollbar-width: thin; } .udi-table__scroll-hint { display: block; margin: 0; padding: 7px 12px; border-block-end: 1px solid var(--udi-color-border); color: var(--udi-color-text-muted); font-size: .72rem; } }

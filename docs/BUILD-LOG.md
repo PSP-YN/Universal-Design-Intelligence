@@ -180,3 +180,21 @@ Added the reusable router-agnostic `AppShell` component. It provides a persisten
 Added a dashboard example at `/workspace` with responsive KPI cards, sortable project records, team activity, weekly priorities and clear sample-data disclosure. Added static starter routes for Projects, Analytics, Team and Settings; these are labelled as starter patterns and do not pretend to be connected business systems. Added the workspace route to the sitemap. `DataTable` now declares its client-component boundary so it can be consumed safely inside client dashboard modules.
 
 Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed. Next.js typecheck and ESLint passed. All 40 Playwright Chromium tests passed, including desktop dashboard, section routing, mobile drawer/focus restoration, navigation activation, responsive overflow and axe scan. The optimized production build passed and generated the workspace overview plus four static section routes. Manual screen-reader and cross-browser testing remains required.
+
+
+## 2026-12-05 — Visual regression and responsive QA baseline
+
+Added Playwright screenshot baselines for the full enterprise workspace at 1440×1000 and the open mobile navigation drawer at 390×844. Screenshot setup forces light color scheme, reduced motion, disabled transitions/animations, hidden caret and waits for document fonts. The snapshots are versioned under `templates/software-nextjs/tests/visual.spec.ts-snapshots/`; unexpected visual changes fail CI and require intentional snapshot updates/review.
+
+Added layout QA across 320, 360, 390, 768, 1024, 1280 and 1440 CSS-pixel widths. Wide data tables retain readable column widths on mobile, expose a visible horizontal-scroll hint, and can be scrolled with Arrow Left/Right when their labelled region has focus. Added axe scans for the dark high-contrast workspace settings surface and the open mobile navigation dialog. Existing dashboard axe scan remains in the main browser suite.
+
+Local verification: all 7 visual/layout/accessibility tests passed; the full 48-test Chromium suite passed with four workers. React package build and tests, TypeScript, ESLint, package dry-run and optimized Next.js production build passed. The 28-pair contrast audit passed locally. Visual baselines are Linux Chromium-specific; cross-engine baselines and verification on GitHub-hosted Ubuntu are still required. Screenshot diffs are regression signals, not a substitute for human visual inspection or assistive-technology testing.
+
+
+## 2026-12-05 — Design quality gates and visual regression
+
+Added `scripts/validate_design_tokens.py`, a dependency-free WCAG contrast audit for 28 semantic text/action/status pairs, focus indicators, high-contrast theme pairs and light/dark badge pairs. Thresholds are 4.5:1 for normal text and 3:1 for focus indicators. The audit is now a required GitHub Actions step. Current audited pairs all pass; this does not imply every arbitrary product color combination is accessible.
+
+Added screenshot baselines for the landing page and workspace dashboard across desktop/mobile, including the mobile navigation drawer. Added layout-quality checks at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels, axe scans for dark high-contrast settings and the mobile drawer, and keyboard horizontal-scroll verification for wide data tables. The mobile table scroll hint had a cascade-order defect; moved the default hidden rule before the narrow-screen override and verified the hint is visible and the table can be scrolled by keyboard.
+
+Playwright now accepts `PLAYWRIGHT_PORT` and uses an isolated `.next-playwright` output directory to avoid colliding with a separately running local Next.js service. The contrast audit reads badge colors from the actual shared component CSS rather than duplicating those values. Verification: 28 contrast checks, 48 Chromium tests, TypeScript, ESLint, and production build all passed locally. Firefox/WebKit and human assistive-technology testing remain open.

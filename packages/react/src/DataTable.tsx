@@ -211,7 +211,21 @@ export function DataTable<T>({
         </div>
       ) : null}
       {error ? <p className="udi-data-table__error" role="alert">{error}</p> : null}
-      <div className="udi-table-wrap" aria-busy={loading}>
+      <div
+        className="udi-table-wrap"
+        role="region"
+        aria-label={"Scrollable table: " + caption}
+        tabIndex={0}
+        aria-busy={loading}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            event.currentTarget.scrollBy({ left: event.key === "ArrowRight" ? 120 : -120, behavior: "auto" });
+          }
+        }}
+      >
+        <p className="udi-table__scroll-hint">Scroll horizontally to view all columns</p>
         <table className="udi-table">
           <caption>{caption}</caption>
           <thead><tr>{selectable ? <th scope="col" className="udi-table__selection"><input ref={selectAllRef} type="checkbox"
