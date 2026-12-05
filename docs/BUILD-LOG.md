@@ -213,3 +213,10 @@ The GitHub browser test job now uses the Playwright 1.65.2 Noble container so th
 
 
 Ubuntu baseline generation completed through the manual `workflow_dispatch` update path. GitHub Actions regenerated four `chromium-ubuntu` snapshots in the pinned Playwright 1.65.2 Noble container and uploaded `udi-ubuntu-visual-snapshots`; all 48 browser tests passed in update mode. The artifact is now included alongside the Fedora baselines so normal CI can perform strict same-runner comparisons without relaxing pixel thresholds.
+
+
+## 2026-12-05 — Query observer lifecycle and cancellation
+
+Hardened `QueryClient.subscribe` so an in-flight request is cancelled when its final observer unsubscribes, including component unmount and query-key changes. Shared requests remain active while at least one observer remains. Cancellation increments the request revision before aborting, clears stale controller/promise references, and returns an empty query to idle without allowing late results to publish. `useAsyncQuery` now memoizes the `useSyncExternalStore` subscribe/getSnapshot callbacks by client and query key, preventing unnecessary resubscriptions.
+
+Added assertions for shared observer retention and last-observer cancellation. Verification: React typecheck passed; 32 SSR, 20 QueryClient, 17 URL-state and 3 form-hook assertions passed; package dry-run passed. Full Next.js TypeScript and ESLint checks passed; all 48 Playwright Chromium tests passed, and the optimized production build passed with all workspace routes statically generated.

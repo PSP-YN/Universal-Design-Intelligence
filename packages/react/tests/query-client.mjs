@@ -52,6 +52,23 @@ client.cancelQueries(["abort"]);
 await assert.rejects(pending);
 assert.equal(abortObserved, true);
 
+const observed = new QueryClient();
+let observerAbort = false;
+const stopFirst = observed.subscribe(["observed"], () => {});
+const stopSecond = observed.subscribe(["observed"], () => {});
+const observedRequest = observed.fetchQuery({
+  queryKey: ["observed"],
+  queryFn: ({ signal }) => new Promise((resolve, reject) => {
+    signal.addEventListener("abort", () => { observerAbort = true; reject(new DOMException("Aborted", "AbortError")); }, { once: true });
+  }),
+});
+stopFirst();
+assert.equal(observerAbort, false, "one remaining observer keeps shared work alive");
+stopSecond();
+await assert.rejects(observedRequest, { name: "AbortError" });
+assert.equal(observerAbort, true, "last observer leaving aborts obsolete in-flight work");
+assert.equal(observed.getSnapshot(["observed"]).status, "idle");
+
 const bounded = new QueryClient({ maxEntries: 2 });
 bounded.setQueryData(["a"], 1);
 bounded.setQueryData(["b"], 2);
@@ -61,4 +78,4 @@ assert.equal(bounded.getSnapshot(["c"]).data, 3);
 
 client.removeQueries(["users"]);
 assert.equal(client.getSnapshot(["users", 1]).status, "idle");
-console.log("UDI QueryClient: 17 assertions passed.");
+console.log("UDI QueryClient: 20 assertions passed.");

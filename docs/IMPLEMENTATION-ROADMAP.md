@@ -145,7 +145,7 @@
 - [x] Controlled zero-based page index, page count, total row count and page-size callback.
 - [x] Current-page-only rendering without local filter/sort/slice in manual modes.
 - [x] Local simulated server example and Playwright behavior coverage.
-- [ ] Network integration example with abort/race protection and backend pagination contract.
+- [ ] Network integration example with backend pagination contract and API parameter/security tests.
 
 
 ### Async query foundation — implemented
@@ -158,6 +158,8 @@
 - [x] Query snapshots/subscriptions, React useAsyncQuery hook and refetch.
 - [x] Prefix invalidation, synchronous cache updates, removal and clear.
 - [x] Add a browser-level hook integration example and verify loading, refetch and query-key changes with a simulated provider.
+- [x] Abort in-flight requests when the final useAsyncQuery observer leaves; keep shared requests alive while another observer remains.
+- [x] Add observer lifecycle tests for unmount/key-change cancellation and shared subscription behavior.
 - [ ] Add request lifecycle tests in a dedicated React renderer and integration test with a live backend.
 - [x] Add URL query-state synchronization for search, sort, page and page size with browser history restoration.
 - [ ] Add mutation helpers and optional persistence only after use cases are validated.

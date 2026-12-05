@@ -50,7 +50,7 @@ function UserList() {
 - `removeQueries(prefix)` / `clear()`: abort and remove matching entries.
 - `useAsyncQuery(client, options)`: React hook exposing `status`, `data`, `error`, `isFetching`, `updatedAt`, and `refetch()`.
 
-Query keys must contain serializable primitives, arrays and plain objects. Object keys are sorted during hashing. Include every variable that changes the query result in the key. Pass the provided AbortSignal to fetch or another abort-aware transport. A query function that ignores the signal cannot be forcibly stopped, but its late result is prevented from replacing state after cancellation or a newer request.
+Query keys must contain serializable primitives, arrays and plain objects. Object keys are sorted during hashing. Include every variable that changes the query result in the key. Pass the provided AbortSignal to fetch or another abort-aware transport. A query function that ignores the signal cannot be forcibly stopped, but its late result is prevented from replacing state after cancellation or a newer request. `useAsyncQuery` subscribes as an observer; when the final observer for a key leaves because a component unmounts or changes keys, the client aborts that key's in-flight request. Shared requests remain active while at least one observer is subscribed.
 
 Cache behavior: staleTime defaults to zero; cacheTime defaults to five minutes; maxEntries defaults to 100. Expired entries are removed on read and inactive entries are evicted when the configured bound is exceeded. This intentionally small client does not provide persistence, background polling, focus/reconnect refetching, mutation orchestration, devtools or cross-tab synchronization; it is not a drop-in replacement for TanStack Query.
 

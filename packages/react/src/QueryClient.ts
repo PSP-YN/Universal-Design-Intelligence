@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 export type QueryKey = readonly unknown[];
 export type QueryStatus = "idle" | "loading" | "success" | "error";
@@ -102,7 +102,22 @@ export class QueryClient {
   subscribe(key: QueryKey, listener: () => void): () => void {
     const entry = this.entry(key);
     entry.listeners.add(listener);
-    return () => entry.listeners.delete(listener);
+    return () => {
+      entry.listeners.delete(listener);
+      // A query shared by several components stays active until its final
+      // observer leaves. This aborts obsolete work on key change/unmount.
+      if (entry.listeners.size === 0 && entry.promise) {
+        entry.requestId += 1;
+        entry.controller?.abort();
+        delete entry.controller;
+        delete entry.promise;
+        this.publish(entry, {
+          ...entry.snapshot,
+          status: entry.snapshot.data === undefined ? "idle" : entry.snapshot.status,
+          isFetching: false,
+        });
+      }
+    };
   }
 
   private publish<TData>(entry: QueryEntry<TData>, snapshot: QuerySnapshot<TData>): void {
@@ -228,11 +243,10 @@ export function useAsyncQuery<TData>(client: QueryClient, options: UseAsyncQuery
   const key = useMemo(() => options.queryKey, [hash]);
   const latestOptions = useRef(options);
   latestOptions.current = options;
-  const snapshot = useSyncExternalStore(
-    (listener) => client.subscribe(key, listener),
-    () => client.getSnapshot<TData>(key),
-    () => IDLE as QuerySnapshot<TData>,
-  );
+  const subscribe = useCallback((listener: () => void) => client.subscribe(key, listener), [client, hash]);
+  const getSnapshot = useCallback(() => client.getSnapshot<TData>(key), [client, hash]);
+  const getServerSnapshot = useCallback(() => IDLE as QuerySnapshot<TData>, []);
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
     const current = latestOptions.current;
