@@ -429,3 +429,14 @@ The design-context generator now also includes a gitignored owner-specific desig
 - WebKit exposed a client-hydration race in controlled DataTable input tests. Those two tests now wait for App Router network idle before dispatching controlled input/checkbox interactions.
 - Reviewed the landing-page and mobile workspace screenshot differences. The landing navigation now includes the Resources route and its hero text width has changed; the mobile workspace baseline has minor stable rendering changes. Updated only those two Chromium snapshots after visual inspection.
 - DateTimeField was added to the React package and component lab in this increment; SSR, package-consumer and browser tests cover native date, time and local datetime behavior.
+
+
+## 2026-12-06 — Cross-browser visual baselines and CI runtime alignment
+
+- Added Firefox and WebKit screenshot baselines for the same representative states already covered in Chromium: public landing page, workspace desktop, workspace mobile and keyboard-open mobile navigation.
+- The keyboard-open navigation screenshot now opens the menu with Enter and asserts that the current Overview link receives focus; each browser keeps its own native focus rendering in its baseline.
+- Re-generated all Chromium/Firefox/WebKit baselines in the Playwright 1.65.2 Noble image after installing the same fonts-noto-core package used by GitHub Actions. This fixed the initial text-wrap/hero-layout baseline mismatch caused by different system font availability.
+- Added HOME=/root to the Playwright step in GitHub Actions. The Playwright container runs as root, while its inherited /github/home path is owned by pwuser; Firefox refuses to launch with that mismatched HOME.
+- Extended network-idle hydration waits to form-interaction tests after WebKit exposed a controlled-form submission race.
+- CI-equivalent full suite (Playwright 1.65.2 Noble + fonts-noto-core + HOME=/root): 195/195 passed across Chromium, Firefox and WebKit, with all visual snapshots enabled and no skips.
+- GitHub run 47570896839 exposed the root-HOME and font-baseline mismatches; the workflow fixes and CI-matched snapshots are included in the next commit and require a fresh hosted run for final confirmation.

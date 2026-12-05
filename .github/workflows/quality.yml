@@ -74,6 +74,7 @@ jobs:
       - name: Run Playwright tests
         working-directory: templates/software-nextjs
         env:
+          HOME: /root
           UPDATE_VISUAL_SNAPSHOTS: ${{ inputs.update_snapshots }}
         run: |
           if [ "$UPDATE_VISUAL_SNAPSHOTS" = "true" ]; then

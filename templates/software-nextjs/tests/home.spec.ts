@@ -252,7 +252,7 @@ test("data table supports individual selection and clearing selection", async ({
 
 
 test("form error summary receives focus and links to the invalid field", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Validate example form" }).click();
   const summary = page.getByRole("alert").filter({ has: page.getByRole("heading", { name: "There is a problem" }) });
   await expect(summary).toBeVisible();
@@ -264,7 +264,7 @@ test("form error summary receives focus and links to the invalid field", async (
 });
 
 test("valid example form clears errors and reports local validation success", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   await page.locator("#contact-email").fill("person@example.com");
   await page.getByRole("button", { name: "Validate example form" }).click();
   await expect(page.getByRole("heading", { name: "There is a problem" })).toHaveCount(0);
@@ -384,7 +384,7 @@ test("URL table state updates query parameters and supports browser Back and For
 
 
 test("advanced form validates fields, async checks workspace and submits with feedback", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   const name = page.getByLabel("Full name");
   const email = page.locator("#advanced-email");
   const workspace = page.getByLabel("Workspace name");
@@ -407,7 +407,7 @@ test("advanced form validates fields, async checks workspace and submits with fe
 
 
 test("advanced form ignores stale asynchronous validation results after a field changes", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   const workspace = page.getByLabel("Workspace name");
   await workspace.fill("admin");
   await workspace.blur();
@@ -467,8 +467,7 @@ test("enterprise workspace has no automatically detectable WCAG A/AA violations"
 });
 
 
-test("visual baseline: public landing page desktop", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Visual snapshots are maintained only for the pinned Chromium runner.");
+test("visual baseline: public landing page desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });

@@ -304,7 +304,8 @@
 - [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
 - [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
 - [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
-- [ ] Add Firefox/WebKit screenshot baselines and deeper interaction-state visual regression; current screenshot baselines remain Chromium-only.
+- [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
+- [ ] Expand visual regression to more component states, dark/high-contrast modes and additional responsive breakpoints.
 - [ ] Add Figma variables/components to code-token synchronization with conflict-safe review.
 - [ ] Expand component and interaction patterns based on the user's real project needs rather than an arbitrary exhaustive catalogue.
 - [ ] Benchmark identical tasks across the AI tools the owner actually uses and track quality, regressions and cost/privacy trade-offs.
