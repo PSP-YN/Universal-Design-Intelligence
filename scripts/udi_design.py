@@ -183,9 +183,10 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
         }.items()
         if any(term in text for term in terms)
     }
-    priority = ("frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
-    ordered_topics = [topic for topic in priority if topic in topics and topic in explicit]
-    ordered_topics += [topic for topic in priority if topic in topics and topic not in ordered_topics]
+    explicit_priority = ("frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
+    fallback_priority = ("interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
+    ordered_topics = [topic for topic in explicit_priority if topic in topics and topic in explicit]
+    ordered_topics += [topic for topic in fallback_priority if topic in topics and topic not in ordered_topics]
     if mode == "research" and not explicit:
         ordered_topics = topics[:]
 

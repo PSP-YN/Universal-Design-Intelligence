@@ -33,3 +33,7 @@ Provide the same brief, project constraints, evidence excerpts, design direction
 ## Truthfulness
 
 Do not claim perfect UX, universal accessibility, guaranteed conversion, ranking or virality. Distinguish measured evidence from assumptions. State what was tested, what was not and why. Automated accessibility scans are not certification; AI-generated visual critique is not a substitute for user testing.
+
+### Source-specific chapter notes
+
+The context generator routes research tasks to USER-RESEARCH-METHODS-CHAPTER-NOTES.md, pattern/prototype tasks to INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md, and HTML/CSS/React tasks to FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md. Current standards cross-checks take precedence over older technical examples. Open the full note when a task requires more detail than the bounded context pack includes.

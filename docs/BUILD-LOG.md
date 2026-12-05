@@ -468,3 +468,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Preserved PDF extracted-page and EPUB section locators; clearly marked older React/HTML/CSS material as fundamentals and deferred current APIs/support to current official documentation.
 - Updated source register, book-to-domain map, skill guidance, roadmap and task routing so relevant notes reach generated AI context packs.
 - Added routing tests for user research, interface patterns/prototyping, HTML forms and React/frontend foundations. Full 24-book chapter synthesis remains open.
+
+
+## 2026-12-06 — Research-note routing priority correction
+
+- The first hosted run for the expanded source notes found that generic SaaS dashboard tasks filled the three-note budget with visual, frontend and discovery notes before receiving the interaction note.
+- Reordered routing so explicitly relevant technical/research topics are selected first, while generic design tasks retain interaction, visual and accessibility coverage.
+- The test exposed the issue; the priority correction preserves the new source-specific notes without displacing the existing balanced design context.
