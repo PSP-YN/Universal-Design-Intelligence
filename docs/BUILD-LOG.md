@@ -368,3 +368,12 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added targeted page-located evidence from Refactoring UI covering feature-first composition, visual hierarchy, spacing systems, responsive layout, typography, color, semantic status communication and surface consistency.
 - Recorded source limitations: extracted front matter does not establish publication/edition metadata; PDF locators are extracted page indices; the note is a selected synthesis, not a full-book review.
 - Translated the source into practical design and validation checks while keeping visual heuristics distinct from WCAG requirements.
+
+
+## 2026-12-06 — Current React, Next.js and Core Web Vitals cross-check
+
+- Verified the actual starter dependency versions: Next.js 16.5.0 and React/React DOM 19.3.1; no dependency changes were made.
+- Cross-checked selected Learning React and Web Performance in Action guidance against current official React 19.3, Next.js App Router/production, and web.dev Core Web Vitals documentation.
+- Recorded React render purity, Effects as external-system synchronization, server/client component boundaries, metadata APIs, production CSS validation, accessible forms, server-action authorization and p75 field-metric thresholds.
+- Confirmed the starter uses the Next.js core-web-vitals ESLint config and direct ESLint CLI, consistent with Next.js 16 guidance.
+- Kept modern CSS feature compatibility as an open item pending CSSWG/MDN and real-browser verification.

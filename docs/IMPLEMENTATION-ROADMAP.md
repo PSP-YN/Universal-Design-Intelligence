@@ -18,7 +18,8 @@
 - [x] Add typography/grid notes for The Elements of Typographic Style and Making and Breaking the Grid
 - [x] Add product discovery, ethical choice-architecture and reliability notes for Designing User Interfaces, The Mom Test, Nudge, Designing Data-Intensive Applications and Thinking with Types; maintain the distinction between UI sources and specialist engineering sources
 - [x] Cross-check accessibility-related book-derived rules against current WCAG 2.2 primary documentation; record AA/AAA distinctions and testable implementation checks in the research addendum
-- [ ] Cross-check CSS, React, Core Web Vitals and browser-performance implementation details against current primary documentation
+- [x] Cross-check React 19.3, Next.js 16.5 and Core Web Vitals against current official documentation; record project-version alignment and remaining verification gaps
+- [ ] Cross-check modern CSS language/layout features against current CSSWG/MDN documentation and real-browser support
 
 ## Stage 1 — Software/frontend foundation (active)
 - [x] Operating model, quality gates and agent contract
