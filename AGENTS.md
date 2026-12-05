@@ -5,6 +5,7 @@ Before designing or implementing any product, read:
 - `docs/UDI-OPERATING-MODEL.md`
 - `docs/QUALITY-GATES.md`
 - `docs/agent-guides/AGENT-INSTRUCTIONS.md`
+- `docs/TOOLCHAIN-AND-RESOURCES.md` when selecting design, AI, research, testing or delivery tools
 - The relevant discipline playbook under `docs/playbooks/`
 
 ## Knowledge retrieval

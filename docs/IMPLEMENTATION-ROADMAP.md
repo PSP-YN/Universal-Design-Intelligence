@@ -243,3 +243,16 @@
 - [x] Arrow navigation, Home/End, Enter toggle, Escape close and Backspace removal.
 - [x] Component-lab example, SSR assertions, keyboard interaction tests and axe scan.
 - [ ] Remote search/debounce, virtualization and manual assistive-technology validation remain application-level work.
+
+
+### AI toolchain and public resource directory — implemented
+
+- [x] Document a practical discover/research/structure/design/prototype/build/verify/release workflow.
+- [x] Compare AI design and coding tools by task, with verification and cost/privacy caveats.
+- [x] Document website/application information architecture, landing-page, trust, interaction-state, discoverability and release elements.
+- [x] Curate primary references for W3C/WCAG/ARIA, MDN, web.dev, design systems, Playwright, axe-core, Lighthouse, OWASP and AI tool documentation.
+- [x] Add public Next.js `/resources` route, homepage navigation, metadata and sitemap entry.
+- [x] Add Playwright route, automated axe and responsive overflow coverage.
+- [ ] Publish a live UDI documentation/showcase website and configure its real canonical domain; no production deployment was performed in this phase.
+- [ ] Add manual screen-reader, keyboard-only, zoom/reflow and task-based user testing for the resource directory.
+- [ ] Add a beginner onboarding path and contributor quickstart with a clean external-clone validation.

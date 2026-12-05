@@ -7,6 +7,7 @@ A reusable Next.js App Router foundation. It is an example product shell, not a 
 - UDI design tokens and accessible CSS primitives
 - Local `@udi/react` adapter with Alert, Spinner, Tabs, Dialog, DataTable, form-field and Progress examples
 - Interactive component reference route at `/components`
+- AI design/coding tool directory and website quality checklist at `/resources`
 - Hackathon presentation template at `/templates/hackathon`
 - Server Components by default; client components only where interaction requires them
 - Metadata API, `robots.ts`, `sitemap.ts`, not-found and error boundaries
@@ -54,3 +55,8 @@ The component lab demonstrates the DropdownMenu action pattern, including keyboa
 ## Hackathon project landing page template
 
 Open `/templates/hackathon` for a responsive project-story page structured around the problem, solution, live demo, architecture, impact and team. Evidence, metrics, demo media and team details are deliberately marked for replacement. The template does not claim a demo is embedded, invent traction, or treat targets as measured outcomes. Replace all prompts and links before publishing. Update page metadata and canonical site origin for your deployed project.
+
+
+## Design and build resources
+
+Open `/resources` for a curated comparison of AI design and coding tools, a website/application element checklist, a lean toolchain and links to primary standards and official documentation. Tool availability and pricing change; confirm current terms before selecting a paid service.

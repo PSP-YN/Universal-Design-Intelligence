@@ -594,3 +594,31 @@ test("hackathon template has no horizontal overflow on mobile and tablet widths"
     expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
+
+
+test("resources page documents AI tools, website elements and primary references", async ({ page }) => {
+  await page.goto("/resources");
+  await expect(page).toHaveTitle(/Design and build resources/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Choose the right tools");
+  await expect(page.getByRole("heading", { name: "Use each AI for the job it does best." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What a useful website needs." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Playwright/ })).toHaveAttribute("href", "https://playwright.dev/docs/intro");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/resources$/);
+  const sitemap = await page.request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("/resources");
+});
+
+test("resources page has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/resources");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("resources page has no horizontal overflow on phone, tablet and desktop widths", async ({ page }) => {
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/resources");
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
