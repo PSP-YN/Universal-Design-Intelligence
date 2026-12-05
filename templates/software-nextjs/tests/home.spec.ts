@@ -334,3 +334,35 @@ test("command palette reports empty search results and closes on backdrop click"
   await page.mouse.click(0, 0);
   await expect(dialog).not.toBeVisible();
 });
+
+
+test("URL table state restores from query parameters after refresh", async ({ page }) => {
+  await page.goto("/components?q=restored&page=2&pageSize=50&sort=name&direction=ascending");
+  const values = page.locator("dd");
+  await expect(values.nth(0)).toHaveText("restored");
+  await expect(values.nth(1)).toHaveText("1");
+  await expect(values.nth(2)).toHaveText("50");
+  await expect(values.nth(3)).toHaveText("name · ascending");
+  await page.reload();
+  await expect(values.nth(0)).toHaveText("restored");
+  await expect(values.nth(1)).toHaveText("1");
+});
+
+test("URL table state updates query parameters and supports browser Back and Forward", async ({ page }) => {
+  await page.goto("/components?tenant=acme#table-state");
+  const values = page.locator("dd");
+  await page.getByRole("button", { name: "Set search" }).click();
+  await expect(page).toHaveURL(/q=open(?:$|#)/);
+  await expect(page).toHaveURL(/tenant=acme/);
+  await expect(page).toHaveURL(/#table-state$/);
+  await expect(values.nth(0)).toHaveText("open");
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(values.nth(1)).toHaveText("1");
+  await page.goBack();
+  await expect(page).not.toHaveURL(/page=2/);
+  await expect(values.nth(1)).toHaveText("0");
+  await page.goForward();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(values.nth(1)).toHaveText("1");
+});

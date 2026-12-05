@@ -108,7 +108,8 @@
 - [x] Loading, error, and empty/no-match states.
 - [x] Optional row selection, controlled/uncontrolled selected keys, visible-page select-all, and bulk actions.
 - [x] Controlled server-driven filtering, sorting and pagination modes.
-- [ ] Per-column filters, server selection across pages, and query-state URL synchronization.
+- [x] URL-synchronized query, sort, page and page-size state with refresh and browser history restoration.
+- [ ] Per-column filters and server selection across pages.
 - [ ] Manual screen-reader validation and cross-browser interaction testing.
 
 

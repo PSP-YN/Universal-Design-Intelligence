@@ -57,7 +57,7 @@ The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has 
 The project is linked at `~/.config/udi`. Global Codex and Gemini instructions reference it, and the UDI agent skill is linked into supported local skill directories. Project-level instructions are also included for Cursor and GitHub Copilot.
 
 ## Current status
-The reusable software foundation is active. The React adapter includes 21 reusable components plus a small async QueryClient/useAsyncQuery layer, and passes type-check/build, 32 server-render assertions and dedicated query-client tests. The Next.js starter includes a component lab, appearance controls, and 32 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans on three pages, keyboard navigation, theme persistence, dropdown and command-palette keyboard behavior, async query states, and DataTable interactions. TypeScript, ESLint, and the optimized production build pass. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
+The reusable software foundation is active. The React adapter includes 21 reusable components, a small async QueryClient/useAsyncQuery layer, and a URL-synchronized table-state hook with pure parse/write helpers. It passes type-check/build, 32 server-render assertions, 17 QueryClient assertions and 17 URL-state assertions. The Next.js starter includes a component lab, appearance controls, and 34 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans on three pages, keyboard navigation, theme persistence, dropdown and command-palette keyboard behavior, async query states, and DataTable interactions. TypeScript, ESLint, and the optimized production build pass. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
 
 The foundation tokens now support system/light/dark themes, high-contrast overrides, and compact density. The Next.js component lab includes live controls to exercise these modes; applications own persistence and preference UX.
 
@@ -82,3 +82,6 @@ The Next.js component lab now includes a simulated asynchronous query example. B
 
 
 The component library includes a CommandPalette pattern with native modal-dialog behavior, Ctrl/⌘+K shortcut, grouped searchable commands, keyboard navigation, disabled actions, empty states and focus restoration. The component lab contains a local-only demonstration.
+
+
+The new `useUrlTableState` hook synchronizes search, sorting, page index and page size with query parameters. It supports configurable parameter names, allowed page sizes/sort keys, refresh restoration, browser Back/Forward, push/replace history modes, and preserves unrelated query parameters and fragments. It is deliberately router-agnostic and does not fetch data or debounce search input.

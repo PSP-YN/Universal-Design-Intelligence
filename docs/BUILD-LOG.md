@@ -153,3 +153,12 @@ The first GitHub Actions run passed the React-library job but failed the Next.js
 Added a reusable controlled CommandPalette component to @udi/react. It uses the native modal dialog, supports Ctrl/⌘+K, grouped command search with ranked matching, description/keyword matching, disabled actions, empty results, active-descendant semantics and Arrow/Home/End/Enter/Escape keyboard controls. Added semantic styling, a component-lab demonstration and Playwright browser coverage.
 
 The initial backdrop test clicked the dialog surface rather than the actual backdrop and failed; the test was corrected to click outside the modal at the viewport edge, then passed. This was a test-target issue, not a component behavior defect.
+
+
+## 2026-12-05 — URL-synchronized table state
+
+Added `useUrlTableState` and pure parse/write helpers to `@udi/react`. The hook synchronizes query, zero-based page index, page size and sort state with configurable URL parameters. It preserves unrelated parameters and URL fragments, validates page sizes and sort keys, supports push/replace history modes, restores state on refresh and responds to browser Back/Forward navigation. It uses the History API directly and remains independent of Next.js routing and backend transport.
+
+Added a component-lab demonstration, Node assertions for malformed values/configurable names/URL preservation, and Playwright checks for initial URL restoration, refresh, query updates and browser history navigation.
+
+Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions and 17 URL-state assertions passed. Next.js typecheck and ESLint passed. Playwright Chromium passed 34/34. This hook does not fetch data, debounce search, enforce authorization or infer total pages; those remain application responsibilities.

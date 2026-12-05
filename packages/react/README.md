@@ -54,6 +54,30 @@ Query keys must contain serializable primitives, arrays and plain objects. Objec
 
 Cache behavior: staleTime defaults to zero; cacheTime defaults to five minutes; maxEntries defaults to 100. Expired entries are removed on read and inactive entries are evicted when the configured bound is exceeded. This intentionally small client does not provide persistence, background polling, focus/reconnect refetching, mutation orchestration, devtools or cross-tab synchronization; it is not a drop-in replacement for TanStack Query.
 
+## URL-synchronized table state
+
+`useUrlTableState` keeps common server-driven table state in the browser URL without coupling the table to a router or data-fetching library. It returns `{ state, updateState, resetState }`, where `state` contains `query`, zero-based `pageIndex`, `pageSize`, and nullable `sort`.
+
+```tsx
+const { state, updateState, resetState } = useUrlTableState({
+  defaultPageSize: 25,
+  pageSizes: [10, 25, 50],
+  sortKeys: ["name", "createdAt"],
+});
+
+// Search changes should normally reset pagination.
+updateState({ query: "open projects", pageIndex: 0 });
+updateState({ sort: { key: "name", direction: "ascending" }, pageIndex: 0 });
+updateState({ pageIndex: state.pageIndex + 1 });
+// Use replace mode for high-frequency updates such as debounced search typing.
+updateState({ query: "open projects" }, "replace");
+resetState();
+```
+
+Defaults use `q`, `page`, `pageSize`, `sort`, and `direction` query parameters. The URL page is one-based while the returned page index is zero-based. Existing unrelated parameters and the hash are preserved. Updates use `history.pushState` by default (`replaceState` when requested); browser Back/Forward restores state through `popstate`. The first client effect reads the URL, keeping server-rendered output deterministic. `pageSizes`, `sortKeys`, and `paramNames` are optional constraints/configuration. Pure `parseTableUrlState` and `writeTableUrlState` helpers are exported for non-React integrations and testing.
+
+This hook does not fetch data, debounce input, validate server permissions, or know the total page count. The application must coordinate query changes with its request layer and reset/clamp pages when filters or result counts change. For App Router applications, it uses the browser History API directly and does not require `useSearchParams`.
+
 ## Component usage
 
 ```tsx
