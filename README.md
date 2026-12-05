@@ -1,0 +1,78 @@
+# Universal Design Intelligence (UDI)
+
+**Universal Creative Engineering System** — a reusable knowledge base, design system, implementation toolkit, quality framework and AI-agent operating protocol.
+
+## Vision
+Help humans and AI agents create and improve software, websites, apps, documents, presentations, graphics, video, reels and other digital experiences. Software/frontend is the first specialization. Video and short-form content are second. Other content disciplines follow.
+
+UDI does not guarantee “best design”, search rankings, virality, sales or correctness. It makes decisions explicit, uses evidence, defines measurable quality gates and iterates against real user outcomes.
+
+## Current source corpus
+The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains approximately 2.44 million extracted words and is indexed into a local SQLite FTS5 database. Extraction is not equivalent to a full scholarly review: chapter-level synthesis, metadata verification and source cross-checking remain ongoing.
+
+## Quick start
+1. Read `AGENTS.md` and the relevant playbook.
+2. Create a project brief from `templates/software/PROJECT-BRIEF.md`.
+3. Preview the design-system showcase by opening `showcase/index.html`.
+4. Use `packages/tokens/udi.css` and `packages/tokens/components.css` as a starting point, not a mandatory visual style.
+5. For the React adapter, run `cd packages/react && pnpm install && pnpm test`.
+6. For a Next.js product starter, see `templates/software-nextjs/README.md`; copy that folder into a new project, then run `pnpm install`.
+7. Run static HTML hygiene: `python3 scripts/udi_audit.py showcase/index.html`.
+8. Run SEO hygiene: `python3 scripts/udi_seo_audit.py showcase/index.html`.
+9. Search book knowledge: `python3 scripts/search_knowledge.py "affordance"`.
+10. Rebuild the local corpus/index: `python3 scripts/extract_sources.py` then `python3 scripts/build_knowledge_index.py`.
+
+## Core principles
+- Start with audience, user job, context and success metric.
+- Separate standards, official guidance, research, heuristics, assumptions and experiments.
+- Choose a visual direction intentionally; avoid generic templates and decoration without purpose.
+- Design content and interaction together.
+- Accessibility, responsive behavior, privacy, security and performance are requirements.
+- Inspect rendered output and test behavior; source code alone is not proof.
+- Optimize acquisition ethically; no dark patterns or fabricated claims.
+- Record limitations and never claim a test passed unless it ran.
+
+## Specialization order
+1. Software and frontend engineering (active)
+2. Video, reels and motion storytelling
+3. Brand, graphic design and presentations
+4. Documentation, reports and other content formats
+5. Cross-media production workflows
+
+## Repository map
+- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/`: project-level agent entry points
+- `skills/udi-creative-engineering/`: reusable agent skill
+- `research/`: source register, extracted corpus, notes and searchable index
+- `docs/`: operating model, standards, quality gates and playbooks
+- `packages/tokens/`: framework-neutral tokens and CSS starter
+- `packages/react/`: reusable React primitives (buttons, fields, alerts, tabs, dialogs, tables, progress and layout)
+- `packages/core/`: component contract and future shared utilities
+- `templates/software-nextjs/`: Next.js App Router product starter with Playwright + axe tests
+- `templates/`: project briefs and starter templates
+- `showcase/`: UDI design system reference page
+- `benchmarks/`: repeatable evaluation cases
+- `scripts/`: extraction, indexing, search and audit utilities
+
+## Global availability
+The project is linked at `~/.config/udi`. Global Codex and Gemini instructions reference it, and the UDI agent skill is linked into supported local skill directories. Project-level instructions are also included for Cursor and GitHub Copilot.
+
+## Current status
+The reusable software foundation is active. The React adapter includes 20 reusable components plus a small async QueryClient/useAsyncQuery layer, and passes type-check/build, 32 server-render assertions and dedicated query-client tests. The Next.js starter includes a component lab, appearance controls, and 28 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans on three pages, keyboard navigation, theme persistence, dropdown behavior, and DataTable interactions. TypeScript, ESLint, and the optimized production build pass. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
+
+The foundation tokens now support system/light/dark themes, high-contrast overrides, and compact density. The Next.js component lab includes live controls to exercise these modes; applications own persistence and preference UX.
+
+The starter now applies saved appearance preferences before first paint, persists them locally, and themes the landing page artwork, navigation, panels, and shared component states. System dark preference is also tested.
+
+The React library now includes a keyboard-operable DropdownMenu action pattern. It supports focus management, disabled items, Arrow Up/Down, Home/End, Escape restoration, and outside dismissal.
+
+
+The DataTable supports native semantic table markup, sortable columns, client-side search and pagination, page-size selection, loading/error/empty states, optional controlled or uncontrolled row selection, visible-page select-all, and bulk-action callbacks. Server-side data orchestration and per-column filters remain future work.
+
+
+The React form toolkit now includes a form-level error summary with focus management and links to invalid controls. The component lab demonstrates local validation and recovery; applications remain responsible for validation rules and submission.
+
+
+The DataTable now has opt-in controlled server-driven filtering, sorting and pagination. The consuming application owns fetching and query state; the table renders the supplied page and emits state-change callbacks. A local simulated-server example exercises the contract.
+
+
+The React adapter now includes an async query client with deterministic query-key hashing, in-flight request deduplication, bounded in-memory caching, configurable stale/cache times, retry policy, AbortSignal cancellation, stale-response suppression, cache updates and prefix invalidation. It is intentionally smaller than TanStack Query; persistence, background refetch, mutations and cross-tab sync are not included.

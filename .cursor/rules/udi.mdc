@@ -1,0 +1,6 @@
+---
+description: Universal Design Intelligence operating rules
+alwaysApply: true
+---
+
+Follow the repository root AGENTS.md as the canonical project and design quality contract. Read relevant UDI playbooks before implementation. Inspect before editing; preserve working code; design for the actual audience; implement all visible interactions and important states; verify in a browser; run accessibility, responsive, performance and functional checks as applicable. Never claim a check passed unless it ran. Never promise perfect design, search rankings, virality or customer acquisition.

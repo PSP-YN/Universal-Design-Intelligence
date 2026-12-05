@@ -1,0 +1,1 @@
+Follow the repository root AGENTS.md as the canonical UDI operating contract. Read the relevant playbook before implementation. Inspect existing code and conventions before editing. Preserve working code, define acceptance criteria, implement semantic and accessible interfaces, verify actual browser output, run relevant checks, and report results and limitations honestly.

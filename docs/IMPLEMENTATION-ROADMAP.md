@@ -1,0 +1,145 @@
+# UDI Implementation Roadmap
+
+## Stage 0 — Source ingestion
+- [x] Locate 24 source books in the project root (19 PDFs, 5 EPUBs)
+- [x] Extract searchable text from all 24 documents
+- [x] OCR the scanned Don Norman PDF (261 pages)
+- [x] Build a local SQLite FTS5 index (11,224 passages)
+- [x] Add initial source register and cross-source synthesis notes
+- [ ] Verify all bibliographic metadata and editions
+- [ ] Review remaining books chapter by chapter and add page-specific notes
+- [ ] Cross-check book-derived rules against current primary documentation
+
+## Stage 1 — Software/frontend foundation (active)
+- [x] Operating model, quality gates and agent contract
+- [x] Software frontend, content/growth and video roadmap playbooks
+- [x] Framework-neutral design tokens and CSS primitives
+- [x] Static HTML and SEO hygiene audit scripts
+- [x] Responsive design-system showcase
+- [x] Global UDI entry point and Codex/Gemini/Agent Skills integration
+- [x] Initial React primitives (Button, TextField, Card, Badge, Container, Stack, Cluster)
+- [x] React typecheck, build, SSR smoke test and package dry-run
+- [x] Next.js App Router + TypeScript software starter
+- [x] Playwright browser test harness with axe-core checks
+- [x] Shared React package styles imported directly by Next.js starter and verified in browser
+- [x] Component lab route with live keyboard/dialog/table examples
+- [x] Desktop/mobile layout, navigation, skip-link, 404 and automated contrast checks in browser tests
+- [x] Expand React component set (dialogs, tabs, tables, alerts, loading feedback, native form fields, progress)
+- [x] Add action menu and pagination primitives with keyboard/browser coverage
+- [ ] Add comboboxes, select/listbox, date/time inputs and advanced data-grid interactions
+- [ ] Add visual regression baselines and multi-browser/device matrix
+- [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
+- [ ] Publish versioned packages or define a stable local workspace distribution model
+- [ ] Manual keyboard, screen-reader and user task evaluation
+
+## Stage 2 — Production templates
+- [x] Next.js SaaS/product shell starter and product brief
+- [ ] Hackathon landing page
+- [ ] Enterprise dashboard
+- [ ] Multilingual low-bandwidth public-service interface
+- [ ] Documentation portal
+- [ ] Academic mini-project
+
+## Stage 3 — SEO, AEO, GEO and growth
+- [x] Initial evidence-based discoverability playbook
+- [x] Initial offline technical SEO hygiene audit script
+- [x] Next.js metadata, canonical metadata, robots and sitemap starter routes
+- [ ] Deployed crawl/indexing and structured-data validation
+- [ ] Content quality and source checks
+- [ ] Analytics event taxonomy and funnel template
+- [ ] Experiment design and reporting template
+- [ ] Search and AI referral measurement guide
+
+## Stage 4 — Video / reels
+- [x] Video production playbook and brief
+- [ ] Script and storyboard templates
+- [ ] Caption and safe-zone validator
+- [ ] FFmpeg export presets
+- [ ] Reusable motion graphics and Remotion templates
+- [ ] Audio and visual quality checks
+- [ ] Platform-specific publishing checklist
+
+## Stage 5 — Universal integration
+- [x] Agent instructions for Codex, Gemini, Cursor and GitHub Copilot project contexts
+- [x] Global UDI skill entry points for supported local agent systems
+- [ ] JARVIS integration (deferred to protect its existing uncommitted changes)
+- [ ] Knowledge retrieval API/MCP adapter
+- [ ] Benchmark suite and versioned quality scorecards
+
+
+### Navigation primitives — completed
+
+- [x] Breadcrumb navigation with a labelled landmark, ordered list, and current-page semantics.
+- [x] Compact pagination with bounded page windows, previous/next controls, and current-page semantics.
+- [x] React SSR coverage for both primitives.
+- [x] Next.js component lab examples for both patterns.
+- [x] Browser interaction tests for breadcrumb semantics and page changes.
+
+
+### Theme and density foundations — completed
+
+- [x] Semantic token overrides for explicit light/dark and system color preferences.
+- [x] High-contrast light/dark overrides and compact spacing density.
+- [x] Component-lab controls and browser verification.
+- [ ] Validate all component states and all status colors in system-dark and high-contrast modes with visual regression and manual accessibility review.
+
+
+### Starter theme coverage — implemented
+
+- [x] Apply semantic theme colors to the marketing landing page, navigation, illustration, panels and footer.
+- [x] Persist appearance preferences and apply them before first paint.
+- [x] Verify system dark mode and persistence across navigation.
+- [ ] Manual review with real screen readers and additional browsers remains open.
+
+
+### Dropdown menu — implemented
+
+- [x] Accessible action-menu trigger and menuitem semantics.
+- [x] Keyboard focus management, disabled-item skipping, Escape and outside dismissal.
+- [x] Component lab example and browser interaction tests.
+- [ ] Typeahead, submenu patterns, touch-device review and screen-reader validation remain open.
+
+
+### DataTable interaction increment
+
+- [x] Native table sorting with aria-sort and ascending/descending toggling.
+- [x] Optional client-side search with explicit searchable text accessors.
+- [x] Client-side pagination, page-size control, and live result count.
+- [x] Loading, error, and empty/no-match states.
+- [x] Optional row selection, controlled/uncontrolled selected keys, visible-page select-all, and bulk actions.
+- [x] Controlled server-driven filtering, sorting and pagination modes.
+- [ ] Per-column filters, server selection across pages, and query-state URL synchronization.
+- [ ] Manual screen-reader validation and cross-browser interaction testing.
+
+
+### Form error recovery — implemented
+
+- [x] Form-level error summary with alert semantics and empty-state omission.
+- [x] Focus summary on demand after failed validation.
+- [x] Link summary entries to invalid controls with focus and scroll behavior.
+- [x] Preserve field-level error association; form validation and submission remain application-owned.
+- [x] Component-lab example, SSR assertions, and Playwright recovery/success tests.
+- [ ] Manual screen-reader evaluation and more complex cross-field/async validation examples.
+
+
+### Server-driven DataTable — implemented
+
+- [x] Controlled filter query and change callback.
+- [x] Controlled sort state and change callback.
+- [x] Controlled zero-based page index, page count, total row count and page-size callback.
+- [x] Current-page-only rendering without local filter/sort/slice in manual modes.
+- [x] Local simulated server example and Playwright behavior coverage.
+- [ ] Network integration example with abort/race protection and backend pagination contract.
+
+
+### Async query foundation — implemented
+
+- [x] Deterministic query-key hashing for serializable keys.
+- [x] In-flight request deduplication and stale-time cache reuse.
+- [x] Bounded in-memory cache with configurable cache lifetime.
+- [x] Retry count and retry-delay configuration.
+- [x] AbortSignal cancellation and protection from late stale responses.
+- [x] Query snapshots/subscriptions, React useAsyncQuery hook and refetch.
+- [x] Prefix invalidation, synchronous cache updates, removal and clear.
+- [ ] Add request lifecycle tests in a real React renderer and integration test with a live backend.
+- [ ] Add URL query-state synchronization, mutation helpers and optional persistence only after use cases are validated.

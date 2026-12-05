@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UDI design system foundations, reusable interface patterns and quality standards.">
+  <meta name="theme-color" content="#f5f3ef">
+  <title>UDI — Design Intelligence System</title>
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="UDI home"><span class="brand-mark">U</span><span>UDI<span class="brand-light"> / DESIGN SYSTEM</span></span></a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#foundations">Foundations</a>
+      <a href="#components">Components</a>
+      <a href="#quality">Quality</a>
+    </nav>
+    <a class="top-cta" href="../README.md">Read the library <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Page sections">
+      <p class="side-label">DESIGN SYSTEM</p>
+      <a class="side-link active" href="#overview">Overview</a>
+      <a class="side-link" href="#foundations">Foundations</a>
+      <a class="side-link" href="#components">Components</a>
+      <a class="side-link" href="#principles">Principles</a>
+      <a class="side-link" href="#quality">Quality gates</a>
+      <div class="side-note">
+        <span class="status-dot"></span>
+        <div><strong>Foundation 0.1</strong><small>Initial working system</small></div>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <section id="overview" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNIVERSAL DESIGN INTELLIGENCE</p>
+          <h1>Make every<br><em>interaction</em><br>intentional.</h1>
+          <p class="hero-text">A practical system for creating digital products that are clear, useful, accessible and built to perform — from the first sketch to the final release.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#foundations">Explore the system <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="../docs/UDI-OPERATING-MODEL.md">How it works <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="UDI quality model">
+          <div class="panel-top"><span>QUALITY MODEL</span><span class="panel-index">01 — 04</span></div>
+          <div class="quality-row"><span class="q-number">01</span><div><strong>Understand</strong><small>People, purpose, context</small></div><span class="q-mark">↗</span></div>
+          <div class="quality-row"><span class="q-number">02</span><div><strong>Design</strong><small>Structure, clarity, character</small></div><span class="q-mark">↗</span></div>
+          <div class="quality-row"><span class="q-number">03</span><div><strong>Build</strong><small>Accessible, responsive, robust</small></div><span class="q-mark">↗</span></div>
+          <div class="quality-row"><span class="q-number">04</span><div><strong>Verify</strong><small>Test, measure, improve</small></div><span class="q-mark">↗</span></div>
+          <div class="panel-foot"><span>THE WORK ISN'T DONE UNTIL IT WORKS.</span><span>UDI / 2026</span></div>
+        </div>
+        <div class="hero-index">01 <span>—</span> A SYSTEM FOR BETTER WORK</div>
+      </section>
+
+      <section class="intro-strip" aria-label="System focus">
+        <div><strong>Human-first</strong><span>Designed around real tasks</span></div>
+        <div><strong>Evidence-led</strong><span>Decisions that can be tested</span></div>
+        <div><strong>Production-minded</strong><span>Built for real environments</span></div>
+      </section>
+
+      <section id="foundations" class="section">
+        <div class="section-head"><div><p class="eyebrow">01 / FOUNDATIONS</p><h2>Small decisions.<br><em>Consistent outcomes.</em></h2></div><p class="section-summary">A shared visual language gives teams and agents a reliable starting point. Product-specific identity should always guide the final direction.</p></div>
+        <div class="foundation-grid">
+          <article class="foundation-card color-card"><div class="card-meta">COLOR / 01</div><h3>Warm neutral</h3><p>Quiet surfaces keep attention on the content.</p><div class="swatches"><span class="swatch swatch-ink"></span><span class="swatch swatch-paper"></span><span class="swatch swatch-line"></span><span class="swatch swatch-accent"></span><span class="swatch swatch-muted"></span></div><small>Ink · Paper · Border · Accent · Muted</small></article>
+          <article class="foundation-card type-card"><div class="card-meta">TYPOGRAPHY / 02</div><h3>Clear hierarchy</h3><div class="type-sample"><strong>Aa</strong><div><b>Display / 48</b><small>Body / 16 · Line height 1.55</small></div></div><p>Readable type scales should support the content's purpose and density.</p></article>
+          <article class="foundation-card space-card"><div class="card-meta">SPACING / 03</div><h3>Repeatable rhythm</h3><div class="space-bars"><span style="width:16px"></span><span style="width:24px"></span><span style="width:32px"></span><span style="width:48px"></span><span style="width:64px"></span></div><small>4 · 8 · 12 · 16 · 24 · 32 · 48 · 64</small></article>
+        </div>
+      </section>
+
+      <section id="components" class="section component-section">
+        <div class="section-head"><div><p class="eyebrow">02 / COMPONENTS</p><h2>Patterns with<br><em>a purpose.</em></h2></div><p class="section-summary">Reusable components should define their behavior, states, accessibility and responsive rules — not just their appearance.</p></div>
+        <div class="component-grid">
+          <article class="demo-card">
+            <div class="card-meta">ACTIONS / BUTTONS</div><h3>Clear next steps</h3><p>Use action hierarchy to make the primary task obvious.</p>
+            <div class="button-row"><span class="button primary">Primary action <span aria-hidden="true">→</span></span><span class="button secondary">Secondary</span></div>
+          </article>
+          <article class="demo-card">
+            <div class="card-meta">FORMS / INPUTS</div><h3>Helpful by default</h3><label class="field-label" for="email">Work email</label><input id="email" class="field" type="email" placeholder="you@company.com" aria-describedby="email-hint"><small id="email-hint" class="field-hint">Use an address you can access.</small>
+          </article>
+          <article class="demo-card status-card">
+            <div class="card-meta">FEEDBACK / STATUS</div><h3>Make state visible</h3><div class="status-line"><span class="status-pill">Ready</span><span>All required checks are recorded.</span></div><div class="status-line muted"><span class="status-pill neutral">In review</span><span>Manual verification is pending.</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="principles" class="principles">
+        <div><p class="eyebrow">03 / PRINCIPLES</p><h2>Not decoration.<br><em>Direction.</em></h2></div>
+        <ol><li><span>01</span>Start with the user's actual goal.</li><li><span>02</span>Make important things easy to understand.</li><li><span>03</span>Respect attention, access and time.</li><li><span>04</span>Measure the experience, not the mockup.</li></ol>
+      </section>
+
+      <section id="quality" class="quality-banner">
+        <div><p class="eyebrow">04 / QUALITY GATES</p><h2>Ship with<br><em>evidence.</em></h2><p>Every release should be tested against the task, the device, the content and the people using it.</p></div>
+        <a class="button light" href="../docs/QUALITY-GATES.md">Open quality checklist <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="footer"><span>UDI — UNIVERSAL DESIGN INTELLIGENCE</span><span>Built to be questioned, tested and improved.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

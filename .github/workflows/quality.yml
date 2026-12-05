@@ -1,0 +1,57 @@
+name: UDI quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  react-library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: packages/react/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: packages/react
+      - run: pnpm test
+        working-directory: packages/react
+      - run: pnpm typecheck
+        working-directory: packages/react
+      - run: pnpm pack --dry-run
+        working-directory: packages/react
+
+  nextjs-starter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: templates/software-nextjs/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: templates/software-nextjs
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: templates/software-nextjs
+      - run: pnpm typecheck
+        working-directory: templates/software-nextjs
+      - run: pnpm lint
+        working-directory: templates/software-nextjs
+      - run: pnpm exec playwright test
+        working-directory: templates/software-nextjs
+      - run: pnpm build
+        working-directory: templates/software-nextjs

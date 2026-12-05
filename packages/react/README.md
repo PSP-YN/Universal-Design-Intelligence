@@ -1,0 +1,111 @@
+# @udi/react
+
+React adapter for UDI's framework-neutral design tokens, accessible components and async query utilities.
+
+## Local package usage
+
+This package is currently local and unpublished. It supports React 18+ and React 19. Import the CSS once in the application entry point:
+
+```tsx
+import "@udi/react/tokens.css";
+import "@udi/react/styles.css";
+import { Alert, Badge, Button, Card, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
+```
+
+## Async query layer
+
+Create one QueryClient per application (or per isolated application/test scope), then provide it to hooks:
+
+```tsx
+import { QueryClient, useAsyncQuery } from "@udi/react";
+
+const queryClient = new QueryClient({ maxEntries: 100 });
+
+function UserList() {
+  const users = useAsyncQuery(queryClient, {
+    queryKey: ["users", { page: 1 }],
+    queryFn: async ({ signal }) => {
+      const response = await fetch("/api/users?page=1", { signal });
+      if (!response.ok) throw new Error("Could not load users");
+      return response.json() as Promise<Array<{ id: string; name: string }>>;
+    },
+    staleTime: 30_000,
+    cacheTime: 5 * 60_000,
+    retry: 2,
+  });
+
+  if (users.status === "loading") return <p>Loading users…</p>;
+  if (users.status === "error") return <p role="alert">Unable to load users.</p>;
+  return <ul>{(users.data ?? []).map((user) => <li key={user.id}>{user.name}</li>)}</ul>;
+}
+```
+
+### QueryClient API
+
+- `fetchQuery({ queryKey, queryFn, staleTime, cacheTime, retry, retryDelay })`: fetches, deduplicates in-flight work, reuses fresh cached data and retries bounded failures.
+- `getSnapshot(queryKey)` and `subscribe(queryKey, listener)`: read/subscribe to the immutable query snapshot.
+- `setQueryData(key, valueOrUpdater)`: synchronously update cached data and cancel an older request for that key.
+- `invalidateQueries(prefix)`: mark matching entries stale while retaining their data.
+- `cancelQueries(prefix)`: abort matching work and prevent late results from updating cache state.
+- `removeQueries(prefix)` / `clear()`: abort and remove matching entries.
+- `useAsyncQuery(client, options)`: React hook exposing `status`, `data`, `error`, `isFetching`, `updatedAt`, and `refetch()`.
+
+Query keys must contain serializable primitives, arrays and plain objects. Object keys are sorted during hashing. Include every variable that changes the query result in the key. Pass the provided AbortSignal to fetch or another abort-aware transport. A query function that ignores the signal cannot be forcibly stopped, but its late result is prevented from replacing state after cancellation or a newer request.
+
+Cache behavior: staleTime defaults to zero; cacheTime defaults to five minutes; maxEntries defaults to 100. Expired entries are removed on read and inactive entries are evicted when the configured bound is exceeded. This intentionally small client does not provide persistence, background polling, focus/reconnect refetching, mutation orchestration, devtools or cross-tab synchronization; it is not a drop-in replacement for TanStack Query.
+
+## Component usage
+
+```tsx
+<Container>
+  <Stack>
+    <h1>Manage your workspace</h1>
+    <TextField label="Workspace name" hint="Use a name your team recognizes." />
+    <Cluster>
+      <Button type="submit">Save workspace</Button>
+      <Button variant="secondary">Cancel</Button>
+      <Badge variant="success">Connected</Badge>
+    </Cluster>
+    <Card>Project overview</Card>
+  </Stack>
+</Container>
+```
+
+## Accessibility and interaction contract
+
+- Alert provides status semantics by default; critical danger messages use `role="alert"`.
+- Spinner includes an accessible status label and respects reduced-motion preferences.
+- Tabs implements the tablist/tab/tabpanel pattern, roving focus, Arrow keys, Home/End, disabled tabs and automatic/manual activation.
+- Dialog uses the native modal `<dialog>` element, labels the dialog, supports Escape cancellation and delegates controlled open state to the parent.
+- DataTable renders a caption, scoped column headers, stable row keys and an explicit empty state.
+- SelectField, TextareaField and CheckboxField provide visible labels, hint/error association and native form semantics.
+- Progress uses the native `<progress>` element; omit `value` for an indeterminate state.
+- DataTable uses a native table (not an ARIA grid) and supports client-side sorting, search, pagination, optional row selection and bulk actions.
+
+## Component contract
+
+- Button defaults to `type="button"`; set `type="submit"` explicitly inside forms.
+- Loading disables the button and exposes `aria-busy`.
+- TextField requires a visible label and associates hint/error text through `aria-describedby`.
+- Badge variants are not a replacement for text labels or accessible status announcements.
+- Import both token and component styles once. Product teams should customize semantic tokens to match their own brand.
+
+## Navigation, theme and density
+
+Breadcrumbs renders a labelled navigation landmark and ordered list. Pagination renders labelled previous/next controls and current-page semantics. Theme tokens support light, dark, system-preference, high-contrast and compact-density modes through root data attributes. Theme controls and persistence belong to the consuming application.
+
+## DropdownMenu
+
+DropdownMenu supports Arrow Up/Down, Home/End, Escape with trigger-focus restoration, outside pointer/focus dismissal, disabled-item skipping and focus on the first enabled item when opened. Use it for a short list of actions, not site navigation.
+
+## DataTable
+
+DataTable uses a native HTML table. It supports client-side search, sorting, pagination, page-size selection, loading/error/empty states and optional row selection. Server-driven filtering, sorting and pagination are controlled by the parent through the manual modes and callbacks; pass only the current server page. The parent owns transport and query state. Pair it with QueryClient/useAsyncQuery for abort-aware fetching and stale-response protection. Selection callbacks include only row objects currently supplied to the table, not every selected record on the server.
+
+## FormErrorSummary
+
+FormErrorSummary accepts `{ fieldId, label, message }` errors, renders only when errors exist, and provides focusable links to invalid controls. It complements field-level errors and does not own validation or submission.
+
+## Status
+
+Version 0.1.0. Starter primitives and a small async query client. Application-level tests, browser verification, accessibility review, visual regression and security review are required before being called stable.

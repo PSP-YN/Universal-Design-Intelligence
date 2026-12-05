@@ -1,0 +1,26 @@
+# Source books and local extracted corpus are research inputs; do not publish copyrighted files.
+*.pdf
+*.epub
+research/extracted/*.txt
+research/extracted/*.json
+research/extracted/don-norman-ocr/
+research/udi-knowledge.sqlite3
+research/udi-knowledge.sqlite3-shm
+research/udi-knowledge.sqlite3-wal
+__pycache__/
+.DS_Store
+node_modules/
+dist/
+coverage/
+.playwright/
+
+# Browser/build artifacts from framework starters
+**/.next/
+**/test-results/
+**/playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+*.pem
+*.key
+*.log

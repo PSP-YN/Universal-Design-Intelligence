@@ -1,0 +1,279 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+test("homepage exposes the main task and useful navigation", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/UDI Software Starter/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main");
+});
+test("primary navigation reaches the contact route", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation").getByRole("link", { name: "Contact" }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Define the problem");
+});
+test("mobile layout has no horizontal page overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+test("homepage has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+
+test("skip link receives keyboard focus first", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+});
+
+test("contact page has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/contact");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("unknown routes render a useful not-found page", async ({ page }) => {
+  await page.goto("/this-route-does-not-exist");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("This page does not exist");
+  await expect(page.getByRole("link", { name: "Go home" })).toHaveAttribute("href", "/");
+});
+
+test("component lab has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/components");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("tabs support arrow-key navigation and selection", async ({ page }) => {
+  await page.goto("/components");
+  const overview = page.getByRole("tab", { name: "Overview" });
+  const accessibility = page.getByRole("tab", { name: "Accessibility" });
+  await overview.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(accessibility).toBeFocused();
+  await expect(accessibility).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("End");
+  await expect(page.getByRole("tab", { name: "Accessibility" })).toBeFocused();
+});
+
+test("dialog opens modally and closes with Escape", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Open example dialog" }).click();
+  const dialog = page.getByRole("dialog", { name: "Confirm workspace action" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveJSProperty("open", true);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+
+test("data table exposes a caption, column headers and records", async ({ page }) => {
+  await page.goto("/components");
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  await expect(table.getByRole("columnheader")).toHaveCount(4);
+  await expect(table.getByRole("row")).toHaveCount(3);
+});
+
+
+test("component stylesheet is loaded from the local UDI package", async ({ page }) => {
+  await page.goto("/components");
+  const tab = page.getByRole("tab", { name: "Overview" });
+  const alert = page.getByRole("status").filter({ hasText: "Changes saved" });
+  await expect(tab).toHaveCSS("border-block-end-width", "3px");
+  await expect(alert).toHaveCSS("border-inline-start-width", "4px");
+});
+
+
+test("form controls expose labels, hints and native input semantics", async ({ page }) => {
+  await page.goto("/components");
+  await expect(page.getByLabel("Project status")).toBeVisible();
+  await expect(page.getByLabel("Implementation notes")).toBeVisible();
+  await expect(page.getByLabel("I have reviewed the accessibility checklist.")).toHaveAttribute("type", "checkbox");
+  await expect(page.getByRole("progressbar", { name: "Implementation progress" })).toHaveAttribute("value", "68");
+});
+
+test("breadcrumbs expose the current location in a labelled landmark", async ({ page }) => {
+  await page.goto("/components");
+  const breadcrumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(breadcrumbs.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+  await expect(breadcrumbs.getByText("Navigation patterns")).toHaveAttribute("aria-current", "page");
+});
+
+test("pagination changes page and disables boundary navigation", async ({ page }) => {
+  await page.goto("/components");
+  const pagination = page.getByRole("navigation", { name: "Pagination" });
+  await expect(pagination.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
+  await pagination.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByText("Page 3 of 12.")).toBeVisible();
+  await expect(pagination.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page");
+});
+
+
+test("theme controls update semantic tokens and density", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByLabel("Theme").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  const darkText = await page.locator("html").evaluate((element) => getComputedStyle(element).getPropertyValue("--udi-color-text").trim());
+  expect(darkText).toBe("#f1f3ed");
+  await page.getByLabel("Density").selectOption("compact");
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await page.getByLabel("High contrast").check();
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  const contrastText = await page.locator("html").evaluate((element) => getComputedStyle(element).getPropertyValue("--udi-color-text").trim());
+  expect(["#ffffff", "#fff"]).toContain(contrastText);
+});
+
+
+test("system dark preference themes the full starter surface", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(32, 37, 32)");
+  await expect(page.locator(".hero-art")).toHaveCSS("background-color", "rgb(32, 39, 32)");
+});
+
+test("appearance preferences persist after navigation", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByLabel("Theme").selectOption("dark");
+  await page.getByLabel("Density").selectOption("compact");
+  await page.getByLabel("High contrast").check();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+});
+
+
+test("dropdown menu supports keyboard navigation, disabled items and Escape", async ({ page }) => {
+  await page.goto("/components");
+  const trigger = page.getByRole("button", { name: "Project actions" });
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const menu = page.getByRole("menu", { name: "Project actions options" });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Edit project" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: "Edit project" })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeFocused();
+  await expect(menu.getByRole("menuitem", { name: "Archive" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("dropdown menu closes on outside pointer interaction", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Project actions" }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.getByRole("heading", { name: "Dropdown menu" }).click();
+  await expect(page.getByRole("menu")).toBeHidden();
+});
+
+test("data table sorts rows in both directions with accessible sort state", async ({ page }) => {
+  await page.goto("/components");
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  const workItem = table.getByRole("button", { name: /Work item/ });
+  await workItem.click();
+  await expect(table.getByRole("columnheader", { name: /Work item/ })).toHaveAttribute("aria-sort", "ascending");
+  await expect(table.getByRole("row").nth(1)).toContainText("Accessible primitives");
+  await workItem.click();
+  await expect(table.getByRole("columnheader", { name: /Work item/ })).toHaveAttribute("aria-sort", "descending");
+  await expect(table.getByRole("row").nth(1)).toContainText("Visual regression");
+});
+
+test("data table search filters records and reports the result count", async ({ page }) => {
+  await page.goto("/components");
+  const region = page.getByRole("region", { name: "UDI component implementation" });
+  const search = region.getByRole("searchbox", { name: "Search records" });
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  await search.fill("keyboard");
+  await expect(table.getByRole("row")).toHaveCount(2);
+  await expect(table.getByRole("row").nth(1)).toContainText("Keyboard interactions");
+  await expect(page.getByText("Showing 1–1 of 1 records")).toBeVisible();
+  await search.fill("does-not-exist");
+  await expect(table.getByText("No matching records.")).toBeVisible();
+  await expect(page.getByText("0 records")).toBeVisible();
+});
+
+test("data table page size changes visible rows and pagination", async ({ page }) => {
+  await page.goto("/components");
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await page.getByRole("region", { name: "UDI component implementation" }).getByLabel("Rows per page").selectOption("10");
+  await expect(table.getByRole("row")).toHaveCount(4);
+  await expect(page.getByText("Showing 1–3 of 3 records")).toBeVisible();
+});
+
+
+test("data table selects visible rows and performs a bulk action", async ({ page }) => {
+  await page.goto("/components");
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  const selectAll = page.getByRole("checkbox", { name: "Select all visible udi component implementation status" });
+  await selectAll.check();
+  await expect(page.getByText("2 selected")).toBeVisible();
+  await page.getByRole("button", { name: "Mark reviewed" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "2 item(s) selected for review." })).toBeVisible();
+  await selectAll.uncheck();
+  await expect(page.getByText("2 selected")).toHaveCount(0);
+  await expect(table.getByRole("row")).toHaveCount(3);
+});
+
+test("data table supports individual selection and clearing selection", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("checkbox", { name: "Select udi component implementation status row UDI-01" }).check();
+  await expect(page.getByText("1 selected")).toBeVisible();
+  await page.getByRole("button", { name: "Clear selection" }).click();
+  await expect(page.getByText("1 selected")).toHaveCount(0);
+});
+
+
+test("form error summary receives focus and links to the invalid field", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Validate example form" }).click();
+  const summary = page.getByRole("alert").filter({ has: page.getByRole("heading", { name: "There is a problem" }) });
+  await expect(summary).toBeVisible();
+  await expect(page.getByRole("heading", { name: "There is a problem" })).toBeFocused();
+  await expect(page.getByText("Email address: Enter your email address.")).toBeVisible();
+  await summary.getByRole("link", { name: /Email address/ }).click();
+  await expect(page.getByLabel("Email address")).toBeFocused();
+  await expect(page.getByLabel("Email address")).toHaveAttribute("aria-invalid", "true");
+});
+
+test("valid example form clears errors and reports local validation success", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByLabel("Email address").fill("person@example.com");
+  await page.getByRole("button", { name: "Validate example form" }).click();
+  await expect(page.getByRole("heading", { name: "There is a problem" })).toHaveCount(0);
+  await expect(page.getByLabel("Email address")).not.toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("status").filter({ hasText: "passed client-side validation" })).toBeVisible();
+});
+
+
+test("server-driven data table delegates filtering sorting and pagination to its owner", async ({ page }) => {
+  await page.goto("/components");
+  const table = page.getByRole("table", { name: "Server-driven work items" });
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await expect(table.getByRole("row").nth(1)).toContainText("Access review");
+  await page.getByRole("navigation", { name: "Server-driven work items pages" }).getByRole("button", { name: "Next" }).click();
+  await expect(table.getByRole("row").nth(1)).toContainText("Billing controls");
+  await expect(page.getByText("Showing 3–4 of 5 records")).toBeVisible();
+  const serverRegion = page.getByRole("region", { name: "Server-driven work items" });
+  await serverRegion.getByLabel("Rows per page").selectOption("3");
+  await expect(table.getByRole("row")).toHaveCount(4);
+  await expect(page.getByText("Showing 1–3 of 5 records")).toBeVisible();
+  await serverRegion.getByRole("searchbox", { name: "Search records" }).fill("customer");
+  await expect(table.getByRole("row")).toHaveCount(2);
+  await expect(table.getByRole("row").nth(1)).toContainText("Customer portal");
+  await expect(page.getByText("Showing 1–1 of 1 records")).toBeVisible();
+  await table.getByRole("button", { name: /Work item/ }).click();
+  await expect(table.getByRole("columnheader", { name: /Work item/ })).toHaveAttribute("aria-sort", "ascending");
+});

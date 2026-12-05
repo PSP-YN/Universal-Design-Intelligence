@@ -1,0 +1,136 @@
+# UDI Build Log
+
+## 2026-12-05 — Next.js software starter and browser quality gate
+
+### Implemented
+- Added `templates/software-nextjs/`, a Next.js App Router + React + TypeScript product shell.
+- Added responsive page layout, shared UDI package tokens/styles, reusable link/button primitive, product brief, contact placeholder, 404 page and route error boundary.
+- Added metadata defaults, canonical metadata, Open Graph/Twitter metadata, `robots.ts` and `sitemap.ts`.
+- Added Playwright + axe-core browser test harness and pinned dependency lockfile.
+- Added desktop/mobile production screenshots under `showcase/screenshots/nextjs-starter-*`.
+- Updated operating skill, quality gates, roadmap, README and root ignore rules.
+
+### Verification performed
+- Next.js 16.5.0 production build: passed; home, contact, not-found, robots and sitemap routes prerendered.
+- TypeScript: passed.
+- ESLint: passed.
+- Playwright Chromium: 7/7 passed.
+  - Homepage landmarks/title and skip link
+  - Primary navigation journey
+  - Mobile horizontal overflow
+  - Keyboard focus on skip link
+  - Homepage axe scan using WCAG 2.0/2.1/2.2 A/AA tags
+  - Contact page axe scan using the same tags
+  - Not-found route behavior
+- React adapter at initial release: build and 8 SSR smoke assertions passed; package dry-run passed.
+- Root Python scripts compile; token JSON validates; static HTML audit reports 0 errors; SEO hygiene audit reports 0 errors and one expected missing-canonical warning on the local showcase.
+- Production screenshots captured at 1440×1100 and 390×844 and visually inspected.
+
+### Defects found and fixed during verification
+- Axe first identified insufficient contrast on small decorative labels; colors were darkened.
+- WCAG 2.2 target-size checks then identified small header text links; interactive header targets were expanded to at least 44px high.
+- The full browser suite passed after those fixes.
+
+### Limitations
+- Automated axe checks do not certify WCAG conformance. Screen-reader, zoom/reflow, manual keyboard review, and task-based user testing remain required.
+- No production domain is configured; `NEXT_PUBLIC_SITE_URL` remains an example placeholder.
+- No deployment, analytics, conversion experiment or field Core Web Vitals measurement has been performed.
+- No changes were made to JARVIS.
+
+## 2026-12-05 — React component expansion
+
+### Implemented
+- Added `Alert` with explicit status/alert semantics and four variants.
+- Added `Spinner` with an accessible status label and reduced-motion handling.
+- Added `Tabs` with roving focus, Left/Right Arrow, Home/End, disabled-tab skipping, and automatic/manual activation modes.
+- Added `Dialog` backed by the native modal `<dialog>` element, controlled open state, labelled title/description and Escape cancellation.
+- Added generic semantic `DataTable` with caption, scoped column headers, stable row keys, alignment and empty state.
+- Added `SelectField`, `TextareaField` and `CheckboxField` with visible labels and hint/error associations.
+- Added native `Progress` with determinate/indeterminate modes and accessible labeling.
+- Added shared CSS, local package dependency in the Next.js starter and interactive `/components` reference route.
+- Added Playwright tests for tab keyboard behavior, dialog open/Escape close, table semantics and axe scans of the component route.
+
+### Verification
+- React typecheck and build: passed.
+- React SSR smoke: 21 assertions passed.
+- Next.js TypeScript and ESLint: passed.
+- Playwright Chromium: 13/13 passed.
+- Axe WCAG 2.0/2.1/2.2 A/AA tagged scans: 3 routes passed with zero detected violations. A browser assertion verifies that the shared package CSS is actually loaded.
+- Optimized Next.js production build: passed; `/`, `/components`, `/contact`, not-found, robots and sitemap routes generated.
+
+### Issues discovered and resolved
+- The initial Playwright run reused an old production server on port 3000, which served a stale build. The test harness now refuses to reuse an existing server (`reuseExistingServer: false`); rerun against a fresh dev server passed.
+- The tabs keyboard test exposed incorrect Home/End handling when the last tab was disabled. Focus now targets the first/last enabled tab.
+- axe identified old/stale header target sizes in the stale server; after fresh-server validation the homepage passed without suppressing the rule.
+
+### Remaining limits
+- Dialog has not been manually evaluated with multiple screen readers; native behavior should still be verified in supported browsers.
+- Tabs tests cover automatic activation and basic keyboard navigation; manual activation, RTL, dynamic tab removal and focus restoration need further tests.
+- DataTable is not a sortable/filterable data grid; those interaction patterns require separate requirements and testing.
+- Visual regression, multi-browser, manual keyboard/screen-reader and real-user tests remain pending.
+
+
+### Visual verification follow-up
+- The first component-lab screenshot revealed that the Next.js app still imported an older local CSS snapshot, so several new component styles were not visible despite passing semantic browser tests.
+- Fixed the root layout to import `@udi/react/tokens.css` and `@udi/react/styles.css` directly from the local package.
+- Added a browser assertion for tab and alert computed styles; all 12 tests passed after the change; subsequent form/progress increment raised the suite to 13 passing tests.
+- Re-captured and visually inspected the production component-lab desktop screenshot. Desktop and mobile component-lab screenshots are saved alongside the starter screenshots.
+
+
+## 2026-12-05 — Form and progress primitives
+
+- Added SelectField, TextareaField, CheckboxField and Progress to `@udi/react`.
+- Added form-control examples to `/components`, with label and native input semantics verified in Chromium.
+- React SSR smoke checks 21 assertions. React typecheck/build, Next.js TypeScript, ESLint, all 13 Playwright tests and the optimized production build passed.
+
+
+## Navigation primitive increment
+
+Added Breadcrumbs and Pagination to the React package and component lab. Breadcrumbs uses a labelled navigation landmark and marks the current page. Pagination exposes a compact page range, previous/next controls, and the current page using aria-current. React typecheck/build and 26 SSR assertions passed. Next.js typecheck, ESLint, 15 Playwright Chromium tests, and optimized production build passed.
+
+
+## Theme and density increment
+
+Added semantic token modes for system/light/dark, high contrast, and compact density. Added consuming-app theme controls to the component lab; the React library itself does not mutate global document state. Verified theme/density interaction in Playwright. React typecheck/build and 26 SSR assertions, Next.js typecheck, ESLint, 16 Playwright Chromium tests, and optimized production build passed.
+
+
+## Full starter theme coverage
+
+Extended semantic theme tokens across the Next.js landing page, custom dashboard illustration, header/navigation, panels, footer, forms and shared component states. System dark mode is applied automatically. Appearance preferences persist in local storage and a small pre-hydration bootstrap applies them before first paint. Added tests for system-dark surfaces and persistence across navigation. Typecheck, ESLint and all 18 Chromium tests passed.
+
+
+## Dropdown menu increment
+
+Added DropdownMenu to the React package and component lab. It implements first-enabled-item focus, Arrow Up/Down navigation, Home/End, Escape with trigger restoration, disabled-item skipping, and outside pointer/focus dismissal. Added browser tests for keyboard and outside-click behavior. React typecheck/build and 29 SSR assertions passed; Next.js typecheck, ESLint, and 20 Chromium tests passed.
+
+
+## DataTable: sorting, search and pagination
+
+Extended the native semantic DataTable with optional sortable columns, accessible sort state, global search, client-side pagination and page-size selection, result counts, and loading/error/empty states. The component lab demonstrates sorting/search and a two-row page. Automated browser checks cover both sort directions, filtering/no-match, page-size changes, and existing table semantics. These are client-side operations over supplied rows; server-side table state and selection/bulk actions remain future work.
+
+
+## DataTable selection and bulk actions
+
+Added optional row selection with controlled or internal state, visible-page select-all/clear behavior, an indeterminate header checkbox, selected-row count, clear-selection control, and configurable bulk action callbacks. The component lab demonstrates a non-destructive review action. Selection uses native checkboxes and the table remains a semantic HTML table rather than claiming ARIA grid behavior.
+
+
+## Form error recovery increment
+
+Added FormErrorSummary to the React package. It renders a form-level alert only when errors exist, provides links to corresponding controls, focuses/scrolls the selected control when a link is activated, and can focus its heading when mounted after a failed submission. Added a working local-validation example to the component lab and browser coverage for failed validation, focus movement, error clearing and successful local validation. The component intentionally does not own form state, validation rules or network submission.
+
+
+## Server-driven DataTable increment
+
+Added opt-in controlled manual modes for filtering, sorting and pagination. The parent supplies the current page, zero-based page index, page count, total matching row count, filter query and sort state. User actions emit callbacks; the component does not locally re-filter, re-sort or slice the server page. Added a component-lab example with a local in-memory query handler and browser coverage for page changes, filtering, sorting and result ranges. Network fetching, debounce, cancellation, race protection and server selection semantics remain application-owned.
+
+
+Verification after server-driven DataTable work: React typecheck and 32 SSR assertions pass; Next.js typecheck and lint pass; 28 Playwright Chromium tests pass; optimized production build passes. The server-mode browser example covers controlled filtering, sorting, page changes, page-size changes and total-result ranges.
+
+
+## 2026-12-05 — Async query foundation
+
+Implemented a dependency-free QueryClient and React useAsyncQuery hook in the React adapter. The client supports deterministic serializable query keys, in-flight deduplication, stale-time cache reuse, bounded cache entry count, cache expiry on access, retries with configurable delay, AbortSignal cancellation, late-response suppression, subscriptions, refetch, cache updates, prefix invalidation and removal.
+
+Added a Node test suite for key hashing, deduplication, cache reuse, cache update, invalidation retaining stale data, retries, cancellation/race suppression, bounded eviction and removal. Updated the React package usage guide and roadmap.
+
+The first Next.js browser run correctly exposed a stale local package snapshot; the starter dependency was force-refreshed. Port 3000 was occupied by an unrelated process that could not be terminated with the current user permissions, so the Playwright test server was moved to port 3100 rather than interfering with that process.
