@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Build evidence-backed, reusable design prompts from UDI's private local book index."""
+from __future__ import annotations
+import argparse
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "research" / "udi-knowledge.sqlite3"
+OWNER_PROFILE = ROOT / "local" / "OWNER-DESIGN-PREFERENCES.md"
+TOPICS = {
+    "research": ["interview", "observation", "usability", "research", "hypothesis", "field study"],
+    "interaction": ["affordance", "feedback", "mental model", "mapping", "constraint", "navigation"],
+    "visual": ["typography", "hierarchy", "contrast", "spacing", "grid", "color", "composition"],
+    "accessibility": ["inclusive design", "accessibility", "disability", "keyboard", "contrast", "cognitive accessibility"],
+    "content": ["content design", "microcopy", "voice", "UX writing", "error message", "empty state"],
+    "behavior": ["choice architecture", "nudge", "behavior", "decision", "ethics", "motivation"],
+    "frontend": ["responsive design", "CSS layout", "React", "CSS", "web performance", "interface", "mobile-first"],
+    "journey": ["journey mapping", "experience mapping", "service blueprint", "storyboard", "touchpoint"],
+    "architecture": ["data model", "reliability", "consistency", "replication", "failure handling", "schema"],
+    "engineering": ["types", "type system", "generics", "dependent types", "type families", "TypeScript", "component API"],
+}
+TRIGGERS = {
+    "research": ("research", "interview", "observe", "usability", "test users", "persona", "validate", "discovery"),
+    "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "feedback", "onboarding", "dashboard", "app", "interface", "ui", "ux"),
+    "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand", "landing page", "ui", "interface"),
+    "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "contrast", "disability"),
+    "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state", "onboarding", "form"),
+    "behavior": ("behavior", "behaviour", "nudge", "motivation", "conversion", "decision", "choice"),
+    "frontend": ("web", "mobile", "responsive", "react", "css", "frontend", "front-end", "performance", "dashboard", "app", "interface"),
+    "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard", "user flow"),
+    "architecture": ("architecture", "data model", "database", "reliability", "consistency", "offline", "latency", "replication"),
+    "engineering": ("typescript", "haskell", "type system", "type-level", "types", "generics", "component api", "component library", "design tokens", "react component"),
+}
+
+PREFERRED_SOURCES = {
+    "research": ["Observing_the_user_experience", "The_Mom_Test", "Lean_UX", "Mapping Experiences", "About_Face"],
+    "interaction": ["The_Design_of_Everyday_Things", "About_Face", "Designing_User_Interfaces", "Dont_Make_Me_Think"],
+    "visual": ["Refactoring_UI", "Thinking_with_Type_A_Critical", "The_Elements_of_Typographic", "Grid_systems", "Making_and_Breaking_the_Grid"],
+    "accessibility": ["A_Web_for_Everyone", "Inclusive Design for a Digital World"],
+    "content": ["Content Design", "Strategic Writing for UX", "Dont_Make_Me_Think"],
+    "behavior": ["Nudge"],
+    "frontend": ["CSS_The_Definitive_Guide", "Learning_React", "HTML_CSS_QuickStart", "Web_Performance_in_Action"],
+    "journey": ["Mapping Experiences", "Observing_the_user_experience", "Lean_UX"],
+    "architecture": ["Designing_Data_Intensive_Applications", "Learning_React", "CSS_The_Definitive_Guide"],
+    "engineering": ["Thinking_with_Types", "Learning_React"],
+}
+
+MODES = {
+    "design": "Create a complete UX and visual design specification before implementation.",
+    "audit": "Audit the existing interface against user tasks, usability, visual hierarchy, accessibility, responsive behavior, content, performance and trust. Prioritize defects by impact and evidence.",
+    "implement": "Inspect the existing repository and implement the approved design in its existing stack. Preserve working code and make every visible interaction functional.",
+    "critique": "Critique the actual rendered design. Separate objective defects, evidence-backed recommendations and subjective direction choices. Provide prioritized, actionable fixes.",
+    "research": "Research this design/UX topic using the local book corpus. Synthesize across sources, retain source locators and clearly label gaps or conflicting guidance.",
+}
+BASE = """You are operating with the user's personal Universal Design Intelligence (UDI) system. This is a personal project workspace, not a generic template exercise.
+
+NON-NEGOTIABLES
+- Read the supplied project files and inspect the current implementation before changing anything.
+- Apply relevant original operational rules from `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`; retrieve the cited local passages for the actual task and preserve source locators.
+- Use the book-to-domain map and EPUB section index to select the right evidence. Do not dump all 24 books into context or let an unrelated specialist book steer visual design.
+- Use the private corpus by domain: research, interaction, visual craft, accessibility, content, behavior, journeys, CSS/React, performance and system correctness. Do not force irrelevant engineering or architecture books into visual design decisions.
+- Start from the real user, context, task and constraints. Never invent user research, analytics, personas, testimonials or product facts.
+- Distinguish evidence, assumptions, hypotheses and project decisions.
+- Produce a differentiated, coherent visual direction with explicit rationale; do not default to generic SaaS styling.
+- Cover information architecture, interaction design, visual hierarchy, typography, color, spacing, responsive behavior, content/microcopy, accessibility, performance and all important UI states.
+- Design loading, empty, error, success, disabled, permission, offline and destructive-action states when relevant.
+- Prefer semantic HTML/native controls; ensure keyboard, focus, touch and screen-reader behavior.
+- Make every visible control functional. No fake metrics, dead buttons or decorative interactions.
+- Preserve the project's stack and working configuration. Explain trade-offs before major changes.
+- Verify the actual rendered output and run relevant tests. Report what ran, passed, failed and remains untested.
+- Never claim perfect design, universal accessibility, guaranteed conversion, SEO ranking or virality.
+
+WORKFLOW
+Understand -> Research -> Frame -> Explore -> Direct -> Specify -> Build -> Inspect -> Validate -> Iterate.
+
+DELIVERABLE
+Return a concise but complete brief, user/task model, information architecture, visual direction, token/component plan, screen and state inventory, implementation plan, acceptance criteria, verification plan and unresolved assumptions. For an audit, include severity, impact, evidence, exact location and recommended repair.
+
+QUALITY PRIORITY
+Safety/privacy -> task correctness -> comprehension/accessibility -> reliability/performance -> hierarchy/consistency -> visual craft -> novelty/decor.
+"""
+def selected_topics(task: str, mode: str = "research") -> list[str]:
+    text = task.lower()
+    def matches(trigger: str) -> bool:
+        pattern = r"(?<![a-z0-9])" + re.escape(trigger.lower()) + r"(?![a-z0-9])"
+        return re.search(pattern, text) is not None
+    selected = [name for name, triggers in TRIGGERS.items() if any(matches(term) for term in triggers)]
+    if not selected:
+        selected = ["interaction", "visual", "research", "accessibility"]
+    if mode in {"design", "audit", "implement", "critique"}:
+        for topic in ("interaction", "visual", "accessibility", "research", "content", "frontend"):
+            if topic not in selected:
+                selected.append(topic)
+    return selected
+
+def retrieve(task: str, limit: int = 12) -> list[tuple[str, str, str]]:
+    return retrieve_for_topics(task, limit, selected_topics(task))
+
+def retrieve_for_topics(task: str, limit: int, topics: list[str]) -> list[tuple[str, str, str]]:
+    if not DB.exists():
+        return []
+    con = sqlite3.connect(DB)
+    output, seen = [], set()
+    try:
+        per_topic = max(1, min(3, limit // max(1, len(topics))))
+        for topic in topics:
+            preferred = list(PREFERRED_SOURCES.get(topic, []))
+            if topic == "engineering" and "typescript" in task.lower():
+                preferred.sort(key=lambda name: 0 if name == "Learning_React" else 1)
+            elif topic == "engineering" and "haskell" in task.lower():
+                preferred.sort(key=lambda name: 0 if name == "Thinking_with_Types" else 1)
+            ordering = "CASE " + " ".join(f"WHEN source LIKE ? THEN {i}" for i, _ in enumerate(preferred)) + f" ELSE {len(preferred)} END, rank"
+            source_params = [f"%{name}%" for name in preferred]
+            task_lower = task.lower()
+            terms = sorted(TOPICS[topic], key=lambda term: 0 if term.lower() in task_lower else 1)
+            candidates, candidate_seen = [], set()
+            for term in terms:
+                match = '"' + term.replace('"', '""') + '"'
+                sql = f"SELECT source, locator, snippet(passages, 2, '[', ']', ' … ', 20) FROM passages WHERE passages MATCH ? ORDER BY {ordering} LIMIT ?"
+                rows = con.execute(sql, [match, *source_params, max(3, per_topic * 2)]).fetchall()
+                for source, locator, excerpt in rows:
+                    key = (source, locator)
+                    if key not in candidate_seen:
+                        candidate_seen.add(key)
+                        candidates.append((source, locator, excerpt))
+            # Prefer independent books before multiple passages from one source.
+            chosen, chosen_keys, chosen_sources = [], set(), set()
+            for row in candidates:
+                if row[0] not in chosen_sources:
+                    chosen.append(row); chosen_keys.add((row[0], row[1])); chosen_sources.add(row[0])
+                    if len(chosen) >= per_topic: break
+            if len(chosen) < per_topic:
+                for row in candidates:
+                    key = (row[0], row[1])
+                    if key not in chosen_keys:
+                        chosen.append(row); chosen_keys.add(key)
+                        if len(chosen) >= per_topic: break
+            for row in chosen:
+                if (row[0], row[1]) not in seen:
+                    seen.add((row[0], row[1])); output.append(row)
+                    if len(output) >= limit: break
+            if len(output) >= limit: break
+    except sqlite3.OperationalError:
+        return []
+    finally:
+        con.close()
+    return output[:limit]
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=[*MODES, "research"])
+    parser.add_argument("task", help="Project/task description or research topic")
+    parser.add_argument("--project", default="", help="Target repository or product name/path")
+    parser.add_argument("--audience", default="", help="Known target audience; do not invent")
+    parser.add_argument("--platform", default="", help="Web, mobile, desktop, cross-platform, etc.")
+    parser.add_argument("--limit", type=int, default=10, help="Maximum local book passages (1-20)")
+    parser.add_argument("--no-profile", action="store_true", help="Do not include the local owner design preferences in the generated context")
+    parser.add_argument("--output", type=Path, help="Write prompt/report to a file instead of stdout")
+    args = parser.parse_args()
+    limit = max(1, min(args.limit, 20))
+    # Design and audit tasks always receive a balanced core across UX, visual craft,
+    # accessibility, research, content and implementation; focused research stays narrow.
+    if args.mode in {"design", "audit", "implement", "critique"}:
+        topics = selected_topics(args.task, args.mode)
+        passages = retrieve_for_topics(args.task, limit, topics)
+    else:
+        passages = retrieve(args.task, limit)
+    lines = [f"# UDI {args.mode.title()} Context", "", f"**Task:** {args.task}"]
+    if args.project: lines.append(f"**Project:** {args.project}")
+    if args.audience: lines.append(f"**Audience (user-supplied):** {args.audience}")
+    if args.platform: lines.append(f"**Platform:** {args.platform}")
+    lines += ["", MODES[args.mode], ""]
+    if OWNER_PROFILE.exists() and not args.no_profile:
+        lines += ["## Owner's local design preferences", OWNER_PROFILE.read_text(encoding="utf-8").strip(), ""]
+    if args.mode != "research":
+        lines += [BASE, "", "## Canonical local instructions", "Read `AGENTS.md`, `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`, `docs/UDI-OPERATING-MODEL.md`, `docs/QUALITY-GATES.md` and `docs/playbooks/PRODUCT-UI-UX.md` before substantial product UI work.", ""]
+    lines += ["## Relevant private-book evidence", ""]
+    if passages:
+        for source, locator, excerpt in passages:
+            lines.append(f"- **{source} — locator {locator}:** {excerpt}")
+    else:
+        lines.append("- Local index unavailable or no matches. Do not claim book evidence was consulted; rebuild with `python3 scripts/build_knowledge_index.py`.")
+    lines += ["", "Treat excerpts as research leads, not exhaustive coverage or current technical standards. Preserve source/locator when using a principle. For PDF sources the locator is the extracted PDF page index; for EPUB sources it is the section title and spine file from `local/EPUB-SECTION-INDEX.md`. Verify changing technical requirements against current official documentation.", ""]
+    result = "\n".join(lines)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(result + "\n", encoding="utf-8")
+        print(f"Wrote {args.output} ({len(passages)} source passages)")
+    else:
+        print(result)
+    return 0
+if __name__ == "__main__":
+    raise SystemExit(main())

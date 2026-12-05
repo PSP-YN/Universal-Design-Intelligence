@@ -13,6 +13,8 @@ def chunks(text):
     # PDF text is page-delimited by form feeds. EPUB has no stable page numbers.
     pages=text.split("\f")
     for page_no,page in enumerate(pages,1):
+        marker = re.search(r"\[EPUB SECTION: ([^\]]+)\]", page)
+        locator = f"EPUB section: {marker.group(1)}" if marker else str(page_no)
         page=re.sub(r"[ \t]+"," ",page)
         page=re.sub(r"\n{3,}","\n\n",page).strip()
         if not page: continue
@@ -22,7 +24,7 @@ def chunks(text):
             if end<len(page):
                 boundary=max(page.rfind(". ",start,end),page.rfind("\n",start,end),page.rfind(" ",start,end))
                 if boundary>start+CHUNK//2: end=boundary+1
-            yield page_no,page[start:end].strip()
+            yield locator,page[start:end].strip()
             if end>=len(page): break
             start=max(start+1,end-OVERLAP)
 

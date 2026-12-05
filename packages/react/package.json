@@ -14,8 +14,14 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./dist/tokens.css"
+    "./styles.css": {
+      "types": "./dist/styles-css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/tokens-css.d.ts",
+      "default": "./dist/tokens.css"
+    }
   },
   "files": [
     "dist",
@@ -23,8 +29,9 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc && cp ../tokens/udi.css dist/tokens.css && cp ../tokens/components.css dist/styles.css",
-    "test": "pnpm run build && node tests/ssr-smoke.mjs && node tests/query-client.mjs && node tests/url-table-state.mjs && node tests/form-hook.mjs"
+    "build": "tsc && cp ../tokens/udi.css dist/tokens.css && cp ../tokens/components.css dist/styles.css && rm -f dist/tokens-css.js dist/tokens-css.js.map dist/styles-css.js dist/styles-css.js.map",
+    "test": "pnpm run build && node tests/ssr-smoke.mjs && node tests/query-client.mjs && node tests/url-table-state.mjs && node tests/form-hook.mjs",
+    "test:consumer": "bash ../../scripts/test-packed-consumer.sh"
   },
   "peerDependencies": {
     "react": ">=18"

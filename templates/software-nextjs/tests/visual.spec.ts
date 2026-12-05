@@ -37,7 +37,7 @@ test("workspace mobile navigation visual baseline", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/workspace");
   await prepareStableScreenshot(page);
-  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("button", { name: "Menu, open navigation" }).click();
   await expect(page.getByRole("dialog", { name: "Navigation" })).toBeVisible();
   await expect(page).toHaveScreenshot("workspace-mobile-navigation.png", {
     fullPage: false,

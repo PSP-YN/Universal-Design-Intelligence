@@ -3,11 +3,28 @@
 from pathlib import Path
 from zipfile import ZipFile
 from html.parser import HTMLParser
+from urllib.parse import unquote
 import subprocess, json, xml.etree.ElementTree as ET, posixpath
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "extracted"
 OCR = OUT / "The_Design_of_Everyday_Things_OCR.txt"
+
+class LinkTitles(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.current=None; self.parts=[]; self.mapping={}
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            href = dict(attrs).get("href")
+            if href: self.current = [unquote(href.split("#", 1)[0]), []]
+    def handle_data(self, data):
+        if self.current is not None: self.current[1].append(data)
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self.current is not None:
+            href, parts = self.current
+            title = " ".join(" ".join(parts).split())
+            if href and title: self.mapping[href] = title
+            self.current = None
 
 class PlainText(HTMLParser):
     def __init__(self):
@@ -29,7 +46,8 @@ def epub_text(path):
         if opf:
             tree=ET.fromstring(z.read(opf))
             ns={"opf":"http://www.idpf.org/2007/opf"}
-            manifest={x.attrib.get("id"):x.attrib.get("href") for x in tree.findall(".//opf:manifest/opf:item",ns)}
+            manifest_items=tree.findall(".//opf:manifest/opf:item",ns)
+            manifest={x.attrib.get("id"):x.attrib.get("href") for x in manifest_items}
             spine=tree.find(".//opf:spine",ns)
             if spine is not None:
                 base=posixpath.dirname(opf)
@@ -37,12 +55,42 @@ def epub_text(path):
                     href=manifest.get(item.attrib.get("idref"))
                     if href: ordered.append(posixpath.normpath(posixpath.join(base,href)))
         if not ordered: ordered=sorted(n for n in names if n.lower().endswith((".xhtml",".html",".htm")))
+        if not opf: manifest_items=[]; base=""
+        titles = {}
+        for item in manifest_items:
+            href = item.attrib.get("href", "")
+            resolved = posixpath.normpath(posixpath.join(base, href))
+            if "nav" in item.attrib.get("properties", "").split() and resolved in names:
+                parser = LinkTitles(); parser.feed(z.read(resolved).decode("utf-8", "replace"))
+                titles.update({posixpath.normpath(posixpath.join(base, k)): v for k, v in parser.mapping.items()})
+            if item.attrib.get("media-type") == "application/x-dtbncx+xml":
+                ncx_path = resolved
+                if ncx_path in names:
+                    ncx = ET.fromstring(z.read(ncx_path))
+                    for point in ncx.iter():
+                        if point.tag.rsplit("}", 1)[-1] != "navPoint": continue
+                        labels = [" ".join((x.text or "").split()) for x in point.iter() if x.tag.rsplit("}", 1)[-1] == "text" and (x.text or "").strip()]
+                        content = next((x for x in point.iter() if x.tag.rsplit("}", 1)[-1] == "content"), None)
+                        if labels and content is not None:
+                            src = content.attrib.get("src", "").split("#", 1)[0]
+                            title = next((label for label in labels if not label.isdigit()), labels[-1])
+                            if src:
+                                key = posixpath.normpath(posixpath.join(base, unquote(src)))
+                                if key not in titles:
+                                    titles[key] = title
         for name in ordered:
             if name not in names: continue
             parser=PlainText()
             parser.feed(z.read(name).decode("utf-8","replace"))
-            chunks.append("".join(parser.parts))
-    return "\n".join(chunks)
+            body = "".join(parser.parts).strip()
+            if body:
+                heading_lines = [line.strip() for line in body.splitlines() if line.strip()]
+                heading = " ".join(heading_lines[:2]) if heading_lines else ""
+                title = titles.get(name, "")
+                if not title or title.isdigit() or len(title) < 3:
+                    title = heading or posixpath.basename(name)
+                chunks.append(f"[EPUB SECTION: {title} | {name}]\n{body}")
+    return "\f".join(chunks)
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)

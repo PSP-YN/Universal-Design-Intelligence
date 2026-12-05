@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "udi:audit": "node ../../scripts/udi_browser_audit.mjs"
   },
   "dependencies": {
     "@udi/react": "file:../../packages/react",

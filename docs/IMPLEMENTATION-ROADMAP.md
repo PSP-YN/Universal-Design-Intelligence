@@ -4,10 +4,13 @@
 - [x] Locate 24 source books in the project root (19 PDFs, 5 EPUBs)
 - [x] Extract searchable text from all 24 documents
 - [x] OCR the scanned Don Norman PDF (261 pages)
-- [x] Build a local SQLite FTS5 index (11,224 passages)
+- [x] Build a local SQLite FTS5 index (11,288 passages)
 - [x] Add initial source register and cross-source synthesis notes
+- [x] Preserve EPUB spine sections and navigation headings as searchable locators; retain PDF page indices
+- [x] Add a generated EPUB section index for chapter-level retrieval
+- [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
 - [ ] Verify all bibliographic metadata and editions
-- [ ] Review remaining books chapter by chapter and add page-specific notes
+- [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
 - [ ] Cross-check book-derived rules against current primary documentation
 
 ## Stage 1 — Software/frontend foundation (active)
@@ -41,7 +44,6 @@
 - [x] Next.js SaaS/product shell starter and product brief
 - [x] Hackathon landing page with problem/solution narrative, demo runbook, architecture, measurable impact and team sections (template content explicitly marked for replacement).
 - [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
-- [ ] Multilingual low-bandwidth public-service interface
 - [ ] Documentation portal
 - [ ] Academic mini-project
 
@@ -258,13 +260,27 @@
 - [ ] Add a beginner onboarding path and contributor quickstart with a clean external-clone validation.
 
 
-### Bilingual public-service portal template — implemented as a front-end demo
+### Personal UI/UX design-intelligence foundation — implemented
 
-- [x] Add English/Kannada switching, service search and category filters.
-- [x] Add an interactive preparation checklist and illustrative application timeline.
-- [x] Explain low-connectivity behavior, data privacy and demo-only boundaries.
-- [x] Add route metadata, sitemap entry, resources links and adoption documentation.
-- [x] Add Playwright search/filter, language, checklist, axe and responsive tests.
-- [ ] Add reviewed Kannada content and usability testing with target users.
-- [ ] Integrate verified official service sources and documented APIs only after legal, security and privacy review.
-- [ ] Implement production authentication, authorization, secure data storage, audit logs and support workflow.
+- [x] Define the full design-intelligence workflow from research and UX framing through implementation and validation.
+- [x] Map all 24 local books to relevant product, UX, visual, accessibility, content, frontend and architecture domains.
+- [x] Add task-specific local book retrieval and AI context-pack generation for design, audit, implementation, critique and research.
+- [x] Add cross-tool handoff guidance for ChatGPT, Codex, Claude Code, Gemini (browser and Android Studio), Cursor, Copilot, Antigravity, Figma AI/Make, v0 and image-generation tools.
+- [x] Add project design brief, UX audit, usability-test and design-system specification templates.
+- [x] Add evidence-based weighted UI/UX review rubric with critical-blocker overrides.
+- [x] Add project-level agent instruction entry points and a local OpenCode design-workflow pointer.
+- [x] Add a gitignored owner design-preferences profile that is automatically included in local AI context packs, with a `--no-profile` privacy switch.
+- [x] Validate UDI retrieval routing against representative local books and add built-in Python tests.
+- [x] Balance every design/audit context pack across core UX, visual, accessibility, research, content and frontend domains while keeping focused research queries narrow.
+- [x] Add EPUB section-level locators and ingestion regression tests; distinguish the similarly named typography and Haskell type-system books.
+- [x] Add source-filtered and broad OR search modes for the private corpus.
+- [x] Add 34 original operational principles and explicit use boundaries for all 24 sources; exhaustive chapter synthesis remains open.
+- [x] Use browser audit findings to fix and regression-test a component-lab overflow and mobile accessible-name defect.
+- [x] Verify packed `@udi/react` in an isolated consumer project, including ESM exports, TypeScript declarations and CSS imports.
+- [ ] Complete chapter-level synthesis and bibliographic verification for all 24 books.
+- [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
+- [ ] Extend browser audit to Firefox/WebKit and deeper interaction-state visual regression.
+- [ ] Add Figma variables/components to code-token synchronization with conflict-safe review.
+- [ ] Expand component and interaction patterns based on the user's real project needs rather than an arbitrary exhaustive catalogue.
+- [ ] Benchmark identical tasks across the AI tools the owner actually uses and track quality, regressions and cost/privacy trade-offs.
+- [ ] Complete manual screen-reader, keyboard, zoom/reflow and task-based user testing.

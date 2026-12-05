@@ -1,6 +1,6 @@
-# Recommended Books and Reading Plan
+# UDI Book Corpus and Reading Plan
 
-Buy or obtain these selectively. Do not collect PDFs indiscriminately: books provide durable principles, while current standards and framework documentation must remain the source of truth for implementation details.
+The local private research corpus currently contains 24 books (19 PDFs and 5 EPUBs). Text extraction and indexing are complete; full chapter-level synthesis and edition verification remain ongoing. The book-to-domain map in `research/notes/BOOK-TO-DOMAIN-MAP.md` routes all 24 sources to the disciplines where they are useful. Books provide durable principles; current standards and framework documentation remain the source of truth for implementation details.
 
 ## Priority 1 — Essential foundations
 1. **The Design of Everyday Things** — Don Norman. Affordances, signifiers, feedback, mapping, constraints and human-centered design.
@@ -28,12 +28,13 @@ Buy or obtain these selectively. Do not collect PDFs indiscriminately: books pro
 17. **Learning React** — Alex Banks and Eve Porcello. React concepts; pair with current official React docs.
 18. **Designing Data-Intensive Applications** — Martin Kleppmann. Useful for understanding product architecture and data-system trade-offs, not a UI book.
 19. **Web Performance in Action** — Jeremy Wagner. Performance concepts; validate all practices against current browser documentation.
+20. **Thinking with Types: Type-Level Programming in Haskell** — Sandy Maguire. Advanced type systems and type-level modeling; useful for software architecture concepts, not a visual-design or TypeScript guide.
 
 ## Priority 5 — Accessibility and content
-20. **A Web for Everyone** — Sarah Horton and Whitney Quesenbery. Inclusive web design.
-21. **Inclusive Design for a Digital World** — Regine M. Gilbert. Practical inclusive design.
-22. **Content Design** — Sarah Richards. User-centered content and information clarity.
-23. **Strategic Writing for UX** — Torrey Podmajersky. UX writing and interface language.
+21. **A Web for Everyone** — Sarah Horton and Whitney Quesenbery. Inclusive web design.
+22. **Inclusive Design for a Digital World** — Regine M. Gilbert. Practical inclusive design.
+23. **Content Design** — Sarah Richards. User-centered content and information clarity.
+24. **Strategic Writing for UX** — Torrey Podmajersky. UX writing and interface language.
 
 ## What to send first
 

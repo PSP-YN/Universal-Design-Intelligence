@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/validate_design_tokens.py
+      - run: python3 -m unittest discover -s scripts/tests -v
       - uses: pnpm/action-setup@v4
         with:
           version: 12.18.0
@@ -36,6 +37,8 @@ jobs:
       - run: pnpm typecheck
         working-directory: packages/react
       - run: pnpm pack --dry-run
+        working-directory: packages/react
+      - run: pnpm test:consumer
         working-directory: packages/react
 
   nextjs-starter:
@@ -83,3 +86,24 @@ jobs:
           if-no-files-found: error
       - run: pnpm build
         working-directory: templates/software-nextjs
+      - name: Audit rendered routes across viewports
+        working-directory: templates/software-nextjs
+        run: |
+          set -e
+          pnpm exec next start --hostname 127.0.0.1 --port 3101 > /tmp/udi-next-start.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3101/ > /dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then cat /tmp/udi-next-start.log; exit 1; fi
+          node ../../scripts/udi_browser_audit.mjs \
+            --url http://127.0.0.1:3101/ \
+            --url http://127.0.0.1:3101/components \
+            --url http://127.0.0.1:3101/workspace \
+            --url http://127.0.0.1:3101/resources \
+            --url http://127.0.0.1:3101/templates/hackathon \
+            --viewport 320x800,390x844,768x1024,1440x900 \
+            --out /tmp/udi-browser-audit

@@ -8,11 +8,13 @@ description: Create or improve software, frontend UI/UX, websites, apps, content
 Use the shared UDI library at `~/.config/udi` (or this repository's root).
 
 ## Before work
-1. Read `AGENTS.md`, `docs/UDI-OPERATING-MODEL.md` and `docs/QUALITY-GATES.md`.
-2. Read the relevant playbook under `docs/playbooks/`.
-3. Inspect the existing project, stack, design system, target users and constraints before editing.
-4. For book-derived principles, query `python3 ~/.config/udi/scripts/search_knowledge.py "terms"`; use targeted retrieval, not the full corpus.
-5. For version-sensitive behavior, verify current official documentation.
+1. Read `AGENTS.md`, `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md` and `docs/QUALITY-GATES.md`.
+2. For software UI/UX, read `docs/playbooks/PRODUCT-UI-UX.md` and the UI/UX evaluation rubric.
+3. Read the relevant additional playbook under `docs/playbooks/`.
+4. If present, read `local/OWNER-DESIGN-PREFERENCES.md`; it is local-only and gitignored.
+5. Inspect the existing project, stack, design system, target users and constraints before editing.
+6. For book-derived principles, use `python3 ~/.config/udi/scripts/udi_design.py design "task"` or `python3 ~/.config/udi/scripts/udi_design.py research "topic"`; supply the returned excerpts to the AI model. Never assume a remote model can read the local corpus.
+7. For version-sensitive behavior, verify current official documentation.
 
 ## Software / frontend
 - Define audience, core task, information architecture and acceptance criteria.

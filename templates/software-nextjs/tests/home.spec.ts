@@ -429,7 +429,7 @@ test("enterprise workspace section routes update the active navigation item", as
 test("enterprise workspace mobile navigation opens as a modal and restores focus on Escape", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/workspace");
-  const trigger = page.getByRole("button", { name: "Open navigation" });
+  const trigger = page.getByRole("button", { name: "Menu, open navigation" });
   await expect(trigger).toBeVisible();
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Navigation" });
@@ -618,53 +618,6 @@ test("resources page has no horizontal overflow on phone, tablet and desktop wid
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/resources");
-    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
-    expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
-  }
-});
-
-
-test("public service template supports bilingual service discovery and clear demo boundaries", async ({ page }) => {
-  await page.goto("/templates/public-service");
-  await expect(page).toHaveTitle(/Public service portal template/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("clear to everyone");
-  await expect(page.getByText(/not an official government portal/i)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Education/ })).toBeVisible();
-  await page.getByRole("button", { name: /Education/ }).click();
-  await expect(page.getByRole("heading", { name: "Student scholarship information" })).toBeVisible();
-  await page.getByRole("button", { name: "All" }).click();
-  await page.getByLabel("Search services").fill("farmer");
-  await expect(page.getByRole("heading", { name: "Farmer service information" })).toBeVisible();
-  await page.getByLabel("Search services").fill("no-match-query");
-  await expect(page.getByRole("status")).toContainText("No matching sample services");
-});
-
-test("public service template language switch updates the content to Kannada", async ({ page }) => {
-  await page.goto("/templates/public-service");
-  await page.getByLabel("Language").selectOption("kn");
-  await expect(page.locator("main")).toHaveAttribute("lang", "kn");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("ಎಲ್ಲರಿಗೂ ಸ್ಪಷ್ಟವಾಗಿರಲಿ");
-  await expect(page.getByRole("heading", { name: "ವಿದ್ಯಾರ್ಥಿವೇತನ ಮಾಹಿತಿ" })).toBeVisible();
-});
-
-test("public service checklist works and tracking remains clearly illustrative", async ({ page }) => {
-  await page.goto("/templates/public-service");
-  await page.getByRole("checkbox").first().check();
-  await expect(page.getByRole("checkbox").first()).toBeChecked();
-  await expect(page.getByText("Illustrative status only. No application has been submitted or retrieved.")).toBeVisible();
-  await expect(page.getByText("UDI-DEMO-2048")).toBeVisible();
-});
-
-test("public service template has no automatically detectable WCAG A/AA violations", async ({ page }) => {
-  await page.goto("/templates/public-service");
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(results.violations).toEqual([]);
-});
-
-test("public service template has no horizontal overflow at supported viewport widths", async ({ page }) => {
-  for (const width of [320, 360, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto("/templates/public-service");
     const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
     expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }

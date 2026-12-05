@@ -8,7 +8,7 @@ Help humans and AI agents create and improve software, websites, apps, documents
 UDI does not guarantee “best design”, search rankings, virality, sales or correctness. It makes decisions explicit, uses evidence, defines measurable quality gates and iterates against real user outcomes.
 
 ## Current source corpus
-The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains approximately 2.44 million extracted words and is indexed into a local SQLite FTS5 database. Extraction is not equivalent to a full scholarly review: chapter-level synthesis, metadata verification and source cross-checking remain ongoing.
+The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains 2,445,549 extracted words and 11,288 searchable passages in a local SQLite FTS5 database. PDF page indices are retained; EPUB sources now preserve section-level locators. Extraction is not equivalent to a full scholarly review: chapter-level synthesis, metadata verification and source cross-checking remain ongoing.
 
 ## Quick start
 1. Read `AGENTS.md` and the relevant playbook.
@@ -57,7 +57,7 @@ The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has 
 The project is linked at `~/.config/udi`. Global Codex and Gemini instructions reference it, and the UDI agent skill is linked into supported local skill directories. Project-level instructions are also included for Cursor and GitHub Copilot.
 
 ## Current status
-The reusable software foundation is active. The React adapter includes 24 reusable components, a dependency-free form lifecycle/validation hook, a small async QueryClient/useAsyncQuery layer with last-observer cancellation, and a URL-synchronized table-state hook with pure parse/write helpers. It passes type-check/build, 37 server-render assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions. The Next.js starter includes a component lab, appearance controls, a hackathon landing-page template, a design-and-build resources directory, and 67 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans across routes and modal states, 320–1440px responsive layout checks, visual screenshot baselines, keyboard navigation, theme persistence, dropdown and command-palette behavior, async query states, DataTable interactions, API parameter validation, searchable single/multi-select controls and enterprise dashboard behavior. The component lab includes a local API-backed server-table example; its static fixture is for integration learning, not production data access. TypeScript, ESLint, and the optimized production build pass. Visual baselines cover the public landing page desktop and enterprise workspace desktop/mobile/mobile-navigation states. Separate Fedora-local and Ubuntu-CI snapshot projects avoid cross-platform rendering drift. CI uses a pinned Ubuntu 24.04 Playwright 1.65.2 container with Noto Sans installed; changes require intentional snapshot review. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
+The reusable software foundation is active. The React adapter includes 24 reusable components, a dependency-free form lifecycle/validation hook, a small async QueryClient/useAsyncQuery layer with last-observer cancellation, and a URL-synchronized table-state hook with pure parse/write helpers. It passes type-check/build, 37 server-render assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions. The Next.js starter includes a component lab, appearance controls, a hackathon landing-page template, a design-and-build resources directory, and 64 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans across routes and modal states, 320–1440px responsive layout checks, visual screenshot baselines, keyboard navigation, theme persistence, dropdown and command-palette behavior, async query states, DataTable interactions, API parameter validation, searchable single/multi-select controls and enterprise dashboard behavior. The component lab includes a local API-backed server-table example; its static fixture is for integration learning, not production data access. TypeScript, ESLint, and the optimized production build pass. Visual baselines cover the public landing page desktop and enterprise workspace desktop/mobile/mobile-navigation states. Separate Fedora-local and Ubuntu-CI snapshot projects avoid cross-platform rendering drift. CI uses a pinned Ubuntu 24.04 Playwright 1.65.2 container with Noto Sans installed; changes require intentional snapshot review. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
 
 The foundation uses an explicit Noto Sans-first font stack for predictable multilingual typography and consistent visual-regression rendering across supported Linux CI/local environments. The foundation tokens now support system/light/dark themes, high-contrast overrides, and compact density. The Next.js component lab includes live controls to exercise these modes; applications own persistence and preference UX.
 
@@ -98,5 +98,26 @@ A design-quality gate now checks 28 semantic, status, badge and focus color pair
 
 ### Production templates
 - `/resources` in the Next.js starter provides a curated AI design/coding tool comparison, website-element checklist, practical stack and links to primary standards and official docs.
-- `/templates/public-service` provides a bilingual English/Kannada service-discovery and preparation demo. Read `docs/templates/PUBLIC-SERVICE-TEMPLATE.md` before connecting real public services; no government API or application submission is implemented.
 - `/templates/hackathon` in the Next.js starter provides a responsive project story for hackathon submissions, with explicit placeholders for evidence, demo media, architecture, metrics and team ownership.
+
+
+## Personal design intelligence
+
+UDI is configured as a personal, local-first design and UI/UX operating system for the owner's own software and creative projects. It is not a generic public-sector product. Use the design-intelligence engine, product UI/UX playbook, agent skill and tool adapters to supply consistent instructions to the AI tools used on a project.
+
+Generate a task-specific context pack:
+
+```bash
+python3 scripts/udi_design.py design "Describe your product and UI/UX task" \
+  --project /path/to/project --platform web --output /tmp/udi-context.md
+```
+
+Modes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieves relevant short passages from the private local book corpus and includes the local owner design profile when present. Use `--no-profile` before sharing a pack if those preferences should not be sent to a remote AI.
+
+- `docs/DESIGN-INTELLIGENCE-ENGINE.md` — end-to-end design workflow and full UI/UX coverage.
+- `research/notes/BOOK-TO-DOMAIN-MAP.md` — how each of the 24 books contributes to design, UX, visual craft, accessibility, content or implementation.
+- `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` — original evidence-backed design rules, locators, application guidance and validation checks.
+- `docs/AI-TOOL-ADAPTERS.md` — handoff guidance for ChatGPT, Codex, Claude Code, Gemini, Cursor, Copilot, Antigravity, Figma AI/Make, v0 and Penpot.
+- `templates/design/` — product brief, UX audit, usability test and design-system specification.
+
+Private PDFs/EPUBs, extracted text, the SQLite index, generated EPUB section index and owner profile remain local and are excluded from Git. A remote AI only receives book excerpts when the owner deliberately supplies a generated context pack.

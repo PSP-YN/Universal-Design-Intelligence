@@ -26,3 +26,10 @@ coverage/
 *.log
 
 .pnpm-store/
+
+# Local UI/UX audit artifacts can contain screenshots or test data
+udi-audit-output/
+**/artifacts/udi-audit/
+
+# Owner-specific personal context stays on this machine
+local/

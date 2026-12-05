@@ -42,7 +42,7 @@ Operational rule: ask about the last time a person faced the problem, what they 
 - Refactoring UI: contents extracted; convert visual hierarchy, spacing, type, color and component guidance into implementation rules.
 - About Face: extract goal-directed interaction design, personas, mental models, controls and feedback.
 - A Web for Everyone / Inclusive Design for a Digital World: extract accessibility and inclusive research practices, then cross-check against WCAG 2.2.
-- CSS: The Definitive Guide / Learning React: extract implementation details selectively and cross-check current official docs.
+- CSS: The Definitive Guide / Learning React / Thinking with Types (Haskell): extract advanced type-system concepts selectively; do not treat it as a UI/visual or TypeScript reference.
 - Web Performance in Action: extract measurement and optimization concepts, then verify current browser metrics.
 - Strategic Writing for UX / Content Design: extract voice, labels, error/empty states, content quality and measurement.
 - Lean UX / Mapping Experiences / Observing the User Experience / The Mom Test: extract discovery, research, journey mapping and hypothesis testing.

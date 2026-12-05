@@ -4,7 +4,7 @@ React adapter for UDI's framework-neutral design tokens, accessible components a
 
 ## Local package usage
 
-This package is currently local and unpublished. It supports React 18+ and React 19. Import the CSS once in the application entry point:
+This package is currently local and unpublished. It supports React 18+ and React 19. For a standalone consumer, build and pack it with `pnpm build && pnpm pack`; install the generated `.tgz` alongside `react` and `react-dom` (for example, `pnpm add ./udi-react-0.1.0.tgz react react-dom`). The package includes ESM JavaScript, TypeScript declarations and both CSS files. Import the CSS once in the application entry point:
 
 ```tsx
 import "@udi/react/tokens.css";
@@ -233,3 +233,8 @@ The field implements the ARIA combobox/listbox pattern with active-descendant st
 ```
 
 Keyboard behavior: Arrow Up/Down moves through enabled options, Home/End moves to the first/last enabled option, Enter toggles the active option, Escape closes the list, and Backspace with an empty query removes the last selected value. Each selected chip has a labelled remove button. The component filters only the supplied local options; remote search, debouncing, virtualization and server-side validation remain application responsibilities.
+
+
+## Standalone consumer verification
+
+From the repository root, run `cd packages/react && pnpm test:consumer`. This builds a tarball, installs it into a clean temporary project, typechecks real imports and verifies the CSS exports. This validates local package distribution; it does not publish to npm.

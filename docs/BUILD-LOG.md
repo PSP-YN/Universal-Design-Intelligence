@@ -259,8 +259,43 @@ Added the Next.js `/resources` route and linked it from the homepage navigation.
 Verification: React package build passed; Next.js typecheck and ESLint passed; all 62 Playwright Chromium tests passed. The new route passed automated axe WCAG 2.0/2.1/2.2 A/AA checks, canonical/sitemap assertions and overflow checks at 320, 360, 390, 768, 1024 and 1440px. Optimized production build passed and statically prerendered `/resources`. These automated checks do not replace manual assistive-technology or user testing. The repository has not been deployed as a live public website in this phase.
 
 
-## 2026-12-06 — Bilingual public-service portal template
+## 2026-12-06 — Scope correction
 
-Added `/templates/public-service` as a responsive English/Kannada front-end demo. It includes service search/category filtering, empty results, expandable source guidance, a local preparation checklist, an illustrative progress timeline, low-connectivity messaging and explicit privacy/government-integration boundaries. Added route metadata, sitemap entry, cross-links, starter/root documentation and `docs/templates/PUBLIC-SERVICE-TEMPLATE.md` with production prerequisites.
+An unrelated demo outside the personal design/UI/UX scope was retired. Its route, component, styling, tests, sitemap entry, resource links and guide were removed. Development is focused on design intelligence, research synthesis, visual systems, AI context packs and project-specific UI/UX.
 
-Validation: TypeScript check, ESLint, all 67 Playwright Chromium tests and optimized production build passed. The route is statically prerendered. Automated axe WCAG 2.0/2.1/2.2 A/AA scan and responsive checks at 320, 360, 390, 768, 1024 and 1440px passed. The template intentionally does not claim official scheme eligibility, live application status, government API integration, document upload, OTP/CAPTCHA or submission. Manual assistive-technology, Kannada review and real-user testing remain outstanding.
+
+
+## 2026-12-06 — Personal UI/UX intelligence and AI context engine
+
+Added the canonical design-intelligence engine, product UI/UX playbook, 24-book domain map, AI tool adapters and a reusable agent skill. Added `scripts/udi_design.py` to retrieve task-relevant, source-located excerpts from the private local SQLite index and generate design/audit/implementation/critique/research context packs. Added built-in unittest coverage and Copilot/Claude/Gemini/Cursor instruction links.
+
+Corrected the React package CSS subpath exports to include TypeScript declaration targets. Added an isolated packed-consumer smoke test that installs the actual tarball into a clean temporary project, typechecks component/hook imports and checks CSS assets. The first external consumer test exposed missing CSS type declarations; the package exports were updated and the consumer check passed locally.
+
+
+Local verification for this phase: UDI Python unit tests passed (4/4); the design-token contrast audit passed all 28 pairs; React package typecheck and component/query/form tests passed (37 SSR, 20 QueryClient, 17 URL-state and 3 form-hook assertions); packed standalone consumer installation, TypeScript imports, ESM exports and CSS asset checks passed. The Next.js starter passed typecheck, ESLint, Playwright Chromium 62/62 and optimized production build after removing the unrelated route. The GitHub workflow was updated to run the new Python and packed-consumer checks; that new workflow revision has not yet run on GitHub.
+
+
+### Browser audit and defect-driven repairs — completed
+
+Added `scripts/udi_browser_audit.mjs` and the `pnpm udi:audit` entry in the Next.js starter. It uses the target project's Playwright/axe dependencies, explicit browser contexts, real route screenshots, DOM/landmark/control checks, responsive document overflow, page/console/network errors and WCAG 2.0/2.1/2.2 axe tags. The audit is explicit about limitations and does not claim user testing or conformance.
+
+The first audit caught a component-lab page overflow caused by a wide table and a serious label-in-name issue in the mobile AppShell menu button. Added layout containment without removing the table's own scroll behavior, corrected the menu accessible name, and added regression tests. Full local audit of five routes at 320, 390, 768 and 1440 CSS px produced 20 screenshots with zero horizontal overflow, zero structural findings, zero axe violations and zero page errors.
+
+Final local starter verification after these repairs: TypeScript passed, ESLint passed, Playwright passed 64/64 and optimized production build passed. CI now runs the same browser audit against the production server after build; this workflow revision has not yet run on GitHub.
+
+Production-mode browser audit (not development mode) passed all 20 combinations: five routes × four viewport sizes. Zero axe violations, structural findings, horizontal overflow, page errors, failed requests or unresolved aborted requests. The GitHub quality workflow now performs the same production-server audit after its build step.
+
+
+The design-context generator now also includes a gitignored owner-specific design profile when present, so AI tools receive the user’s durable design preferences and project constraints. `--no-profile` omits it for sessions where the owner does not want that context shared. Verified both inclusion and omission locally.
+
+## 2026-12-06 — Private corpus locators and operational design synthesis
+
+- Corrected EPUB ingestion to preserve each spine document as a distinct section with navigation/body-heading locators; the previous flattened EPUB locator `1` is no longer used.
+- Rebuilt the local private SQLite index: 24 sources, 2,445,549 extracted words and 11,288 searchable passages. PDF page indices remain intact; EPUB section locators identify chapter/section headings and spine files.
+- Added `scripts/build_epub_section_index.py`; its detailed book filenames and section inventory are written under gitignored `local/EPUB-SECTION-INDEX.md`, not published.
+- Added source-aware and broad OR search (`--source`, `--any`) to `scripts/search_knowledge.py`.
+- Added `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` with 34 original, actionable design rules, source locators, application guidance, validation checks, explicit scope boundaries and a 24-book coverage matrix.
+- Updated design/audit/implementation context packs to include the operational rule catalogue and a balanced core of interaction, visual design, accessibility, research, content and frontend evidence. Focused research remains domain-specific; Haskell type-system material is not misclassified as typography.
+- Added EPUB extraction, locator, search-query and source-filter regression tests.
+- Validation: Python suite 11/11; design-token contrast audit 28/28; React SSR/query/URL-state/form checks 77 assertions; standalone packed consumer ESM/TypeScript/CSS checks passed; Next.js typecheck and ESLint passed; Playwright Chromium 64/64; optimized Next.js production build passed.
+- Still open: exhaustive chapter-by-chapter synthesis and edition verification, manual assistive-technology/user testing, Firefox/WebKit coverage, Figma token synchronization and cross-model output benchmarking.

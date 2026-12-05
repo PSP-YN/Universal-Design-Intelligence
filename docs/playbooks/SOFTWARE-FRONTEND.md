@@ -28,7 +28,7 @@ Choose one clear direction based on brand, audience, product category and conten
 - Motion principles
 - What the design deliberately avoids
 
-Do not use the same visual recipe for every product. A rural public-service tool, developer SaaS, student project and luxury brand need different visual languages.
+Do not use the same visual recipe for every product. A developer SaaS, student project and luxury brand need different visual languages.
 
 ## D. Component contract
 Each component documents:

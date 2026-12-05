@@ -46,7 +46,7 @@ export function AppShell({
   breadcrumbs,
   children,
   sidebarLabel = "Primary navigation",
-  mobileMenuLabel = "Open navigation",
+  mobileMenuLabel = "Menu, open navigation",
   skipLinkLabel = "Skip to main content",
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);

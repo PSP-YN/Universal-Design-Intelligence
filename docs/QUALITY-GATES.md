@@ -89,3 +89,8 @@ A gate is pass / fail / not applicable / blocked. Include evidence and test date
 - [ ] Feedback and support path exists.
 - [ ] Rollback/recovery procedure exists for production.
 - [ ] Known limitations and next improvements are documented.
+
+
+## UI/UX evaluation scorecard
+
+For substantial interface reviews, use `docs/design-intelligence/UI-UX-EVALUATION-RUBRIC.md`. Score task success, information architecture, interaction, accessibility, visual craft, responsive behavior, performance, trust and maintainability using evidence. The score is provisional when based only on AI critique or screenshots. Critical task, accessibility, privacy and safety blockers override any aggregate score. Record exact findings and retest acceptance criteria.

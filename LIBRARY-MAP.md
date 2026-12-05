@@ -85,7 +85,6 @@
 - Enterprise dashboard/admin system
 - Documentation portal
 - E-commerce and service booking
-- Multilingual public-service interface
 
 ## 13 — AI agent operating guides
 - Project discovery prompt
