@@ -20,7 +20,7 @@
   --udi-content-max: 72rem;
   --udi-reading-max: 68ch;
   --udi-page-gutter: clamp(1rem, 4vw, 2.5rem);
-  --udi-font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --udi-font-sans: "Noto Sans", Arial, sans-serif;
   --udi-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --udi-motion-fast: 120ms;
   --udi-motion-normal: 200ms;

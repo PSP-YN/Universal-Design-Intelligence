@@ -459,6 +459,8 @@ test("visual baseline: public landing page desktop", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }" });
   await page.evaluate(() => document.fonts.ready.then(() => true));
+  await page.evaluate(() => document.querySelectorAll("nextjs-portal").forEach((node) => node.remove()));
+  await page.waitForTimeout(150);
   await expect(page).toHaveScreenshot("landing-desktop.png", {
     fullPage: true,
     animations: "disabled",

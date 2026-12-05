@@ -184,7 +184,7 @@ Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertion
 
 ## 2026-12-05 — Visual regression and responsive QA baseline
 
-Added Playwright screenshot baselines for the full enterprise workspace at 1440×1000 and the open mobile navigation drawer at 390×844. Screenshot setup forces light color scheme, reduced motion, disabled transitions/animations, hidden caret and waits for document fonts. The snapshots are versioned under `templates/software-nextjs/tests/visual.spec.ts-snapshots/`; unexpected visual changes fail CI and require intentional snapshot updates/review.
+Added Playwright screenshot baselines for the public landing page at 1440×1000, the full enterprise workspace at 1440×1000 and 390×844, and the open mobile navigation drawer at 390×844. Screenshot setup forces light color scheme, reduced motion, disabled transitions/animations, hidden caret and waits for document fonts. The snapshots are versioned under `templates/software-nextjs/tests/visual.spec.ts-snapshots/`; unexpected visual changes fail CI and require intentional snapshot updates/review.
 
 Added layout QA across 320, 360, 390, 768, 1024, 1280 and 1440 CSS-pixel widths. Wide data tables retain readable column widths on mobile, expose a visible horizontal-scroll hint, and can be scrolled with Arrow Left/Right when their labelled region has focus. Added axe scans for the dark high-contrast workspace settings surface and the open mobile navigation dialog. Existing dashboard axe scan remains in the main browser suite.
 
@@ -198,3 +198,8 @@ Added `scripts/validate_design_tokens.py`, a dependency-free WCAG contrast audit
 Added screenshot baselines for the landing page and workspace dashboard across desktop/mobile, including the mobile navigation drawer. Added layout-quality checks at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels, axe scans for dark high-contrast settings and the mobile drawer, and keyboard horizontal-scroll verification for wide data tables. The mobile table scroll hint had a cascade-order defect; moved the default hidden rule before the narrow-screen override and verified the hint is visible and the table can be scrolled by keyboard.
 
 Playwright now accepts `PLAYWRIGHT_PORT` and uses an isolated `.next-playwright` output directory to avoid colliding with a separately running local Next.js service. The contrast audit reads badge colors from the actual shared component CSS rather than duplicating those values. Verification: 28 contrast checks, 48 Chromium tests, TypeScript, ESLint, and production build all passed locally. Firefox/WebKit and human assistive-technology testing remain open.
+
+
+## 2026-12-05 — Normalize screenshot typography across Linux runners
+
+GitHub Actions revealed that the first visual baselines were generated with Fedora's system font fallback while the CI runner used Ubuntu's font fallback. This changed line wrapping and page height, causing three screenshot tests to fail despite 45 other browser tests passing. Standardized the design-token font stack on Noto Sans with Arial fallback and added `fonts-noto-core` to the Ubuntu CI setup. This preserves a neutral, broad-coverage sans-serif while making font selection explicit. Screenshot thresholds remain unchanged until the cross-runner result is measured.

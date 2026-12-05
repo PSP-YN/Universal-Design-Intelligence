@@ -24,3 +24,5 @@ coverage/
 *.pem
 *.key
 *.log
+
+.pnpm-store/

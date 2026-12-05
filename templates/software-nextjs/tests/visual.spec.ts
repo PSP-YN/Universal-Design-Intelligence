@@ -6,6 +6,7 @@ async function prepareStableScreenshot(page: import("@playwright/test").Page) {
     content: `*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }`,
   });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.querySelectorAll("nextjs-portal").forEach((node) => node.remove()));
 }
 
 test("workspace dashboard desktop visual baseline", async ({ page }) => {
