@@ -361,3 +361,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added practical validation methods for keyboard focus, drag alternatives, target dimensions, content hierarchy, typography, responsive grids, perceived performance and customer discovery.
 - Updated source-register and roadmap status only for the accessibility standards cross-check actually completed. CSS, React and current performance-metric cross-checks remain open.
 - No private source text, extracted corpus, SQLite index or local profile was added to the repository.
+
+
+## 2026-12-06 — Refactoring UI chapter-level visual craft synthesis
+
+- Added targeted page-located evidence from Refactoring UI covering feature-first composition, visual hierarchy, spacing systems, responsive layout, typography, color, semantic status communication and surface consistency.
+- Recorded source limitations: extracted front matter does not establish publication/edition metadata; PDF locators are extracted page indices; the note is a selected synthesis, not a full-book review.
+- Translated the source into practical design and validation checks while keeping visual heuristics distinct from WCAG requirements.
