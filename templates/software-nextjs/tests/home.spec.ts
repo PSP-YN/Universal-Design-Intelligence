@@ -6,6 +6,7 @@ test("homepage exposes the main task and useful navigation", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Workspace" })).toHaveAttribute("href", "/workspace");
 });
 test("primary navigation reaches the contact route", async ({ page }) => {
   await page.goto("/");
@@ -400,4 +401,53 @@ test("advanced form ignores stale asynchronous validation results after a field 
   await workspace.blur();
   await page.waitForTimeout(350);
   await expect(page.locator("#advanced-workspace-error")).toHaveCount(0);
+});
+
+
+test("enterprise workspace dashboard exposes navigation, metrics and useful work data", async ({ page }) => {
+  await page.goto("/workspace");
+  await expect(page.getByRole("heading", { name: "Workspace overview" })).toBeVisible();
+  const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(navigation.getByRole("link", { name: /Overview/ })).toHaveAttribute("aria-current", "page");
+  await expect(navigation.getByRole("link", { name: /Projects/ })).toHaveAttribute("href", "/workspace/projects");
+  await expect(page.getByRole("region", { name: "Workspace metrics" })).toBeVisible();
+  await expect(page.getByRole("table", { name: "Current project status" })).toBeVisible();
+  await expect(page.getByText(/sample data, not live business information/)).toBeVisible();
+});
+
+test("enterprise workspace section routes update the active navigation item", async ({ page }) => {
+  await page.goto("/workspace/projects");
+  await expect(page.getByRole("heading", { name: "Projects", level: 1 })).toBeVisible();
+  const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(navigation.getByRole("link", { name: /Projects/ })).toHaveAttribute("aria-current", "page");
+  await expect(navigation.getByRole("link", { name: /Overview/ })).not.toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: /Analytics/ }).click();
+  await expect(page).toHaveURL(/\/workspace\/analytics$/);
+  await expect(page.getByRole("heading", { name: "Analytics", level: 1 })).toBeVisible();
+});
+
+test("enterprise workspace mobile navigation opens as a modal and restores focus on Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/workspace");
+  const trigger = page.getByRole("button", { name: "Open navigation" });
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Navigation" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Overview/ })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await dialog.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Projects/ }).click();
+  await expect(page).toHaveURL(/\/workspace\/projects$/);
+  await expect(dialog).not.toBeVisible();
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+test("enterprise workspace has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/workspace");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
 });

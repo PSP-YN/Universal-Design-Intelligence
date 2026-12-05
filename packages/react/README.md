@@ -183,3 +183,10 @@ const [open, setOpen] = useState(false);
   ]}
 />
 ```
+
+
+## AppShell
+
+`AppShell` is a router-agnostic responsive application frame. Pass `brand`, grouped `navigation` items, `activeHref`, `pageTitle`, optional workspace/page descriptions, breadcrumbs, header actions, sidebar footer and page children. Navigation links expose `aria-current="page"`; nested section matching is supported. Desktop uses a persistent sidebar, while narrow viewports use a native modal navigation dialog with Escape handling and focus restoration. The app shell does not implement authentication, authorization, route loading, or a navigation data source. Keep data-fetching and router concerns in the consuming application.
+
+`AppShell` and `DataTable` are client components. Keep event handlers and DataTable render callbacks inside client components; do not pass functions from Server Components across the React Server Component boundary. Static page content can be passed as children.

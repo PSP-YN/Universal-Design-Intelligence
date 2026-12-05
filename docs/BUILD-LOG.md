@@ -170,4 +170,13 @@ Added the generic `useForm<T>` hook to `@udi/react`. It provides values, errors,
 
 Added a component-lab workspace signup example with required-field validation, a reserved-name async check, stale-result handling, simulated submission and recovery. No data is transmitted. Added SSR smoke coverage and browser tests for invalid submission, async field validation, successful submission and stale response suppression.
 
-Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed. Next.js typecheck and ESLint passed. All 36 Playwright Chromium tests passed, including async stale-result suppression and the new checkbox binding. The optimized production build passed. GitHub Actions verification is pending publication. Manual screen-reader and mobile assistive-technology evaluation remains required.
+Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed. Next.js typecheck and ESLint passed. All 36 Playwright Chromium tests passed, including async stale-result suppression and the new checkbox binding. The optimized production build passed. GitHub Actions passed both React-library and Next.js-starter jobs on commit `5d5f916` (run 47546658757). Manual screen-reader and mobile assistive-technology evaluation remains required.
+
+
+## 2026-12-05 — Enterprise AppShell and workspace dashboard
+
+Added the reusable router-agnostic `AppShell` component. It provides a persistent desktop sidebar, grouped navigation, active-route matching, workspace identity, sticky topbar, composable action/footer/breadcrumb slots, skip link and a native mobile modal navigation drawer. Mobile navigation supports Escape, backdrop dismissal, first-link focus and native focus restoration. Added semantic responsive styling to the canonical component stylesheet.
+
+Added a dashboard example at `/workspace` with responsive KPI cards, sortable project records, team activity, weekly priorities and clear sample-data disclosure. Added static starter routes for Projects, Analytics, Team and Settings; these are labelled as starter patterns and do not pretend to be connected business systems. Added the workspace route to the sitemap. `DataTable` now declares its client-component boundary so it can be consumed safely inside client dashboard modules.
+
+Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed. Next.js typecheck and ESLint passed. All 40 Playwright Chromium tests passed, including desktop dashboard, section routing, mobile drawer/focus restoration, navigation activation, responsive overflow and axe scan. The optimized production build passed and generated the workspace overview plus four static section routes. Manual screen-reader and cross-browser testing remains required.

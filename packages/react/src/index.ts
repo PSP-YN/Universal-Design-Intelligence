@@ -20,3 +20,4 @@ export * from "./QueryClient.js";
 export * from "./CommandPalette.js";
 export * from "./useUrlTableState.js";
 export * from "./useForm.js";
+export * from "./AppShell.js";

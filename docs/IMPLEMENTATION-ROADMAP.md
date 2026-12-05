@@ -35,7 +35,7 @@
 ## Stage 2 — Production templates
 - [x] Next.js SaaS/product shell starter and product brief
 - [ ] Hackathon landing page
-- [ ] Enterprise dashboard
+- [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
 - [ ] Multilingual low-bandwidth public-service interface
 - [ ] Documentation portal
 - [ ] Academic mini-project
@@ -156,7 +156,8 @@
 - [x] Prefix invalidation, synchronous cache updates, removal and clear.
 - [x] Add a browser-level hook integration example and verify loading, refetch and query-key changes with a simulated provider.
 - [ ] Add request lifecycle tests in a dedicated React renderer and integration test with a live backend.
-- [ ] Add URL query-state synchronization, mutation helpers and optional persistence only after use cases are validated.
+- [x] Add URL query-state synchronization for search, sort, page and page size with browser history restoration.
+- [ ] Add mutation helpers and optional persistence only after use cases are validated.
 
 
 ### Command palette — implemented
@@ -168,3 +169,15 @@
 - [x] Arrow Up/Down, Home/End, Enter and Escape keyboard behavior.
 - [x] Component lab example and browser tests for shortcut, selection, disabled action, empty state and backdrop dismissal.
 - [ ] Manual screen-reader evaluation and mobile touch review remain open.
+
+
+### Enterprise AppShell and dashboard — implemented
+
+- [x] Router-agnostic React AppShell with grouped navigation, active route state and composable page slots.
+- [x] Persistent desktop sidebar, workspace identity, sticky topbar, footer/profile slot and skip link.
+- [x] Native mobile modal navigation with Escape, backdrop dismissal, first-link focus and focus restoration.
+- [x] Responsive dashboard composition with KPI cards, sortable project table, activity feed and priorities.
+- [x] Static workspace routes for Overview, Projects, Analytics, Team and Settings.
+- [x] Mobile overflow, active navigation, focus restoration, route behavior and axe checks.
+- [ ] Authentication, authorization, role-aware navigation, notifications, real backend integration and command-palette wiring remain application-level work.
+- [ ] Manual screen-reader, touch and cross-browser testing remains required.
