@@ -11,7 +11,7 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 
 1. Read `AGENTS.md`.
 2. Read `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md` and `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`.
-3. For source-specific visual/research synthesis, consult `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`; preserve their locator caveats.
+3. For source-specific synthesis, consult the visual craft, research/content, accessibility/frontend and type/grid notes in `research/notes/`; preserve their locator and edition caveats.
 4. For comparing AI outputs, use `benchmarks/PROTOCOL.md`, `benchmarks/cases.json` and `scripts/udi_benchmark.py`. Never claim a model wins without equivalent trials and human-reviewed evidence.
 5. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
 6. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.

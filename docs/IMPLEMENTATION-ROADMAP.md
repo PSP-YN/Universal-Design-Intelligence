@@ -13,6 +13,8 @@
 - [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
 - [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
+- [x] Add selected accessibility/frontend notes for A Web for Everyone, Inclusive Design for a Digital World, CSS: The Definitive Guide, Web Performance in Action, Learning React and HTML & CSS QuickStart Guide
+- [x] Add typography/grid notes for The Elements of Typographic Style and Making and Breaking the Grid
 - [ ] Cross-check book-derived rules against current primary documentation
 
 ## Stage 1 — Software/frontend foundation (active)
