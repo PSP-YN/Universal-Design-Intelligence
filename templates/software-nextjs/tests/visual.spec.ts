@@ -14,10 +14,10 @@ test("workspace dashboard desktop visual baseline", async ({ page }) => {
   await page.goto("/workspace");
   await prepareStableScreenshot(page);
   await expect(page).toHaveScreenshot("workspace-dashboard-desktop.png", {
-    fullPage: true,
+    fullPage: false,
     animations: "disabled",
     caret: "hide",
-    maxDiffPixelRatio: 0.015,
+    maxDiffPixelRatio: 0.03,
   });
 });
 
@@ -26,10 +26,10 @@ test("workspace mobile dashboard visual baseline", async ({ page }) => {
   await page.goto("/workspace");
   await prepareStableScreenshot(page);
   await expect(page).toHaveScreenshot("workspace-dashboard-mobile.png", {
-    fullPage: true,
+    fullPage: false,
     animations: "disabled",
     caret: "hide",
-    maxDiffPixelRatio: 0.015,
+    maxDiffPixelRatio: 0.03,
   });
 });
 

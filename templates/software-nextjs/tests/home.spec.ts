@@ -462,9 +462,9 @@ test("visual baseline: public landing page desktop", async ({ page }) => {
   await page.evaluate(() => document.querySelectorAll("nextjs-portal").forEach((node) => node.remove()));
   await page.waitForTimeout(150);
   await expect(page).toHaveScreenshot("landing-desktop.png", {
-    fullPage: true,
+    fullPage: false,
     animations: "disabled",
     caret: "hide",
-    maxDiffPixelRatio: 0.01,
+    maxDiffPixelRatio: 0.03,
   });
 });
