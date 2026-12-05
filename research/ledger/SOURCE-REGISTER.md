@@ -36,3 +36,9 @@ Located in the repository root. Text extraction has completed for 24 source docu
 
 ## Evidence policy
 For every rule, record exact source, author, edition/year, page/section, synthesis, applicability, confidence, corroborating current standard and a validation method. Do not reproduce substantial copyrighted text. Extracted full text and the SQLite database are local research artifacts and are excluded from version control.
+
+
+## External bibliographic cross-checks
+
+- Refactoring UI: Google Books bibliographic record lists Adam Wathan and Steve Schoger, publisher Adam Wathan & Steve Schoger, 2019. The accessible record does not state an edition number. https://books.google.com/books/about/Refactoring_UI.html?id=XjxDzAEACAAJ
+- The Mom Test: Google Books bibliographic record lists Rob Fitzpatrick, Robfitz Ltd, October 9, 2013, 136 pages and ISBN 9781492180746; it labels the record “illustrated, reprint, revised.” This does not establish that the local extracted file is this exact issue. https://books.google.com/books/about/The_Mom_Test.html?id=Z5nYDwAAQBAJ

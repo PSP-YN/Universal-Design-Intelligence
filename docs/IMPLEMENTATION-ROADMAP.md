@@ -322,5 +322,5 @@
 - [ ] Conduct moderated/unmoderated task-based usability sessions with real target users; record consent, evidence and limitations.
 - [ ] Connect an explicitly selected Figma file and validate an actual Tokens Studio/Figma Variables round-trip.
 - [ ] Run paired baseline/UDI trials in at least two real AI tools, with identical prompts, project snapshots and human-reviewed scorecards.
-- [ ] Resolve the exact supplied revisions/printings for Refactoring UI and The Mom Test only if authoritative file metadata becomes available.
+- [x] Locate external bibliographic records for Refactoring UI (2019) and The Mom Test (2013, ISBN 9781492180746).\n- [ ] Confirm whether the local extracted files match those exact records; their supplied front matter remains unavailable.
 - [ ] Continue deeper chapter-by-chapter source synthesis where a concrete task requires it; current 24-book coverage is selected, not exhaustive.

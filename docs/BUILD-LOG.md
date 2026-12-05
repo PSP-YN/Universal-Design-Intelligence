@@ -481,3 +481,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added CHAPTER-SYNTHESIS-COVERAGE.md mapping all 24 books to their selected source-specific notes and evidence scope.
 - Clarified that every source is represented in the operational catalogue and selected domain synthesis, but the notes are not exhaustive chapter-by-chapter summaries.
 - Linked the coverage index from the book-to-domain map and UDI skill; retained the open roadmap item for deeper source-specific synthesis.
+
+
+## 2026-12-06 — External bibliographic metadata cross-check
+
+- Located a Google Books bibliographic record for Refactoring UI listing Adam Wathan and Steve Schoger, publisher Adam Wathan & Steve Schoger, 2019; the record does not state an edition number.
+- Located a Google Books record for The Mom Test listing Rob Fitzpatrick, Robfitz Ltd, October 9, 2013, 136 pages and ISBN 9781492180746; the record labels the issue illustrated/reprint/revised.
+- Updated the source register and coverage index with these external facts. Did not claim that either record definitively identifies the supplied local file; local-file matching remains open because the extracted front matter is missing.
