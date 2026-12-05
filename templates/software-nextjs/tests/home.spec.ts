@@ -244,16 +244,16 @@ test("form error summary receives focus and links to the invalid field", async (
   await expect(page.getByRole("heading", { name: "There is a problem" })).toBeFocused();
   await expect(page.getByText("Email address: Enter your email address.")).toBeVisible();
   await summary.getByRole("link", { name: /Email address/ }).click();
-  await expect(page.getByLabel("Email address")).toBeFocused();
-  await expect(page.getByLabel("Email address")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#contact-email")).toBeFocused();
+  await expect(page.locator("#contact-email")).toHaveAttribute("aria-invalid", "true");
 });
 
 test("valid example form clears errors and reports local validation success", async ({ page }) => {
   await page.goto("/components");
-  await page.getByLabel("Email address").fill("person@example.com");
+  await page.locator("#contact-email").fill("person@example.com");
   await page.getByRole("button", { name: "Validate example form" }).click();
   await expect(page.getByRole("heading", { name: "There is a problem" })).toHaveCount(0);
-  await expect(page.getByLabel("Email address")).not.toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#contact-email")).not.toHaveAttribute("aria-invalid", "true");
   await expect(page.getByRole("status").filter({ hasText: "passed client-side validation" })).toBeVisible();
 });
 
@@ -365,4 +365,39 @@ test("URL table state updates query parameters and supports browser Back and For
   await page.goForward();
   await expect(page).toHaveURL(/page=2/);
   await expect(values.nth(1)).toHaveText("1");
+});
+
+
+test("advanced form validates fields, async checks workspace and submits with feedback", async ({ page }) => {
+  await page.goto("/components");
+  const name = page.getByLabel("Full name");
+  const email = page.locator("#advanced-email");
+  const workspace = page.getByLabel("Workspace name");
+  await page.getByRole("button", { name: "Create demo workspace" }).click();
+  await expect(page.getByText("Full name: Enter your name.")).toBeVisible();
+  await expect(page.getByText("Email address: Enter a valid email address.")).toBeVisible();
+  await expect(page.getByText("Demonstration acknowledgement: Confirm that you understand this is a demonstration.")).toBeVisible();
+  await name.fill("Putta Prasad");
+  await email.fill("person@example.com");
+  await workspace.fill("admin");
+  await workspace.blur();
+  await expect(page.locator("#advanced-workspace-error")).toHaveText("This workspace name is reserved.");
+  await workspace.fill("design-team");
+  await workspace.blur();
+  await expect(page.locator("#advanced-workspace-error")).toHaveCount(0);
+  await page.getByLabel("I understand this is a local demonstration.").check();
+  await page.getByRole("button", { name: "Create demo workspace" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "simulated submission succeeded" })).toBeVisible();
+});
+
+
+test("advanced form ignores stale asynchronous validation results after a field changes", async ({ page }) => {
+  await page.goto("/components");
+  const workspace = page.getByLabel("Workspace name");
+  await workspace.fill("admin");
+  await workspace.blur();
+  await workspace.fill("design-team");
+  await workspace.blur();
+  await page.waitForTimeout(350);
+  await expect(page.locator("#advanced-workspace-error")).toHaveCount(0);
 });

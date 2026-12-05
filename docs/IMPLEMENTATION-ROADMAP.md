@@ -113,6 +113,18 @@
 - [ ] Manual screen-reader validation and cross-browser interaction testing.
 
 
+### Advanced form lifecycle — implemented
+
+- [x] Generic typed form values, errors and touched state.
+- [x] Synchronous/asynchronous full-form validation and field-level async validation.
+- [x] Per-field revision protection against stale async results and rejected-validator recovery.
+- [x] Text/select and dedicated checkbox bindings, field setters and reset.
+- [x] Submit lifecycle, duplicate-submit protection, pending state and status/error feedback.
+- [x] Component-lab example, SSR smoke coverage and Playwright validation/recovery tests.
+- [ ] Schema-library adapters, field arrays, multi-step workflows and server-side validation examples.
+- [ ] Manual screen-reader and mobile assistive-technology evaluation.
+
+
 ### Form error recovery — implemented
 
 - [x] Form-level error summary with alert semantics and empty-state omission.

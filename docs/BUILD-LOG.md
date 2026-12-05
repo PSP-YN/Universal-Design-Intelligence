@@ -162,3 +162,12 @@ Added `useUrlTableState` and pure parse/write helpers to `@udi/react`. The hook 
 Added a component-lab demonstration, Node assertions for malformed values/configurable names/URL preservation, and Playwright checks for initial URL restoration, refresh, query updates and browser history navigation.
 
 Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions and 17 URL-state assertions passed. Next.js typecheck and ESLint passed. Playwright Chromium passed 34/34. This hook does not fetch data, debounce search, enforce authorization or infer total pages; those remain application responsibilities.
+
+
+## 2026-12-05 — Advanced form lifecycle
+
+Added the generic `useForm<T>` hook to `@udi/react`. It provides values, errors, touched state, typed field setters, text/select and checkbox bindings, full-form and field-level synchronous/asynchronous validation, submit lifecycle, status/error feedback, reset, and duplicate-submit protection. Per-field validation revisions suppress stale asynchronous responses; rejected field validators produce an actionable error rather than an unhandled rejection. The hook is dependency-free and does not prescribe a schema library or transport.
+
+Added a component-lab workspace signup example with required-field validation, a reserved-name async check, stale-result handling, simulated submission and recovery. No data is transmitted. Added SSR smoke coverage and browser tests for invalid submission, async field validation, successful submission and stale response suppression.
+
+Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed. Next.js typecheck and ESLint passed. All 36 Playwright Chromium tests passed, including async stale-result suppression and the new checkbox binding. The optimized production build passed. GitHub Actions verification is pending publication. Manual screen-reader and mobile assistive-technology evaluation remains required.

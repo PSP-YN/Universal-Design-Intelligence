@@ -54,6 +54,30 @@ Query keys must contain serializable primitives, arrays and plain objects. Objec
 
 Cache behavior: staleTime defaults to zero; cacheTime defaults to five minutes; maxEntries defaults to 100. Expired entries are removed on read and inactive entries are evicted when the configured bound is exceeded. This intentionally small client does not provide persistence, background polling, focus/reconnect refetching, mutation orchestration, devtools or cross-tab synchronization; it is not a drop-in replacement for TanStack Query.
 
+## Form lifecycle hook
+
+`useForm<T>` is a dependency-free state and validation hook for controlled React forms. It exposes `values`, `errors`, `touched`, `isSubmitting`, `status`, `getFieldProps`, `getCheckboxFieldProps`, `handleChange`, `handleBlur`, `handleSubmit`, field setters and `resetForm`.
+
+```tsx
+const form = useForm({
+  initialValues: { email: "", accepted: false },
+  validate: (values) => values.email.includes("@") ? {} : { email: "Enter a valid email." },
+  validateField: async (name, value) => name === "workspace" && value === "admin"
+    ? "This workspace name is reserved."
+    : undefined,
+  validateOnBlur: true,
+  onSubmit: async (values, helpers) => {
+    await saveToYourApi(values);
+    helpers.setStatus("Saved successfully.");
+  },
+});
+
+<TextField label="Email" type="email" {...form.getFieldProps("email")} error={form.touched.email ? form.errors.email : undefined} />
+<CheckboxField label="Accept terms" {...form.getCheckboxFieldProps("accepted")} />
+```
+
+Full-form and field validators may be synchronous or asynchronous. Field validation uses per-field revisions so an older response cannot overwrite a newer value; rejected field validators return an actionable field error. Submission marks fields touched, runs full validation, blocks duplicate concurrent submissions, exposes pending state, and captures thrown submit errors in `status`. `resetForm` restores the initial values and clears errors/touched/status. The application owns schema choice, server transport, authorization, and persistence; this hook does not replace a schema validator or server-side validation.
+
 ## URL-synchronized table state
 
 `useUrlTableState` keeps common server-driven table state in the browser URL without coupling the table to a router or data-fetching library. It returns `{ state, updateState, resetState }`, where `state` contains `query`, zero-based `pageIndex`, `pageSize`, and nullable `sort`.
