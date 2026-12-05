@@ -66,6 +66,25 @@ class UdiDesignTests(unittest.TestCase):
         notes = udi.select_research_notes("React dashboard component architecture", topics, "design")
         names = [name for name, _ in notes]
         self.assertIn(udi.CURRENT_FRONTEND_NOTE, names)
+        self.assertIn(udi.FRONTEND_FOUNDATIONS_NOTE, names)
+
+    def test_user_research_tasks_select_observation_chapter_notes(self):
+        topics = udi.selected_topics("contextual inquiry and usability testing", "research")
+        notes = udi.select_research_notes("contextual inquiry and usability testing", topics, "research")
+        names = [name for name, _ in notes]
+        self.assertIn(udi.USER_RESEARCH_NOTE, names)
+
+    def test_pattern_and_prototype_tasks_select_interface_pattern_notes(self):
+        topics = udi.selected_topics("prototype a reusable interface pattern library", "design")
+        notes = udi.select_research_notes("prototype a reusable interface pattern library", topics, "design")
+        names = [name for name, _ in notes]
+        self.assertIn(udi.INTERFACE_PATTERNS_NOTE, names)
+
+    def test_html_forms_select_frontend_foundations_notes(self):
+        topics = udi.selected_topics("semantic HTML forms and native validation", "design")
+        notes = udi.select_research_notes("semantic HTML forms and native validation", topics, "design")
+        names = [name for name, _ in notes]
+        self.assertIn(udi.FRONTEND_FOUNDATIONS_NOTE, names)
 
     def test_focused_research_selects_domain_note(self):
         topics = udi.selected_topics("journey mapping", "research")

@@ -42,3 +42,14 @@ This map routes relevant sources into design work. It is not a claim that every 
 - For behavior: Nudge, used critically and ethically.
 
 A book may contribute to multiple domains. Preserve source and locator when a retrieved principle informs a design decision. Do not reproduce substantial copyrighted passages; use short excerpts, original synthesis and references.
+
+
+## Selected chapter-note index
+
+These notes add source-located synthesis for sources that previously appeared mainly in the domain map or operational-principles catalogue:
+
+- User research and field observation: USER-RESEARCH-METHODS-CHAPTER-NOTES.md — Observing the User Experience.
+- Interface patterns and prototyping: INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md — Designing User Interfaces.
+- Frontend foundations: FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md — CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide.
+
+These are selected chapter-level notes, not exhaustive chapter-by-chapter coverage. Preserve PDF page-index and EPUB section-locator caveats, and verify changing technical details against current standards and official documentation.

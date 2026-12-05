@@ -458,3 +458,13 @@ The design-context generator now also includes a gitignored owner-specific desig
 - The run used the pinned Playwright 1.65.2 Noble image, fonts-noto-core and HOME=/root to match the GitHub Actions browser environment.
 - Python suite passed 51/51 tests; design-token contrast audit passed 28/28 pairs; all five DTCG exports and their manifest passed freshness/shape checks; workflow YAML parsed successfully.
 - GitHub Actions run 47571854324 passed both jobs after the Firefox HOME and font-baseline fixes. It includes the expanded Chromium/Firefox/WebKit screenshot baselines and predates only the new Figma token exporter/check; the next push triggers hosted validation of that addition.
+
+
+## 2026-12-06 — Additional source-located chapter synthesis
+
+- Added USER-RESEARCH-METHODS-CHAPTER-NOTES.md for selected field observation, contextual inquiry, iterative usability testing, mobile research and research reporting evidence from Observing the User Experience (second edition, 2012).
+- Added INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md for contextual pattern-library governance and prototype-state design from Designing User Interfaces (2021).
+- Added FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md for CSS layout/cascade, React effects/cleanup and semantic HTML/forms from CSS: The Definitive Guide (2023), Learning React (2020) and HTML & CSS QuickStart Guide (2021).
+- Preserved PDF extracted-page and EPUB section locators; clearly marked older React/HTML/CSS material as fundamentals and deferred current APIs/support to current official documentation.
+- Updated source register, book-to-domain map, skill guidance, roadmap and task routing so relevant notes reach generated AI context packs.
+- Added routing tests for user research, interface patterns/prototyping, HTML forms and React/frontend foundations. Full 24-book chapter synthesis remains open.

@@ -23,13 +23,13 @@ TOPICS = {
     "engineering": ["types", "type system", "generics", "dependent types", "type families", "TypeScript", "component API"],
 }
 TRIGGERS = {
-    "research": ("research", "interview", "observe", "usability", "test users", "persona", "validate", "discovery"),
-    "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "feedback", "onboarding", "dashboard", "app", "interface", "ui", "ux"),
+    "research": ("research", "interview", "observe", "observation", "usability", "test users", "persona", "validate", "discovery", "contextual inquiry", "field study", "user research"),
+    "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "feedback", "onboarding", "dashboard", "app", "interface", "ui", "ux", "pattern", "patterns", "prototype", "prototyping", "component", "components", "design system", "figma"),
     "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand", "landing page", "ui", "interface"),
     "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "contrast", "disability"),
     "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state", "onboarding", "form"),
     "behavior": ("behavior", "behaviour", "nudge", "motivation", "conversion", "decision", "choice"),
-    "frontend": ("web", "mobile", "responsive", "react", "css", "frontend", "front-end", "performance", "dashboard", "app", "interface"),
+    "frontend": ("web", "mobile", "responsive", "react", "css", "html", "forms", "form", "frontend", "front-end", "performance", "dashboard", "app", "interface", "grid", "flexbox"),
     "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard", "user flow"),
     "architecture": ("architecture", "data model", "database", "reliability", "consistency", "offline", "latency", "replication"),
     "engineering": ("typescript", "haskell", "type system", "type-level", "types", "generics", "component api", "component library", "design tokens", "react component"),
@@ -47,6 +47,9 @@ RESEARCH_NOTE_FILES = {
 CURRENT_ACCESSIBILITY_NOTE = "RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md"
 CURRENT_FRONTEND_NOTE = "CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md"
 CURRENT_CSS_NOTE = "CURRENT-CSS-STANDARDS-CROSSCHECK.md"
+USER_RESEARCH_NOTE = "USER-RESEARCH-METHODS-CHAPTER-NOTES.md"
+INTERFACE_PATTERNS_NOTE = "INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md"
+FRONTEND_FOUNDATIONS_NOTE = "FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md"
 NOTE_CHAR_BUDGET = 20000
 NOTE_FILE_LIMIT = 3
 
@@ -166,38 +169,66 @@ def retrieve_for_topics(task: str, limit: int, topics: list[str]) -> list[tuple[
 
 def select_research_notes(task: str, topics: list[str], mode: str = "design",
                           max_chars: int = NOTE_CHAR_BUDGET) -> list[tuple[str, str]]:
-    """Select a small, task-relevant set of committed synthesis notes for AI context."""
+    """Select task-specific source syntheses plus current standards within a bounded budget."""
     text = task.lower()
     explicit = {
         topic for topic, terms in {
-            "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "onboarding"),
+            "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "onboarding", "pattern", "prototype", "component", "design system", "figma"),
             "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand"),
             "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "focus", "target size"),
             "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state"),
-            "research": ("research", "interview", "observe", "usability", "discovery", "customer"),
-            "frontend": ("react", "next.js", "nextjs", "css", "frontend", "front-end", "performance", "web vitals"),
+            "research": ("research", "interview", "observe", "observation", "usability", "discovery", "customer", "contextual inquiry", "field study", "user research"),
+            "frontend": ("react", "next.js", "nextjs", "css", "html", "forms", "form", "frontend", "front-end", "performance", "web vitals", "grid", "flexbox"),
             "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard"),
         }.items()
         if any(term in text for term in terms)
     }
-    ordered_topics = [topic for topic in topics if topic in explicit]
-    ordered_topics += [topic for topic in ("interaction", "visual", "accessibility", "content", "frontend", "research", "journey") if topic in topics and topic not in ordered_topics]
+    priority = ("frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
+    ordered_topics = [topic for topic in priority if topic in topics and topic in explicit]
+    ordered_topics += [topic for topic in priority if topic in topics and topic not in ordered_topics]
     if mode == "research" and not explicit:
         ordered_topics = topics[:]
+
     candidates: list[str] = []
-    for topic in ordered_topics:
-        if topic == "accessibility" and any(term in text for term in ("wcag", "focus not obscured", "target size", "keyboard accessibility")):
-            name = CURRENT_ACCESSIBILITY_NOTE
-        elif topic == "frontend" and any(term in text for term in ("css", "container query", "subgrid", "cascade layers", "logical properties", "forced colors")):
-            name = CURRENT_CSS_NOTE
-        elif topic == "frontend" and any(term in text for term in ("react", "next.js", "nextjs", "web vitals", "performance")):
-            name = CURRENT_FRONTEND_NOTE
-        elif topic == "visual" and any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):
-            name = "TYPE-AND-GRID-DETAIL-NOTES.md"
-        else:
-            name = RESEARCH_NOTE_FILES.get(topic)
+
+    def add(name: str | None) -> None:
         if name and name not in candidates:
             candidates.append(name)
+
+    for topic in ordered_topics:
+        if topic == "frontend":
+            if any(term in text for term in ("css", "container query", "subgrid", "cascade layers", "logical properties", "forced colors", "grid", "flexbox")):
+                add(CURRENT_CSS_NOTE)
+                add(FRONTEND_FOUNDATIONS_NOTE)
+            elif any(term in text for term in ("react", "next.js", "nextjs", "web vitals", "performance")):
+                add(CURRENT_FRONTEND_NOTE)
+                add(FRONTEND_FOUNDATIONS_NOTE)
+            elif any(term in text for term in ("html", "form", "forms", "semantic html")):
+                add(FRONTEND_FOUNDATIONS_NOTE)
+                add(RESEARCH_NOTE_FILES.get(topic))
+            else:
+                add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic == "research":
+            if any(term in text for term in ("interview", "observe", "observation", "usability", "contextual inquiry", "field study", "user research")):
+                add(USER_RESEARCH_NOTE)
+                add(RESEARCH_NOTE_FILES.get(topic))
+            else:
+                add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic == "interaction":
+            if any(term in text for term in ("pattern", "prototype", "component", "design system", "figma")):
+                add(INTERFACE_PATTERNS_NOTE)
+                add(RESEARCH_NOTE_FILES.get(topic))
+            else:
+                add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic == "accessibility" and any(term in text for term in ("wcag", "focus not obscured", "target size", "keyboard accessibility")):
+            add(CURRENT_ACCESSIBILITY_NOTE)
+            add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic == "visual" and any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):
+            add("TYPE-AND-GRID-DETAIL-NOTES.md")
+            add(RESEARCH_NOTE_FILES.get(topic))
+        else:
+            add(RESEARCH_NOTE_FILES.get(topic))
+
     if not candidates and mode != "research":
         candidates = [RESEARCH_NOTE_FILES["interaction"], RESEARCH_NOTE_FILES["visual"], RESEARCH_NOTE_FILES["accessibility"]]
     notes_dir = ROOT / "research" / "notes"
@@ -209,15 +240,14 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
         path = notes_dir / name
         if not path.is_file():
             continue
-        content = path.read_text(encoding="utf-8").strip()
-        if len(content) > remaining:
-            # Preserve complete Markdown lines and keep the disclosure inside the budget.
+        note_content = path.read_text(encoding="utf-8").strip()
+        if len(note_content) > remaining:
             marker = "\n\n[Note truncated to fit the context budget; consult the full repository note for complete coverage.]"
             available = max(0, remaining - len(marker))
-            content = content[:available].rsplit("\n", 1)[0].rstrip() + marker
-        if content:
-            selected.append((name, content))
-            remaining -= len(content)
+            note_content = note_content[:available].rsplit("\n", 1)[0].rstrip() + marker
+        if note_content:
+            selected.append((name, note_content))
+            remaining -= len(note_content)
     return selected
 
 def main() -> int:
