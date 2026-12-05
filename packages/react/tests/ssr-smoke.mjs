@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Alert, Badge, Breadcrumbs, Button, Card, CheckboxField, DataTable, Dialog, DropdownMenu, FormErrorSummary, Pagination, Progress, ComboboxField, MultiSelectField, SelectField, Spinner, Tabs, TextareaField, TextField } from "../dist/index.js";
+import { Alert, Badge, Breadcrumbs, Button, Card, CheckboxField, DataTable, DateTimeField, Dialog, DropdownMenu, FormErrorSummary, Pagination, Progress, ComboboxField, MultiSelectField, SelectField, Spinner, Tabs, TextareaField, TextField } from "../dist/index.js";
 
 const html = renderToStaticMarkup(
   React.createElement(
@@ -14,6 +14,8 @@ const html = renderToStaticMarkup(
       error: "This field is required.",
       type: "email",
     }),
+    React.createElement(DateTimeField, { label: "Release date", type: "date", defaultValue: "2026-12-15", min: "2026-01-01", hint: "Choose a release date." }),
+    React.createElement(DateTimeField, { label: "Review time", type: "time", defaultValue: "14:30", step: 900 }),
     React.createElement(FormErrorSummary, {
       errors: [{ fieldId: "email", label: "Email address", message: "Enter a valid email address." }],
     }),
@@ -42,6 +44,11 @@ assert.match(html, /<label[^>]*for="[^"]+"[^>]*>Email address<\/label>/);
 assert.match(html, /aria-invalid="true"/);
 assert.match(html, /This field is required\./);
 assert.match(html, /Use an address you can access\./);
+assert.match(html, /type="date"/);
+assert.match(html, /min="2026-01-01"/);
+assert.match(html, /type="time"/);
+assert.match(html, /step="900"/);
+assert.match(html, /Choose a release date\./);
 assert.match(html, /udi-badge--success/);
 assert.match(html, /udi-card/);
 assert.match(html, /role="alert"/);
@@ -73,4 +80,4 @@ assert.match(html, /<progress[^>]*aria-label="Upload progress"/);
 assert.match(html, /udi-form-error-summary/);
 assert.match(html, /Email address: Enter a valid email address\./);
 assert.match(html, /href="#email"/);
-console.log("UDI React SSR smoke: 37 assertions passed.");
+console.log("UDI React SSR smoke: 42 assertions passed.");

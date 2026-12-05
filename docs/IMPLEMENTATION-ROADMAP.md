@@ -9,8 +9,9 @@
 - [x] Preserve EPUB spine sections and navigation headings as searchable locators; retain PDF page indices
 - [x] Add a generated EPUB section index for chapter-level retrieval
 - [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
-- [x] Verify bibliographic metadata and editions for 22 of 24 books from source front matter/EPUB metadata
-- [ ] Recover or independently verify edition/publication metadata for Refactoring UI and The Mom Test; the supplied extracted files omit usable front matter
+- [x] Verify title, author and publication year for all 24 books; 22 editions verified from local front matter/EPUB metadata, with two externally cross-checked
+- [x] Independently verify Refactoring UI (2019) and The Mom Test (2013) publication metadata against bibliographic/author sources
+- [ ] Resolve the exact revision/printing of the supplied Refactoring UI and The Mom Test digital files; their extracted front matter does not identify it, so do not infer an edition
 - [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
 - [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design, including targeted chapter-level evidence for Refactoring UI
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
@@ -40,7 +41,8 @@
 - [x] Add action menu and pagination primitives with keyboard/browser coverage
 - [x] Add a searchable single-select combobox with keyboard navigation, filtering, loading/empty states and ARIA listbox semantics.
 - [x] Add searchable multi-select with removable chips, keyboard selection, selection limits and ARIA multi-select listbox semantics.
-- [ ] Add date/time inputs and advanced data-grid interactions
+- [x] Add native date/time inputs with labels, hints, errors, constraints and SSR/browser coverage
+- [ ] Add advanced data-grid interactions (per-column filters, server-wide selection semantics and virtualization)
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
@@ -298,9 +300,11 @@
 - [x] Add 34 original operational principles and explicit use boundaries for all 24 sources; exhaustive chapter synthesis remains open.
 - [x] Use browser audit findings to fix and regression-test a component-lab overflow and mobile accessible-name defect.
 - [x] Verify packed `@udi/react` in an isolated consumer project, including ESM exports, TypeScript declarations and CSS imports.
-- [ ] Complete chapter-level synthesis and bibliographic verification for all 24 books.
+- [x] Verify title, author and publication year for all 24 books; record the two externally verified sources and unresolved exact editions.
+- [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
 - [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
-- [ ] Extend browser audit to Firefox/WebKit and deeper interaction-state visual regression.
+- [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
+- [ ] Add Firefox/WebKit screenshot baselines and deeper interaction-state visual regression; current screenshot baselines remain Chromium-only.
 - [ ] Add Figma variables/components to code-token synchronization with conflict-safe review.
 - [ ] Expand component and interaction patterns based on the user's real project needs rather than an arbitrary exhaustive catalogue.
 - [ ] Benchmark identical tasks across the AI tools the owner actually uses and track quality, regressions and cost/privacy trade-offs.

@@ -403,3 +403,29 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Recorded progressive-enhancement and real-browser validation guidance; did not infer full support for every advanced query type from basic container-query support.
 - Updated task routing so CSS/container-query/subgrid tasks receive the current CSS note, and updated source register and roadmap.
 - Modern CSS compatibility remains subject to Firefox/WebKit and target-device verification.
+
+
+## 2026-12-06 — Native date/time field primitive
+
+- Added DateTimeField to the React package with native date, time, datetime-local, month and week input types.
+- Preserved the existing field contract: generated/explicit IDs, visible labels, merged descriptions, hint/error association, disabled state, native min/max/step constraints and caller-provided input attributes.
+- Added date, time and local datetime examples to the component lab, SSR smoke assertions and browser tests.
+- Documented that timezone conversion, validation and persistence remain the consuming application's responsibility.
+
+
+## 2026-12-06 — External bibliographic cross-check for remaining two books
+
+- Refactoring UI: Google Books records Adam Wathan and Steve Schoger, 2019; the authors' official page confirms the book authorship and product. The supplied 218-page PDF lacks a usable title/copyright page, so the exact revision remains unverified.
+- The Mom Test: Google Books records Rob Fitzpatrick, Robfitz Ltd, 2013, ISBN 9781492180746. The supplied 122-page PDF's Calibre metadata shows a May 2017 conversion, not an edition statement; exact supplied edition/printing remains unverified.
+- Updated the source register and roadmap: title/author/publication-year coverage is now independently verified for all 24 books; exact edition metadata remains unresolved for these two files rather than guessed.
+
+## 2026-12-06 — Cross-browser quality gate and visual baseline refresh
+
+- Expanded Playwright projects from Chromium-only to Chromium, Firefox and WebKit. Firefox/WebKit run the functional, responsive and axe suites; screenshot baselines remain pinned to Chromium until separate per-engine review baselines are intentionally introduced.
+- Firefox native run passed 60 tests with one Chromium-only screenshot test skipped.
+- WebKit was executed in the same Playwright 1.65.2 Noble container used by CI because the Fedora 45 host does not provide the older Ubuntu WebKit runtime libraries expected by the downloaded browser bundle.
+- Full CI-equivalent three-engine run passed 187 tests with two intentional Chromium-only screenshot skips.
+- Cross-browser testing exposed a Firefox dialog test that crashed when reading the native dialog's JS open property through the assertion helper. The test now asserts the reflected open attribute and still verifies Escape dismissal.
+- WebKit exposed a client-hydration race in controlled DataTable input tests. Those two tests now wait for App Router network idle before dispatching controlled input/checkbox interactions.
+- Reviewed the landing-page and mobile workspace screenshot differences. The landing navigation now includes the Resources route and its hero text width has changed; the mobile workspace baseline has minor stable rendering changes. Updated only those two Chromium snapshots after visual inspection.
+- DateTimeField was added to the React package and component lab in this increment; SSR, package-consumer and browser tests cover native date, time and local datetime behavior.

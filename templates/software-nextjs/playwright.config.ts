@@ -12,7 +12,22 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL, trace: "retain-on-failure" },
-  projects: [{ name: `chromium-${snapshotPlatform}`, use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: `chromium-${snapshotPlatform}`,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "firefox",
+      testIgnore: ["**/visual.spec.ts"],
+      use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "webkit",
+      testIgnore: ["**/visual.spec.ts"],
+      use: { ...devices["Desktop Safari"] },
+    },
+  ],
   webServer: {
     command: `NEXT_DIST_DIR=.next-playwright pnpm dev --hostname 127.0.0.1 --port ${port}`,
     url: baseURL,

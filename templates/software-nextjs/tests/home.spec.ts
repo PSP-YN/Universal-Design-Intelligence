@@ -68,7 +68,7 @@ test("dialog opens modally and closes with Escape", async ({ page }) => {
   await page.getByRole("button", { name: "Open example dialog" }).click();
   const dialog = page.getByRole("dialog", { name: "Confirm workspace action" });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toHaveJSProperty("open", true);
+  await expect(dialog).toHaveAttribute("open", "");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });
@@ -96,6 +96,19 @@ test("form controls expose labels, hints and native input semantics", async ({ p
   await expect(page.getByLabel("Implementation notes")).toBeVisible();
   await expect(page.getByLabel("I have reviewed the accessibility checklist.")).toHaveAttribute("type", "checkbox");
   await expect(page.getByRole("progressbar", { name: "Implementation progress" })).toHaveAttribute("value", "68");
+});
+
+test("date and time fields expose native input types, values and constraints", async ({ page }) => {
+  await page.goto("/components");
+  const releaseDate = page.getByLabel("Release date");
+  await expect(releaseDate).toHaveAttribute("type", "date");
+  await expect(releaseDate).toHaveValue("2026-12-15");
+  await expect(releaseDate).toHaveAttribute("min", "2026-01-01");
+  const reviewTime = page.getByLabel("Review time");
+  await expect(reviewTime).toHaveAttribute("type", "time");
+  await expect(reviewTime).toHaveValue("14:30");
+  await expect(reviewTime).toHaveAttribute("step", "900");
+  await expect(page.getByLabel("Planning slot")).toHaveAttribute("type", "datetime-local");
 });
 
 test("breadcrumbs expose the current location in a labelled landmark", async ({ page }) => {
@@ -192,7 +205,8 @@ test("data table sorts rows in both directions with accessible sort state", asyn
 });
 
 test("data table search filters records and reports the result count", async ({ page }) => {
-  await page.goto("/components");
+  // Wait for the App Router client components to hydrate before dispatching controlled input events.
+  await page.goto("/components", { waitUntil: "networkidle" });
   const region = page.getByRole("region", { name: "UDI component implementation" });
   const search = region.getByRole("searchbox", { name: "Search records" });
   const table = page.getByRole("table", { name: "UDI component implementation status" });
@@ -216,7 +230,7 @@ test("data table page size changes visible rows and pagination", async ({ page }
 
 
 test("data table selects visible rows and performs a bulk action", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   const table = page.getByRole("table", { name: "UDI component implementation status" });
   const selectAll = page.getByRole("checkbox", { name: "Select all visible udi component implementation status" });
   await selectAll.check();
@@ -453,7 +467,8 @@ test("enterprise workspace has no automatically detectable WCAG A/AA violations"
 });
 
 
-test("visual baseline: public landing page desktop", async ({ page }) => {
+test("visual baseline: public landing page desktop", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Visual snapshots are maintained only for the pinned Chromium runner.");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });

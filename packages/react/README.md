@@ -9,7 +9,7 @@ This package is currently local and unpublished. It supports React 18+ and React
 ```tsx
 import "@udi/react/tokens.css";
 import "@udi/react/styles.css";
-import { Alert, Badge, Button, Card, ComboboxField, MultiSelectField, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
+import { Alert, Badge, Button, Card, ComboboxField, DateTimeField, MultiSelectField, DataTable, TextField, QueryClient, useAsyncQuery } from "@udi/react";
 ```
 
 ## Async query layer
@@ -109,6 +109,8 @@ This hook does not fetch data, debounce input, validate server permissions, or k
   <Stack>
     <h1>Manage your workspace</h1>
     <TextField label="Workspace name" hint="Use a name your team recognizes." />
+    <DateTimeField label="Release date" type="date" min="2026-01-01" />
+    <DateTimeField label="Review time" type="time" step={900} />
     <Cluster>
       <Button type="submit">Save workspace</Button>
       <Button variant="secondary">Cancel</Button>
@@ -126,7 +128,7 @@ This hook does not fetch data, debounce input, validate server permissions, or k
 - Tabs implements the tablist/tab/tabpanel pattern, roving focus, Arrow keys, Home/End, disabled tabs and automatic/manual activation.
 - Dialog uses the native modal `<dialog>` element, labels the dialog, supports Escape cancellation and delegates controlled open state to the parent.
 - DataTable renders a caption, scoped column headers, stable row keys and an explicit empty state.
-- SelectField, TextareaField and CheckboxField provide visible labels, hint/error association and native form semantics.
+- SelectField, TextareaField, CheckboxField and DateTimeField provide visible labels, hint/error association and native form semantics. DateTimeField wraps native date, time, datetime-local, month and week inputs. Date/time values are timezone-naive strings; timezone conversion and validation remain application-owned. Browsers without a native month/week picker may fall back to text input.
 - Progress uses the native `<progress>` element; omit `value` for an indeterminate state.
 - DataTable uses a native table (not an ARIA grid) and supports client-side sorting, search, pagination, optional row selection and bulk actions.
 
