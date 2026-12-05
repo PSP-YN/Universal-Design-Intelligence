@@ -208,3 +208,5 @@ GitHub Actions revealed that the first visual baselines were generated with Fedo
 ## 2026-12-05 — Platform-specific visual baselines
 
 Noto Sans pinning alone did not make Fedora and Ubuntu Chromium screenshots pixel-identical; line wrapping and page height still differed. Rather than loosening the 1.5% screenshot-diff threshold, Playwright now selects distinct `chromium-fedora` and `chromium-ubuntu` projects based on the CI environment. The workflow supports a manual `update_snapshots` input that regenerates Ubuntu snapshots and uploads them as an artifact for review and commit. Each environment keeps strict same-runner comparisons.
+
+The GitHub browser test job now uses the Playwright 1.65.2 Noble container so the Chromium build and Linux browser dependencies are pinned. Container steps run as root, so package installation uses `apt-get` directly rather than `sudo`.
