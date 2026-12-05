@@ -1,0 +1,39 @@
+{
+  "name": "UDI Figma token handoff",
+  "format": "Tokens Studio W3C DTCG token sets",
+  "source": "packages/tokens/tokens.json",
+  "sourceSha256": "f1436169c89fc58229cc0e87756b090be0539446f77ca141c4544606b1b18e30",
+  "tokenSets": [
+    {
+      "name": "core",
+      "path": "core.json",
+      "tokenCount": 66,
+      "sha256": "725ee4ceabcc766ce83cf5818f56219c321cfd02f2daf7dcbdd50dac5195cd4e"
+    },
+    {
+      "name": "dark",
+      "path": "themes/dark.json",
+      "tokenCount": 9,
+      "sha256": "30da7bdff11c726b4278304c58db0280f15def9605ee50992060b6648b0a0d7e"
+    },
+    {
+      "name": "high-contrast-light",
+      "path": "themes/high-contrast-light.json",
+      "tokenCount": 4,
+      "sha256": "5b3ffeb7e9cd553b6597790df9be56ee7703ec31080c57f0b278e5201f30bc0a"
+    },
+    {
+      "name": "high-contrast-dark",
+      "path": "themes/high-contrast-dark.json",
+      "tokenCount": 4,
+      "sha256": "8ff2072e71dba2fd33f2e0586db06838965ca844b02a795cfdf67d51bbfa5fd9"
+    },
+    {
+      "name": "compact",
+      "path": "density/compact.json",
+      "tokenCount": 6,
+      "sha256": "feaedb8a43de614694ec6063a35a65823ebfeabc22468f736f44b77dad0f05ed"
+    }
+  ],
+  "importNote": "Import the JSON token sets in Tokens Studio for Figma with W3C DTCG format enabled. Review themes and modes before exporting variables."
+}

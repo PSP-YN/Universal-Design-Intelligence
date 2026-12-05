@@ -1,0 +1,63 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "semantic": {
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 1.0,
+          "hex": "#ffffff"
+        },
+        "$description": "high-contrast-dark semantic color: text"
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9450980392156862,
+            0.9450980392156862,
+            0.9450980392156862
+          ],
+          "alpha": 1.0,
+          "hex": "#f1f1f1"
+        },
+        "$description": "high-contrast-dark semantic color: text-muted"
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333333333333333,
+            0.9333333333333333,
+            0.9333333333333333
+          ],
+          "alpha": 1.0,
+          "hex": "#eeeeee"
+        },
+        "$description": "high-contrast-dark semantic color: border"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "alpha": 1.0,
+          "hex": "#ffff00"
+        },
+        "$description": "high-contrast-dark semantic color: focus"
+      }
+    }
+  }
+}

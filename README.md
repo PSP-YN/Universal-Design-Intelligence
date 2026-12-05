@@ -126,3 +126,7 @@ Modes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieve
 - `templates/design/` — product brief, UX audit, usability test and design-system specification.
 
 Private PDFs/EPUBs, extracted text, the SQLite index, generated EPUB section index and owner profile remain local and are excluded from Git. A remote AI only receives book excerpts when the owner deliberately supplies a generated context pack.
+
+## Design tokens and Figma handoff
+
+Canonical tokens live in packages/tokens/tokens.json. Generate and verify W3C DTCG token sets for Tokens Studio with python3 scripts/figma_tokens.py export and python3 scripts/figma_tokens.py check. See the Figma token workflow at docs/FIGMA-TOKEN-WORKFLOW.md for import, theme mapping and read-only round-trip review.

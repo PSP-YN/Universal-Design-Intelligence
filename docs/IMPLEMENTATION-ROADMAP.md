@@ -306,7 +306,9 @@
 - [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
 - [ ] Expand visual regression to more component states, dark/high-contrast modes and additional responsive breakpoints.
-- [ ] Add Figma variables/components to code-token synchronization with conflict-safe review.
+- [x] Export canonical tokens as W3C DTCG 2025.10 sets for Tokens Studio, including core, dark, high-contrast and compact-density sets.
+- [x] Add deterministic export checks and read-only Figma import review with source/import hashes and conflict reports.
+- [ ] Connect a real Figma file and verify variable/Style round-trip, plugin plan constraints and a reviewed change applied to canonical JSON/CSS.
 - [ ] Expand component and interaction patterns based on the user's real project needs rather than an arbitrary exhaustive catalogue.
 - [ ] Benchmark identical tasks across the AI tools the owner actually uses and track quality, regressions and cost/privacy trade-offs.
 - [ ] Complete manual screen-reader, keyboard, zoom/reflow and task-based user testing.

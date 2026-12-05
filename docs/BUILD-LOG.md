@@ -440,3 +440,21 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Extended network-idle hydration waits to form-interaction tests after WebKit exposed a controlled-form submission race.
 - CI-equivalent full suite (Playwright 1.65.2 Noble + fonts-noto-core + HOME=/root): 195/195 passed across Chromium, Firefox and WebKit, with all visual snapshots enabled and no skips.
 - GitHub run 47570896839 exposed the root-HOME and font-baseline mismatches; the workflow fixes and CI-matched snapshots are included in the next commit and require a fresh hosted run for final confirmation.
+
+
+## 2026-12-06 — Figma/Tokens Studio token export and safe review
+
+- Added scripts/figma_tokens.py to generate five DTCG 2025.10 token sets from the internal canonical token source: core, dark, high-contrast light/dark and compact density.
+- Exported 89 tokens with typed W3C values: sRGB color objects, dimension/duration value objects, font-family arrays, numeric line heights and cubic Bézier arrays. CSS clamp() and unsupported dimension units remain strings rather than being mislabeled.
+- Added a manifest with canonical-source SHA-256, per-set counts and per-file hashes; committed deterministic exports under packages/tokens/figma-export/.
+- Added a read-only import reviewer for DTCG and Tokens Studio legacy JSON. It reports changed, added, missing and type-mismatched tokens and never mutates canonical JSON/CSS.
+- Added nine unit tests for DTCG 2025.10 value-shape validation, deterministic exports, stale export detection, legacy aliases, identical imports and conflict reporting.
+- Added docs/FIGMA-TOKEN-WORKFLOW.md and linked it from README/AI tool adapters. The workflow describes Tokens Studio import, theme/mode mapping and review steps.
+- Added the export freshness check to GitHub Actions. Live Figma-file synchronization and a real variable round-trip remain open until an actual design file is explicitly connected and reviewed.
+
+## 2026-12-06 — Three-engine and token-export verification
+
+- Final local CI-equivalent Playwright run passed 195/195 tests across Chromium, Firefox and WebKit with all four representative screenshot states enabled for each engine.
+- The run used the pinned Playwright 1.65.2 Noble image, fonts-noto-core and HOME=/root to match the GitHub Actions browser environment.
+- Python suite passed 51/51 tests; design-token contrast audit passed 28/28 pairs; all five DTCG exports and their manifest passed freshness/shape checks; workflow YAML parsed successfully.
+- GitHub Actions run 47571854324 passed both jobs after the Firefox HOME and font-baseline fixes. It includes the expanded Chromium/Firefox/WebKit screenshot baselines and predates only the new Figma token exporter/check; the next push triggers hosted validation of that addition.
