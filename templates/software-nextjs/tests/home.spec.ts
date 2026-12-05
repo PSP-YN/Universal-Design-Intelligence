@@ -474,6 +474,7 @@ test("searchable combobox filters options and supports keyboard selection", asyn
   await page.goto("/components");
   const owner = page.getByRole("combobox", { name: "Project owner" });
   await owner.focus();
+  await expect(owner).toHaveAttribute("aria-expanded", "true");
   await owner.fill("access");
   const listbox = page.getByRole("listbox", { name: "Project owner options" });
   await expect(listbox.getByRole("option")).toHaveCount(1);
@@ -488,6 +489,7 @@ test("searchable combobox announces empty results and closes with Escape", async
   await page.goto("/components");
   const owner = page.getByRole("combobox", { name: "Project owner" });
   await owner.focus();
+  await expect(owner).toHaveAttribute("aria-expanded", "true");
   await owner.fill("no matching owner");
   await expect(page.getByText("No matching options.")).toBeVisible();
   await owner.press("Escape");
