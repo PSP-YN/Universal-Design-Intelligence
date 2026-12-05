@@ -9,7 +9,8 @@
 - [x] Preserve EPUB spine sections and navigation headings as searchable locators; retain PDF page indices
 - [x] Add a generated EPUB section index for chapter-level retrieval
 - [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
-- [ ] Verify all bibliographic metadata and editions
+- [x] Verify bibliographic metadata and editions for 22 of 24 books from source front matter/EPUB metadata
+- [ ] Recover or independently verify edition/publication metadata for Refactoring UI and The Mom Test; the supplied extracted files omit usable front matter
 - [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
 - [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
