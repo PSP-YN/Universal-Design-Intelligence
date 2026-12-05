@@ -7,6 +7,7 @@ A reusable Next.js App Router foundation. It is an example product shell, not a 
 - UDI design tokens and accessible CSS primitives
 - Local `@udi/react` adapter with Alert, Spinner, Tabs, Dialog, DataTable, form-field and Progress examples
 - Interactive component reference route at `/components`
+- Hackathon presentation template at `/templates/hackathon`
 - Server Components by default; client components only where interaction requires them
 - Metadata API, `robots.ts`, `sitemap.ts`, not-found and error boundaries
 - Playwright browser checks + axe-core automated accessibility checks
@@ -48,3 +49,8 @@ The component lab also demonstrates Breadcrumbs and Pagination. The Playwright s
 Appearance preferences (system/light/dark, contrast and density) are persisted in local storage and applied before the page paints. The landing page and component lab share the semantic token layer.
 
 The component lab demonstrates the DropdownMenu action pattern, including keyboard focus behavior and dismissal.
+
+
+## Hackathon project landing page template
+
+Open `/templates/hackathon` for a responsive project-story page structured around the problem, solution, live demo, architecture, impact and team. Evidence, metrics, demo media and team details are deliberately marked for replacement. The template does not claim a demo is embedded, invent traction, or treat targets as measured outcomes. Replace all prompts and links before publishing. Update page metadata and canonical site origin for your deployed project.

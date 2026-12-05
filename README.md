@@ -94,3 +94,7 @@ The software starter now includes a reusable `AppShell` with a persistent deskto
 
 
 A design-quality gate now checks 28 semantic, status, badge and focus color pairs against WCAG contrast thresholds. Playwright maintains screenshot baselines for the public landing page and workspace desktop/mobile/navigation states. Additional tests cover high-contrast dark mode, mobile drawer accessibility, narrow-screen table scrolling and overflow across 320–1440px. These are automated checks, not a substitute for human visual review or assistive-technology testing.
+
+
+### Production templates
+- `/templates/hackathon` in the Next.js starter provides a responsive project story for hackathon submissions, with explicit placeholders for evidence, demo media, architecture, metrics and team ownership.

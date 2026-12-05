@@ -564,3 +564,31 @@ test("multi-select has no automatically detectable WCAG A/AA violations", async 
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations).toEqual([]);
 });
+
+
+test("hackathon template explains problem, solution, demo, build, impact and team", async ({ page }) => {
+  await page.goto("/templates/hackathon");
+  await expect(page).toHaveTitle(/Hackathon project landing page template/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make the problem");
+  for (const section of ["problem", "solution", "demo", "build", "impact", "team"]) await expect(page.locator(`#${section}`)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Project sections" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore the demo" })).toHaveAttribute("href", "#demo");
+  await expect(page.getByText("NO DEMO MEDIA EMBEDDED IN THIS STARTER")).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/templates\/hackathon$/);
+  const sitemap = await page.request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("/templates/hackathon");
+});
+
+test("hackathon template has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/templates/hackathon");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("hackathon template has no horizontal overflow on mobile and tablet widths", async ({ page }) => {
+  for (const width of [320, 360, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 }); await page.goto("/templates/hackathon");
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});

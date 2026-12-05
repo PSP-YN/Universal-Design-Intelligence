@@ -39,7 +39,7 @@
 
 ## Stage 2 — Production templates
 - [x] Next.js SaaS/product shell starter and product brief
-- [ ] Hackathon landing page
+- [x] Hackathon landing page with problem/solution narrative, demo runbook, architecture, measurable impact and team sections (template content explicitly marked for replacement).
 - [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
 - [ ] Multilingual low-bandwidth public-service interface
 - [ ] Documentation portal
