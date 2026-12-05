@@ -342,3 +342,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Confirmed Mapping Experiences is the third edition (July 2026), not an unspecified edition; confirmed other available edition statements and ISBNs.
 - Explicitly marked Refactoring UI and The Mom Test as having incomplete publication/edition metadata in the supplied extracted files rather than guessing; 22/24 source metadata records are now verified.
 - Benchmark run generation now creates a byte-identical `MODEL-PROMPT.md` across baseline and UDI-assisted conditions; `BRIEF.md` carries only run-specific attachment/evidence instructions. Added regression coverage proving prompt equality.
+
+
+## 2026-12-06 — GitHub Actions runtime and supply-chain maintenance
+
+- Replaced Node 20-targeting checkout/setup-node/pnpm actions with Node 24-compatible releases: actions/checkout v7.0.1, actions/setup-node v7.1.0 and pnpm/action-setup v6.1.1.
+- Pinned all three actions to immutable full commit SHAs and disabled persisted checkout credentials because CI only needs read access.
+- Set the workflow's installed Node.js runtime to 24. GitHub announced Node 20 runner removal for September 23, 2026; this removes the warning from the affected actions once the updated workflow completes.
+- YAML parsed successfully with PyYAML; local Python suite (31 tests), 28-pair contrast audit and `git diff --check` passed.
