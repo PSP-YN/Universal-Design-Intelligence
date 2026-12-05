@@ -227,3 +227,10 @@ Added assertions for shared observer retention and last-observer cancellation. V
 Added `ComboboxField` to the React package and component lab. The field supports controlled/uncontrolled single selection, local case-insensitive filtering, option descriptions, disabled options, loading/empty states, associated hint/error messaging, and ARIA combobox/listbox/option semantics. Keyboard support includes Arrow Up/Down, Home/End, Enter and Escape. Remote fetching, debounce and virtualization remain consumer responsibilities.
 
 Verification: React typecheck/build and package dry-run passed; SSR smoke 34 assertions, QueryClient 20, URL state 17 and form hook 3 passed. Next.js typecheck and ESLint passed; Playwright Chromium 50/50 passed including keyboard filtering/selection, empty results, axe scan and existing visual baselines. Optimized Next.js production build passed and all routes prerendered. GitHub CI publication pending.
+
+
+## 2026-12-05 — API-backed server DataTable example
+
+Added a Next.js `/api/projects` route with a stable response contract (`data`, `page`, `pageSize`, `totalRowCount`, `pageCount`) and server-owned filtering, sorting and pagination. It validates positive bounded page numbers, supported page sizes, a 100-character search limit, sort field/direction allowlists and unknown query parameters. The component-lab client uses `useAsyncQuery` with AbortSignal and query-key state, then supplies the returned page to DataTable manual modes.
+
+This is an executable local integration example backed by static fixture data, not a production backend. It has no authentication, tenant isolation, database or authorization. Verification: TypeScript and ESLint passed; all 53 Playwright Chromium tests passed, including API parameter validation and end-to-end search. The optimized production build passed and exposed `/api/projects` as a dynamic route while prerendering the static pages. Authentication/database authorization remain intentionally unimplemented for this fixture.

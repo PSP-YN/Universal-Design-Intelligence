@@ -493,3 +493,35 @@ test("searchable combobox announces empty results and closes with Escape", async
   await owner.press("Escape");
   await expect(owner).toHaveAttribute("aria-expanded", "false");
 });
+
+
+test("projects API paginates, filters and sorts using allowlisted fields", async ({ request }) => {
+  const response = await request.get("/api/projects?page=1&pageSize=10&q=access&sort=name&direction=ascending");
+  expect(response.ok()).toBeTruthy();
+  const body = await response.json();
+  expect(body.totalRowCount).toBe(1);
+  expect(body.data[0].id).toBe("UDI-101");
+  expect(body.page).toBe(1);
+});
+
+test("projects API rejects invalid paging, sort fields, oversized queries and unknown parameters", async ({ request }) => {
+  for (const url of [
+    "/api/projects?page=0",
+    "/api/projects?pageSize=999",
+    "/api/projects?sort=__proto__",
+    `/api/projects?q=${"x".repeat(101)}`,
+    "/api/projects?unexpected=true",
+  ]) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(400);
+  }
+});
+
+test("API-backed table renders server results and searches through the route handler", async ({ page }) => {
+  await page.goto("/components");
+  const search = page.getByRole("textbox", { name: "Search projects" });
+  await expect(page.getByRole("table", { name: "Projects from the example API" })).toBeVisible();
+  await search.fill("billing");
+  await expect(page.getByRole("row", { name: /UDI-102 Billing experience/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /UDI-101 Accessible navigation/ })).toHaveCount(0);
+});

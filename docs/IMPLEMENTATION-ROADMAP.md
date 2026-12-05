@@ -146,7 +146,7 @@
 - [x] Controlled zero-based page index, page count, total row count and page-size callback.
 - [x] Current-page-only rendering without local filter/sort/slice in manual modes.
 - [x] Local simulated server example and Playwright behavior coverage.
-- [ ] Network integration example with backend pagination contract and API parameter/security tests.
+- [x] Network integration example with backend pagination contract and API parameter/security tests (local static demo API; authentication/database authorization remain out of scope).
 
 
 ### Async query foundation — implemented
@@ -222,3 +222,12 @@
 - [x] Arrow navigation, Home/End, Enter selection and Escape dismissal.
 - [x] Component-lab example, SSR smoke assertions and browser keyboard/filter tests.
 - [ ] Remote async option loading/debounce and virtualization remain application-level extensions; manual screen-reader and touch validation remain open.
+
+
+### API-backed server DataTable — implemented (local demo)
+
+- [x] Next.js route handler returns server-filtered, sorted and paginated project records with total count/page metadata.
+- [x] Query validation rejects invalid page bounds, non-allowlisted page sizes/sort fields/directions, oversized search strings and unknown parameters.
+- [x] Client example uses `useAsyncQuery` with AbortSignal, bounded cache and query-key deduplication; DataTable remains in controlled manual modes.
+- [x] Playwright API contract/security-input tests and browser search integration test.
+- [ ] Replace static fixture with authenticated database access, tenant scoping, authorization checks, rate limiting and audit logging before production use.
