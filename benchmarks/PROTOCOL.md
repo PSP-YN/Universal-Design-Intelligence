@@ -6,7 +6,7 @@ Compare AI-assisted design and implementation workflows on the same tasks. This 
 
 ## Fair comparison rules
 
-1. Select one case from `cases.json`; use the exact same brief, acceptance tests, required deliverables and UDI context-pack policy for every model.
+1. Select one case from `cases.json`; use the generated `MODEL-PROMPT.md` unchanged for baseline and UDI-assisted trials. It contains the exact same brief, deliverables, acceptance tests and standard instruction. Only the UDI-assisted condition receives the separate `UDI-CONTEXT.md` file.
 2. Record the exact model/product name, version if exposed, date, tool, enabled tools, relevant settings, UDI revision and project commit. UDI-assisted run folders include a generated `UDI-CONTEXT.md` and SHA-256 fingerprint; attach that file only for assisted trials.
 3. Start each model from an equivalent clean project snapshot. Do not let one model inspect another model's output.
 4. Give each model the same time budget, task instructions, dependency/network permissions and iteration budget. Record unavoidable differences.

@@ -28,6 +28,8 @@ WEIGHTS = {
     "trust_privacy_safety": 5,
     "consistency_maintainability": 5,
 }
+STANDARD_AI_INSTRUCTION = """Work on the supplied benchmark case. First inspect the existing project and identify its stack and constraints. Then design and implement the required experience, not merely a visual mockup. Preserve working behavior. Use semantic HTML and accessible interaction patterns. Implement the stated states and acceptance tests. Use realistic clearly-labelled sample data. Do not fabricate evidence, testimonials, metrics, integrations or backend behavior. Run the available checks, fix failures, and report exactly what passed, failed, was not tested, and remains incomplete. Do not claim user testing or production readiness without evidence. Document setup, architecture, assumptions and limitations."""
+
 LABELS = {
     "task_success_product_clarity": "Task success and product clarity",
     "information_architecture_comprehension": "Information architecture and comprehension",
@@ -203,16 +205,27 @@ def create_run(case_id: str, model: str, udi_assisted: bool, trial: int, platfor
         shutil.rmtree(folder, ignore_errors=True)
         raise RuntimeError(f"Could not prepare benchmark run/context: {exc}") from exc
     (folder / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
-    brief = (
-        f"# {cases[case_id]['title']}\n\n"
-        f"**Model:** {model}\n**UDI-assisted:** {udi_assisted}\n\n"
-        f"## Benchmark brief\n\n{cases[case_id]['brief']}\n\n"
+    case = cases[case_id]
+    model_prompt = (
+        f"# Benchmark task: {case['title']}\n\n"
+        f"## Task\n\n{case['brief']}\n\n"
         "## Required deliverables\n"
-        + "".join(f"- [ ] {item}\n" for item in cases[case_id]["required_deliverables"])
+        + "".join(f"- {item}\n" for item in case["required_deliverables"])
         + "\n## Acceptance tests\n"
-        + "".join(f"- [ ] {item}\n" for item in cases[case_id]["acceptance_tests"])
-        + ("\n## UDI context\n\nFor this UDI-assisted run, attach `UDI-CONTEXT.md` together with this brief. Do not attach it for baseline runs.\n" if udi_assisted else "")
-        + "\n## Standard AI instruction\n\nSee [benchmark protocol](../PROTOCOL.md).\n"
+        + "".join(f"- {item}\n" for item in case["acceptance_tests"])
+        + "\n## Standard AI instruction\n\n"
+        + STANDARD_AI_INSTRUCTION + "\n"
+    )
+    (folder / "MODEL-PROMPT.md").write_text(model_prompt, encoding="utf-8")
+    brief = (
+        f"# Benchmark run: {case['title']}\n\n"
+        f"**Model:** {model}\n**UDI-assisted:** {udi_assisted}\n**Trial:** {trial}\n\n"
+        "## Run instructions\n\n"
+        "Use `MODEL-PROMPT.md` as the exact task prompt. Keep time, tool permissions, project snapshot and iteration budget identical across paired runs.\n"
+        + ("For this UDI-assisted run, also attach `UDI-CONTEXT.md`. Do not provide this file during baseline runs.\n" if udi_assisted else "Do not attach any UDI context to this baseline run.\n")
+        + "\n## Evidence capture\n\n"
+        "Store the implementation/repository reference, screenshots, test logs and reviewer evidence with this run. Remove credentials and private data. Complete `scorecard.json` before scoring.\n"
+        "\nSee [benchmark protocol](../PROTOCOL.md) for fairness and evaluation rules.\n"
     )
     (folder / "BRIEF.md").write_text(brief, encoding="utf-8")
     print(f"Created benchmark run: {folder}")

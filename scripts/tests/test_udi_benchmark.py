@@ -47,6 +47,7 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(card["udi_revision"], "abc123")
             self.assertEqual(card["udi_context_sha256"], hashlib.sha256(context_text.encode()).hexdigest())
             self.assertTrue((folder / "UDI-CONTEXT.md").exists())
+            self.assertTrue((folder / "MODEL-PROMPT.md").exists())
             self.assertIn("attach `UDI-CONTEXT.md`", (folder / "BRIEF.md").read_text())
 
     def test_baseline_run_does_not_generate_udi_context(self):
@@ -58,9 +59,26 @@ class BenchmarkTests(unittest.TestCase):
             with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run) as mocked:
                 folder = udi.create_run("saas-dashboard", "Test Model", False, 1)
             self.assertFalse((folder / "UDI-CONTEXT.md").exists())
+            self.assertTrue((folder / "MODEL-PROMPT.md").exists())
+            self.assertIn("Do not attach any UDI context", (folder / "BRIEF.md").read_text())
             self.assertEqual(mocked.call_count, 1)
             card = json.loads((folder / "scorecard.json").read_text())
             self.assertEqual(card["udi_context_sha256"], "")
+
+    def test_baseline_and_udi_runs_receive_identical_model_prompt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp) / "runs"
+            runs.mkdir()
+            def fake_run(command, **kwargs):
+                if command[1] == "rev-parse":
+                    return SimpleNamespace(stdout="abc123\n")
+                output_index = command.index("--output") + 1
+                Path(command[output_index]).write_text("# Context\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence\n", encoding="utf-8")
+                return SimpleNamespace(stdout="")
+            with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run):
+                baseline = udi.create_run("saas-dashboard", "Test Model", False, 1)
+                assisted = udi.create_run("saas-dashboard", "Test Model", True, 1)
+            self.assertEqual((baseline / "MODEL-PROMPT.md").read_bytes(), (assisted / "MODEL-PROMPT.md").read_bytes())
 
     def test_udi_assisted_score_requires_context_fingerprint(self):
         card = self.complete_card()

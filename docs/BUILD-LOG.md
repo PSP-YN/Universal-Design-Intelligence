@@ -341,3 +341,4 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Corrected Content Design attribution to Sarah Richards (Kristina Halvorson contributes a foreword, not co-authorship).
 - Confirmed Mapping Experiences is the third edition (July 2026), not an unspecified edition; confirmed other available edition statements and ISBNs.
 - Explicitly marked Refactoring UI and The Mom Test as having incomplete publication/edition metadata in the supplied extracted files rather than guessing; 22/24 source metadata records are now verified.
+- Benchmark run generation now creates a byte-identical `MODEL-PROMPT.md` across baseline and UDI-assisted conditions; `BRIEF.md` carries only run-specific attachment/evidence instructions. Added regression coverage proving prompt equality.
