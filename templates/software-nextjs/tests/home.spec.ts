@@ -277,3 +277,16 @@ test("server-driven data table delegates filtering sorting and pagination to its
   await table.getByRole("button", { name: /Work item/ }).click();
   await expect(table.getByRole("columnheader", { name: /Work item/ })).toHaveAttribute("aria-sort", "ascending");
 });
+
+
+test("async query hook loads, retains cached data during refetch and switches query keys", async ({ page }) => {
+  await page.goto("/components");
+  await expect(page.getByText("Loading simulated service data…")).toBeVisible();
+  await expect(page.getByText("Design intelligence API")).toBeVisible();
+  await page.getByRole("button", { name: "Refetch current key" }).click();
+  await expect(page.getByText("Refreshing cached data…")).toBeVisible();
+  await expect(page.getByText("Design intelligence API")).toBeVisible();
+  await page.getByRole("button", { name: "Run a new query" }).click();
+  await expect(page.getByText("Loading simulated service data…")).toBeVisible();
+  await expect(page.getByText("Design intelligence API")).toBeVisible();
+});

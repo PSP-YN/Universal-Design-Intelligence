@@ -141,5 +141,6 @@
 - [x] AbortSignal cancellation and protection from late stale responses.
 - [x] Query snapshots/subscriptions, React useAsyncQuery hook and refetch.
 - [x] Prefix invalidation, synchronous cache updates, removal and clear.
-- [ ] Add request lifecycle tests in a real React renderer and integration test with a live backend.
+- [x] Add a browser-level hook integration example and verify loading, refetch and query-key changes with a simulated provider.
+- [ ] Add request lifecycle tests in a dedicated React renderer and integration test with a live backend.
 - [ ] Add URL query-state synchronization, mutation helpers and optional persistence only after use cases are validated.

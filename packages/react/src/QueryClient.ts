@@ -70,7 +70,7 @@ export class QueryClient {
   private trimCache(protectedHash?: string): void {
     if (this.entries.size <= this.maxEntries) return;
     const candidates = [...this.entries.entries()]
-      .filter(([hash, entry]) => hash !== protectedHash && !entry.promise)
+      .filter(([hash, entry]) => hash !== protectedHash && !entry.promise && entry.listeners.size === 0)
       .sort((a, b) => (a[1].snapshot.updatedAt || 0) - (b[1].snapshot.updatedAt || 0));
     while (this.entries.size > this.maxEntries && candidates.length) {
       const [hash] = candidates.shift()!;

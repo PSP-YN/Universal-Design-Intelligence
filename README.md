@@ -57,7 +57,7 @@ The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has 
 The project is linked at `~/.config/udi`. Global Codex and Gemini instructions reference it, and the UDI agent skill is linked into supported local skill directories. Project-level instructions are also included for Cursor and GitHub Copilot.
 
 ## Current status
-The reusable software foundation is active. The React adapter includes 20 reusable components plus a small async QueryClient/useAsyncQuery layer, and passes type-check/build, 32 server-render assertions and dedicated query-client tests. The Next.js starter includes a component lab, appearance controls, and 28 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans on three pages, keyboard navigation, theme persistence, dropdown behavior, and DataTable interactions. TypeScript, ESLint, and the optimized production build pass. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
+The reusable software foundation is active. The React adapter includes 20 reusable components plus a small async QueryClient/useAsyncQuery layer, and passes type-check/build, 32 server-render assertions and dedicated query-client tests. The Next.js starter includes a component lab, appearance controls, and 29 Playwright Chromium tests. The tests cover route behavior, responsive overflow, automated axe scans on three pages, keyboard navigation, theme persistence, dropdown behavior, and DataTable interactions. TypeScript, ESLint, and the optimized production build pass. Automated checks do not certify WCAG conformance, SEO ranking, Core Web Vitals or full cross-browser behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
 
 The foundation tokens now support system/light/dark themes, high-contrast overrides, and compact density. The Next.js component lab includes live controls to exercise these modes; applications own persistence and preference UX.
 
@@ -76,3 +76,6 @@ The DataTable now has opt-in controlled server-driven filtering, sorting and pag
 
 
 The React adapter now includes an async query client with deterministic query-key hashing, in-flight request deduplication, bounded in-memory caching, configurable stale/cache times, retry policy, AbortSignal cancellation, stale-response suppression, cache updates and prefix invalidation. It is intentionally smaller than TanStack Query; persistence, background refetch, mutations and cross-tab sync are not included.
+
+
+The Next.js component lab now includes a simulated asynchronous query example. Browser coverage verifies loading, successful results, retained cached data during refetch, and query-key changes; it deliberately makes no external API calls.

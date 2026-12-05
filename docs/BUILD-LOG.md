@@ -134,3 +134,15 @@ Implemented a dependency-free QueryClient and React useAsyncQuery hook in the Re
 Added a Node test suite for key hashing, deduplication, cache reuse, cache update, invalidation retaining stale data, retries, cancellation/race suppression, bounded eviction and removal. Updated the React package usage guide and roadmap.
 
 The first Next.js browser run correctly exposed a stale local package snapshot; the starter dependency was force-refreshed. Port 3000 was occupied by an unrelated process that could not be terminated with the current user permissions, so the Playwright test server was moved to port 3100 rather than interfering with that process.
+
+
+### Query hook integration example
+
+Added an async query example to the Next.js component lab using a bounded QueryClient and useAsyncQuery. The local simulated provider demonstrates initial loading, successful data, cached-data retention during refetch and changing query keys. It uses no external service or credentials. Added a Playwright test for the full browser interaction.
+
+Verification: React typecheck/build, 32 SSR assertions, 17 QueryClient assertions and package dry-run passed. Next.js typecheck and ESLint passed; Playwright Chromium passed 29/29; optimized production build passed. The live backend and real network failure integration tests remain open.
+
+
+### GitHub CI workspace-order correction
+
+The first GitHub Actions run passed the React-library job but failed the Next.js job because the starter consumes the React package through a local file dependency and its compiled dist output is intentionally gitignored. The local developer environment had already built dist, which masked the missing CI prerequisite. Updated the starter CI job to install and build the React package before installing and checking the Next.js starter. This keeps generated build output out of Git while making the workflow reproducible from a clean checkout.

@@ -44,6 +44,10 @@ jobs:
           cache: pnpm
           cache-dependency-path: templates/software-nextjs/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+        working-directory: packages/react
+      - run: pnpm build
+        working-directory: packages/react
+      - run: pnpm install --frozen-lockfile
         working-directory: templates/software-nextjs
       - run: pnpm exec playwright install --with-deps chromium
         working-directory: templates/software-nextjs
