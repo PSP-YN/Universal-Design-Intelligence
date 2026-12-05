@@ -256,3 +256,15 @@
 - [ ] Publish a live UDI documentation/showcase website and configure its real canonical domain; no production deployment was performed in this phase.
 - [ ] Add manual screen-reader, keyboard-only, zoom/reflow and task-based user testing for the resource directory.
 - [ ] Add a beginner onboarding path and contributor quickstart with a clean external-clone validation.
+
+
+### Bilingual public-service portal template — implemented as a front-end demo
+
+- [x] Add English/Kannada switching, service search and category filters.
+- [x] Add an interactive preparation checklist and illustrative application timeline.
+- [x] Explain low-connectivity behavior, data privacy and demo-only boundaries.
+- [x] Add route metadata, sitemap entry, resources links and adoption documentation.
+- [x] Add Playwright search/filter, language, checklist, axe and responsive tests.
+- [ ] Add reviewed Kannada content and usability testing with target users.
+- [ ] Integrate verified official service sources and documented APIs only after legal, security and privacy review.
+- [ ] Implement production authentication, authorization, secure data storage, audit logs and support workflow.

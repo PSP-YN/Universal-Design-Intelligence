@@ -40,7 +40,7 @@ export default function ResourcesPage() {
     <a className="udi-skip-link" href="#resources-main">Skip to content</a>
     <header className="site-header"><div className="udi-container header-inner">
       <Link className="wordmark" href="/">UDI<span>.</span></Link>
-      <nav aria-label="Main navigation" className="site-nav"><Link href="/">Home</Link><Link href="/components">Components</Link><Link href="/workspace">Workspace</Link><Link href="/templates/hackathon">Hackathon template</Link></nav>
+      <nav aria-label="Main navigation" className="site-nav"><Link href="/">Home</Link><Link href="/components">Components</Link><Link href="/workspace">Workspace</Link><Link href="/templates/hackathon">Hackathon template</Link><Link href="/templates/public-service">Public service template</Link></nav>
       <Link className="resource-header-cta" href="/contact">Get started</Link>
     </div></header>
     <div id="resources-main">
@@ -66,7 +66,7 @@ export default function ResourcesPage() {
         <div className="resource-heading"><p className="resource-eyebrow">04 / REFERENCE LIBRARY</p><h2>Use primary sources before opinions.</h2><p>Start with standards and official product documentation. Community examples are useful, but verify their age, assumptions and context.</p></div>
         <div className="resource-link-groups">{groups.map(group=><section key={group.title}><h3>{group.title}</h3><ul>{group.items.map(([name,detail,url])=><li key={name}><a href={url} target="_blank" rel="noreferrer">{name} ↗</a><p>{detail}</p></li>)}</ul></section>)}</div>
       </div></section>
-      <section className="resource-final"><div className="udi-container"><p className="resource-eyebrow">05 / PUT IT INTO PRACTICE</p><h2>Start with a brief.<br/>Finish with evidence.</h2><p>Use the UDI project brief, agent instructions and quality gates in your repository. Build one complete workflow before expanding the feature list.</p><div><Link href="/contact">Open the project brief flow ↗</Link><Link href="/components">Explore reusable components ↗</Link><Link href="/templates/hackathon">Use the hackathon template ↗</Link></div></div></section>
+      <section className="resource-final"><div className="udi-container"><p className="resource-eyebrow">05 / PUT IT INTO PRACTICE</p><h2>Start with a brief.<br/>Finish with evidence.</h2><p>Use the UDI project brief, agent instructions and quality gates in your repository. Build one complete workflow before expanding the feature list.</p><div><Link href="/contact">Open the project brief flow ↗</Link><Link href="/components">Explore reusable components ↗</Link><Link href="/templates/hackathon">Use the hackathon template ↗</Link><Link href="/templates/public-service">Explore the public-service template ↗</Link></div></div></section>
     </div>
     <footer className="site-footer"><div className="udi-container footer-inner"><span>UDI / Universal Design Intelligence</span><span>Useful by design. Tested in practice.</span></div></footer>
   </main>;

@@ -257,3 +257,10 @@ Added `docs/TOOLCHAIN-AND-RESOURCES.md`, a public adoption guide covering a comp
 Added the Next.js `/resources` route and linked it from the homepage navigation. The page presents the AI tool directory, website anatomy checklist, practical tool stack and categorized official resources. Added metadata, canonical URL, sitemap entry, starter documentation and agent entry-point reference.
 
 Verification: React package build passed; Next.js typecheck and ESLint passed; all 62 Playwright Chromium tests passed. The new route passed automated axe WCAG 2.0/2.1/2.2 A/AA checks, canonical/sitemap assertions and overflow checks at 320, 360, 390, 768, 1024 and 1440px. Optimized production build passed and statically prerendered `/resources`. These automated checks do not replace manual assistive-technology or user testing. The repository has not been deployed as a live public website in this phase.
+
+
+## 2026-12-06 — Bilingual public-service portal template
+
+Added `/templates/public-service` as a responsive English/Kannada front-end demo. It includes service search/category filtering, empty results, expandable source guidance, a local preparation checklist, an illustrative progress timeline, low-connectivity messaging and explicit privacy/government-integration boundaries. Added route metadata, sitemap entry, cross-links, starter/root documentation and `docs/templates/PUBLIC-SERVICE-TEMPLATE.md` with production prerequisites.
+
+Validation: TypeScript check, ESLint, all 67 Playwright Chromium tests and optimized production build passed. The route is statically prerendered. Automated axe WCAG 2.0/2.1/2.2 A/AA scan and responsive checks at 320, 360, 390, 768, 1024 and 1440px passed. The template intentionally does not claim official scheme eligibility, live application status, government API integration, document upload, OTP/CAPTCHA or submission. Manual assistive-technology, Kannada review and real-user testing remain outstanding.

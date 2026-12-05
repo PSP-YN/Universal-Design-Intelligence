@@ -8,6 +8,7 @@ A reusable Next.js App Router foundation. It is an example product shell, not a 
 - Local `@udi/react` adapter with Alert, Spinner, Tabs, Dialog, DataTable, form-field and Progress examples
 - Interactive component reference route at `/components`
 - AI design/coding tool directory and website quality checklist at `/resources`
+- Bilingual English/Kannada public-service portal demo at `/templates/public-service`; see `docs/templates/PUBLIC-SERVICE-TEMPLATE.md` before adapting it
 - Hackathon presentation template at `/templates/hackathon`
 - Server Components by default; client components only where interaction requires them
 - Metadata API, `robots.ts`, `sitemap.ts`, not-found and error boundaries
