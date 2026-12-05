@@ -525,3 +525,42 @@ test("API-backed table renders server results and searches through the route han
   await expect(page.getByRole("row", { name: /UDI-102 Billing experience/ })).toBeVisible();
   await expect(page.getByRole("row", { name: /UDI-101 Accessible navigation/ })).toHaveCount(0);
 });
+
+test("multi-select supports keyboard selection, removal and selection limits", async ({ page }) => {
+  await page.goto("/components");
+  const input = page.getByRole("combobox", { name: "Project team" });
+  const listbox = page.getByRole("listbox", { name: "Project team options" });
+  await input.focus();
+  await expect(listbox).toBeVisible();
+  await expect(listbox).toHaveAttribute("aria-multiselectable", "true");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Remove Alex Morgan" })).toBeVisible();
+  await expect(listbox.getByRole("option", { name: /Alex Morgan/ })).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Backspace");
+  await expect(page.getByRole("button", { name: "Remove Alex Morgan" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Remove Sam Rivera" })).toBeVisible();
+  await page.getByRole("button", { name: "Remove Sam Rivera" }).click();
+  await expect(page.getByRole("button", { name: "Remove Sam Rivera" })).toHaveCount(0);
+  await input.fill("taylor");
+  await expect(listbox.getByRole("option", { name: /Taylor Chen/ })).toBeVisible();
+});
+
+test("multi-select enforces max selection and filters options", async ({ page }) => {
+  await page.goto("/components");
+  const input = page.getByRole("combobox", { name: "Project team" });
+  await input.fill("a");
+  const listbox = page.getByRole("listbox", { name: "Project team options" });
+  await expect(listbox.getByRole("option")).toHaveCount(4);
+  await listbox.getByRole("option", { name: /Alex Morgan/ }).click();
+  await listbox.getByRole("option", { name: /Jordan Lee/ }).click();
+  await expect(page.getByText("3 of 3 selected")).toBeVisible();
+  await expect(listbox.getByRole("option", { name: /Taylor Chen/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "Remove Alex Morgan" })).toBeVisible();
+});
+
+test("multi-select has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/components");
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});

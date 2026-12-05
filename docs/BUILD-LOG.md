@@ -234,3 +234,10 @@ Verification: React typecheck/build and package dry-run passed; SSR smoke 34 ass
 Added a Next.js `/api/projects` route with a stable response contract (`data`, `page`, `pageSize`, `totalRowCount`, `pageCount`) and server-owned filtering, sorting and pagination. It validates positive bounded page numbers, supported page sizes, a 100-character search limit, sort field/direction allowlists and unknown query parameters. The component-lab client uses `useAsyncQuery` with AbortSignal and query-key state, then supplies the returned page to DataTable manual modes.
 
 This is an executable local integration example backed by static fixture data, not a production backend. It has no authentication, tenant isolation, database or authorization. Verification: TypeScript and ESLint passed; all 53 Playwright Chromium tests passed, including API parameter validation and end-to-end search. The optimized production build passed and exposed `/api/projects` as a dynamic route while prerendering the static pages. Authentication/database authorization remain intentionally unimplemented for this fixture.
+
+
+## 2026-12-05 — Searchable multi-select field
+
+Added `MultiSelectField` to the React package and component lab. The field supports controlled/uncontrolled array values, removable selected chips, local case-insensitive filtering, option descriptions, disabled options, optional maximum selection count, hint/error messaging and an ARIA multi-select listbox. Keyboard support includes Arrow Up/Down, Home/End, Enter toggle, Escape and Backspace removal. Remote search, debounce, virtualization and server validation remain consumer responsibilities.
+
+Verification: React typecheck/build passed; SSR smoke 37 assertions, QueryClient 20, URL state 17 and form hook 3 passed. Next.js typecheck and ESLint passed; all 56 Playwright Chromium tests passed with four workers, including multi-select keyboard behavior, max-selection enforcement and axe scan. The optimized Next.js production build passed. Manual screen-reader and touch testing remain open.

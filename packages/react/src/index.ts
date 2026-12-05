@@ -22,3 +22,4 @@ export * from "./useUrlTableState.js";
 export * from "./useForm.js";
 export * from "./AppShell.js";
 export * from "./ComboboxField.js";
+export * from "./MultiSelectField.js";

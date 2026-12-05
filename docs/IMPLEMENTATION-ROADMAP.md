@@ -27,7 +27,8 @@
 - [x] Expand React component set (dialogs, tabs, tables, alerts, loading feedback, native form fields, progress)
 - [x] Add action menu and pagination primitives with keyboard/browser coverage
 - [x] Add a searchable single-select combobox with keyboard navigation, filtering, loading/empty states and ARIA listbox semantics.
-- [ ] Add multi-select/listbox, date/time inputs and advanced data-grid interactions
+- [x] Add searchable multi-select with removable chips, keyboard selection, selection limits and ARIA multi-select listbox semantics.
+- [ ] Add date/time inputs and advanced data-grid interactions
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
@@ -231,3 +232,14 @@
 - [x] Client example uses `useAsyncQuery` with AbortSignal, bounded cache and query-key deduplication; DataTable remains in controlled manual modes.
 - [x] Playwright API contract/security-input tests and browser search integration test.
 - [ ] Replace static fixture with authenticated database access, tenant scoping, authorization checks, rate limiting and audit logging before production use.
+
+
+### Searchable multi-select — implemented
+
+- [x] Controlled and uncontrolled array values with removable selected-value chips.
+- [x] Local case-insensitive filtering, option descriptions and disabled options.
+- [x] Optional maximum selection count with disabled remaining options at the limit.
+- [x] ARIA combobox/listbox semantics with `aria-multiselectable`, active-descendant and selected state.
+- [x] Arrow navigation, Home/End, Enter toggle, Escape close and Backspace removal.
+- [x] Component-lab example, SSR assertions, keyboard interaction tests and axe scan.
+- [ ] Remote search/debounce, virtualization and manual assistive-technology validation remain application-level work.

@@ -9,7 +9,7 @@ This package is currently local and unpublished. It supports React 18+ and React
 ```tsx
 import "@udi/react/tokens.css";
 import "@udi/react/styles.css";
-import { Alert, Badge, Button, Card, ComboboxField, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
+import { Alert, Badge, Button, Card, ComboboxField, MultiSelectField, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
 ```
 
 ## Async query layer
@@ -211,3 +211,25 @@ const [open, setOpen] = useState(false);
 ```
 
 The field implements the ARIA combobox/listbox pattern with active-descendant state, case-insensitive filtering, Arrow Up/Down, Home/End, Enter and Escape. For remote datasets, debounce and fetch options in the consuming application and pass `loading`; this component intentionally does not own network requests or virtualization.
+
+
+## Searchable multi-select
+
+`MultiSelectField` is a searchable multi-select for bounded option sets. It supports controlled (`value`/`onChange`) and uncontrolled (`defaultValue`) arrays, removable selected-value chips, optional descriptions, disabled options, hint/error messaging and an optional `maxSelected` limit. It exposes a combobox input controlling an ARIA listbox with `aria-multiselectable="true"`.
+
+```tsx
+<MultiSelectField
+  label="Project team"
+  value={teamIds}
+  onChange={setTeamIds}
+  maxSelected={4}
+  options={[
+    { value: "alex", label: "Alex Morgan", description: "Design systems" },
+    { value: "sam", label: "Sam Rivera", description: "Frontend engineering" },
+    { value: "guest", label: "Guest", disabled: true },
+  ]}
+  hint="Choose up to four collaborators."
+/>
+```
+
+Keyboard behavior: Arrow Up/Down moves through enabled options, Home/End moves to the first/last enabled option, Enter toggles the active option, Escape closes the list, and Backspace with an empty query removes the last selected value. Each selected chip has a labelled remove button. The component filters only the supplied local options; remote search, debouncing, virtualization and server-side validation remain application responsibilities.

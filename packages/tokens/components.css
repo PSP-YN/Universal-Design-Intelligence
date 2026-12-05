@@ -242,3 +242,21 @@
 .udi-combobox__option-copy small, .udi-combobox__message { color: var(--udi-color-text-muted); font-size: .78rem; }
 .udi-combobox__message { padding: 12px 10px; }
 .udi-combobox__input:focus-visible { outline: 3px solid var(--udi-color-focus, #8b4b22); outline-offset: 2px; }
+
+/* Searchable multi-select */
+.udi-multiselect { position: relative; }
+.udi-multiselect__control { display: flex; min-height: 48px; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--udi-color-border); border-radius: var(--udi-radius-md); background: var(--udi-color-surface); }
+.udi-multiselect__control:focus-within { outline: 3px solid var(--udi-color-focus, #8b4b22); outline-offset: 2px; }
+.udi-multiselect__input { flex: 1 1 9rem; min-width: 7rem; min-height: 34px; padding: 4px 6px; border: 0; outline: 0; background: transparent; color: var(--udi-color-text); }
+.udi-multiselect__chip { display: inline-flex; min-height: 32px; align-items: center; gap: 5px; padding: 3px 5px 3px 10px; border: 1px solid var(--udi-color-border); border-radius: 999px; background: var(--udi-color-surface-muted); font-size: .84rem; }
+.udi-multiselect__remove { display: inline-grid; width: 26px; height: 26px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.udi-multiselect__remove:hover { background: var(--udi-color-border); }
+.udi-multiselect__remove:focus-visible { outline: 2px solid var(--udi-color-focus); outline-offset: 1px; }
+.udi-multiselect__listbox { position: absolute; z-index: 40; inset-inline: 0; inset-block-start: calc(100% + 5px); max-height: 17rem; overflow-y: auto; margin: 0; padding: 5px; border: 1px solid var(--udi-color-border); border-radius: var(--udi-radius-md); background: var(--udi-color-surface); color: var(--udi-color-text); box-shadow: 0 14px 36px rgb(0 0 0 / 16%); list-style: none; }
+.udi-multiselect__option { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid transparent; border-radius: calc(var(--udi-radius-md) - 2px); cursor: pointer; }
+.udi-multiselect__option[data-active="true"] { border-color: var(--udi-color-border); background: var(--udi-color-surface-muted); }
+.udi-multiselect__option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.udi-multiselect__option-copy { display: grid; min-width: 0; gap: 2px; }
+.udi-multiselect__option-copy strong { font-size: .875rem; }
+.udi-multiselect__option-copy small, .udi-multiselect__message { color: var(--udi-color-text-muted); font-size: .78rem; }
+.udi-multiselect__message { padding: 12px 10px; }
