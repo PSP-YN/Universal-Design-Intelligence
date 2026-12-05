@@ -21,7 +21,7 @@
 - [x] Cross-check accessibility-related book-derived rules against current WCAG 2.2 primary documentation; record AA/AAA distinctions and testable implementation checks in the research addendum
 - [x] Cross-check React 19.3, Next.js 16.5 and Core Web Vitals against current official documentation; record project-version alignment and remaining verification gaps
 - [x] Cross-check modern CSS layout, cascade, logical properties and preference media features against current MDN documentation
-- [ ] Verify modern CSS feature behavior in Firefox/WebKit and target real devices; MDN guidance is not a substitute for the project's browser matrix
+- [x] Automated functional, responsive, axe and screenshot checks across Chromium, Firefox and WebKit; current CSS cross-check is included\n- [ ] Verify CSS features on physical devices and assistive technologies; automated browser coverage does not replace real-device testing
 
 ## Stage 1 — Software/frontend foundation (active)
 - [x] Operating model, quality gates and agent contract
@@ -46,10 +46,10 @@
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
-- [ ] Expand visual baselines across component states, themes and browser engines; add a multi-browser/device matrix.
+- [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.\n- [ ] Expand visual baselines to additional component states, themes and responsive breakpoints.
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [ ] Publish versioned packages or define a stable local workspace distribution model
-- [ ] Manual keyboard, screen-reader and user task evaluation
+- [ ] Manual keyboard-only, screen-reader and user task evaluation
 
 ## Stage 2 — Production templates
 - [x] Next.js SaaS/product shell starter and product brief
@@ -119,7 +119,7 @@
 - [x] Apply semantic theme colors to the marketing landing page, navigation, illustration, panels and footer.
 - [x] Persist appearance preferences and apply them before first paint.
 - [x] Verify system dark mode and persistence across navigation.
-- [ ] Manual review with real screen readers and additional browsers remains open.
+- [ ] Manual review with real screen readers and physical devices remains open.
 
 
 ### Dropdown menu — implemented
@@ -140,7 +140,7 @@
 - [x] Controlled server-driven filtering, sorting and pagination modes.
 - [x] URL-synchronized query, sort, page and page-size state with refresh and browser history restoration.
 - [ ] Per-column filters and server selection across pages.
-- [ ] Manual screen-reader validation and cross-browser interaction testing.
+- [x] Automated cross-browser interaction tests in Chromium, Firefox and WebKit.\n- [ ] Manual screen-reader validation.
 
 
 ### Advanced form lifecycle — implemented
@@ -212,7 +212,7 @@
 - [x] Static workspace routes for Overview, Projects, Analytics, Team and Settings.
 - [x] Mobile overflow, active navigation, focus restoration, route behavior and axe checks.
 - [ ] Authentication, authorization, role-aware navigation, notifications, real backend integration and command-palette wiring remain application-level work.
-- [ ] Manual screen-reader, touch and cross-browser testing remains required.
+- [x] Automated cross-browser functional, responsive and axe testing in Chromium, Firefox and WebKit.\n- [ ] Manual screen-reader and touch testing remains required.
 
 
 ### Visual regression and responsive QA — initial baseline
@@ -224,7 +224,7 @@
 - [x] Automated axe scans for dark high-contrast workspace settings and the open mobile navigation dialog.
 - [ ] Add baselines for light/dark/high-contrast component states and common form/table/dialog states.
 - [x] Generate and commit the Ubuntu Chromium baseline artifact; validate strict same-runner comparisons in the pinned Playwright 1.65.2 Noble container.
-- [ ] Add Firefox/WebKit coverage.
+- [x] Add Firefox/WebKit screenshot baselines for the same representative visual states.
 - [ ] Manual visual review at 200%/400% zoom, touch and real-device testing.
 
 
@@ -236,7 +236,7 @@
 - [x] Responsive overflow checks at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels.
 - [x] Automated axe checks for workspace, high-contrast dark settings and mobile navigation dialog.
 - [x] Keyboard-scrollable wide-table region with a visible small-screen scroll hint.
-- [ ] Add Firefox/WebKit and real-device screenshot matrix; evaluate visual changes with human review.
+- [x] Add Firefox/WebKit screenshot coverage for representative desktop/mobile states.\n- [ ] Add physical-device screenshot matrix and human visual review.
 - [ ] Manual screen-reader, zoom/reflow, touch-target and real-user usability testing.
 
 
@@ -313,3 +313,14 @@
 - [ ] Expand component and interaction patterns based on the user's real project needs rather than an arbitrary exhaustive catalogue.
 - [ ] Benchmark identical tasks across the AI tools the owner actually uses and track quality, regressions and cost/privacy trade-offs.
 - [ ] Complete manual screen-reader, keyboard, zoom/reflow and task-based user testing.
+
+
+## External validation gates — not honestly automatable from repository CI alone
+
+- [ ] Test with real screen readers (Orca/NVDA/VoiceOver as applicable), keyboard-only navigation and 200%/400% zoom/reflow.
+- [ ] Test on physical mobile devices and representative low-powered hardware.
+- [ ] Conduct moderated/unmoderated task-based usability sessions with real target users; record consent, evidence and limitations.
+- [ ] Connect an explicitly selected Figma file and validate an actual Tokens Studio/Figma Variables round-trip.
+- [ ] Run paired baseline/UDI trials in at least two real AI tools, with identical prompts, project snapshots and human-reviewed scorecards.
+- [ ] Resolve the exact supplied revisions/printings for Refactoring UI and The Mom Test only if authoritative file metadata becomes available.
+- [ ] Continue deeper chapter-by-chapter source synthesis where a concrete task requires it; current 24-book coverage is selected, not exhaustive.
