@@ -333,3 +333,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added selected passage-level notes for The Design of Everyday Things, Don't Make Me Think, Revisited and About Face.
 - Expanded evidence around affordances/signifiers, slips versus mistakes, error prevention/recovery, scanning/satisficing, lightweight mobile usability testing, goal-directed scenarios, modeless feedback, progress cues and undo.
 - Corrected legacy EPUB locator wording in the initial interaction synthesis to reflect section-title/spine-path locators.
+
+
+## 2026-12-06 — Source metadata verification
+
+- Verified bibliographic metadata directly from PDF title/copyright pages and EPUB package/title/copyright metadata for 11 sources: A Web for Everyone; Designing User Interfaces; CSS: The Definitive Guide; Learning React; Web Performance in Action; Content Design; Observing the User Experience; Mapping Experiences; Making and Breaking the Grid; Lean UX; HTML & CSS QuickStart Guide.
+- Corrected Content Design attribution to Sarah Richards (Kristina Halvorson contributes a foreword, not co-authorship).
+- Confirmed Mapping Experiences is the third edition (July 2026), not an unspecified edition; confirmed other available edition statements and ISBNs.
