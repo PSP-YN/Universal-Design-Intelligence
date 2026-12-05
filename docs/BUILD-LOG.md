@@ -350,3 +350,4 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Pinned all three actions to immutable full commit SHAs and disabled persisted checkout credentials because CI only needs read access.
 - Set the workflow's installed Node.js runtime to 24. GitHub announced Node 20 runner removal for September 23, 2026; this removes the warning from the affected actions once the updated workflow completes.
 - YAML parsed successfully with PyYAML; local Python suite (31 tests), 28-pair contrast audit and `git diff --check` passed.
+- Hardened benchmark scorecards to reject missing/edited case acceptance tests and invalid trial numbers; the complete test list must match the versioned case exactly.

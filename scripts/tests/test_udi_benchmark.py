@@ -116,6 +116,24 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["score_out_of_100"], 75.0)
         self.assertEqual(result["status"], "BLOCKED")
 
+    def test_acceptance_test_list_must_match_case_definition(self):
+        card = self.complete_card()
+        card["acceptance_tests"].pop()
+        with self.assertRaisesRegex(ValueError, "exactly 6 case-defined tests"):
+            udi.calculate(card)
+
+    def test_acceptance_test_text_cannot_be_replaced(self):
+        card = self.complete_card()
+        card["acceptance_tests"][0]["test"] = "Different test"
+        with self.assertRaisesRegex(ValueError, "does not match the case definition"):
+            udi.calculate(card)
+
+    def test_trial_must_be_positive_integer(self):
+        card = self.complete_card()
+        card["trial"] = 0
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            udi.calculate(card)
+
     def test_not_run_acceptance_test_blocks_scoring(self):
         card = self.complete_card()
         card["acceptance_tests"][0].update(result="not-run", evidence="Not tested")

@@ -118,12 +118,19 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
     if active_weight == 0:
         raise ValueError("At least one dimension must be scored")
     score = round(weighted / active_weight * 100, 1)
+    case_map = {case["id"]: case for case in load_cases()["cases"]}
+    case_id = card.get("case_id")
+    if case_id not in case_map:
+        raise ValueError(f"Unknown benchmark case_id: {case_id}")
+    expected_tests = case_map[case_id]["acceptance_tests"]
     acceptance = card.get("acceptance_tests")
-    if not isinstance(acceptance, list) or not acceptance:
-        raise ValueError("acceptance_tests must be a non-empty list")
-    for index, item in enumerate(acceptance, start=1):
+    if not isinstance(acceptance, list) or len(acceptance) != len(expected_tests):
+        raise ValueError(f"acceptance_tests must contain exactly {len(expected_tests)} case-defined tests")
+    for index, (item, expected_test) in enumerate(zip(acceptance, expected_tests), start=1):
         if not isinstance(item, dict):
             raise ValueError(f"acceptance test {index} must be an object")
+        if item.get("test") != expected_test:
+            raise ValueError(f"acceptance test {index} does not match the case definition")
         if item.get("result") not in {"pass", "fail", "not-applicable"}:
             raise ValueError(f"acceptance test {index}: result must be pass, fail or not-applicable; not-run is not scoreable")
         if not str(item.get("evidence", "")).strip():
@@ -133,6 +140,9 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
 
     if not isinstance(card.get("udi_assisted"), bool):
         raise ValueError("udi_assisted must be true or false")
+    trial = card.get("trial", 1)
+    if isinstance(trial, bool) or not isinstance(trial, int) or trial < 1:
+        raise ValueError("trial must be a positive integer")
     for field in ("tool", "model_version", "udi_revision"):
         if not str(card.get(field, "")).strip():
             raise ValueError(f"{field} is required for a scoreable benchmark run")
