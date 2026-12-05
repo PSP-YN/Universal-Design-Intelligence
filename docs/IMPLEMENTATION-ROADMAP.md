@@ -194,7 +194,7 @@
 - [x] Seven viewport widths (320, 360, 390, 768, 1024, 1280, 1440) checked for document/body horizontal overflow.
 - [x] Automated axe scans for dark high-contrast workspace settings and the open mobile navigation dialog.
 - [ ] Add baselines for light/dark/high-contrast component states and common form/table/dialog states.
-- [ ] Generate and commit the Ubuntu Chromium baseline artifact; validate strict same-runner comparisons in CI.
+- [x] Generate and commit the Ubuntu Chromium baseline artifact; validate strict same-runner comparisons in the pinned Playwright 1.65.2 Noble container.
 - [ ] Add Firefox/WebKit coverage.
 - [ ] Manual visual review at 200%/400% zoom, touch and real-device testing.
 
