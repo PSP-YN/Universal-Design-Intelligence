@@ -37,3 +37,5 @@ Do not claim perfect UX, universal accessibility, guaranteed conversion, ranking
 ### Source-specific chapter notes
 
 The context generator routes research tasks to USER-RESEARCH-METHODS-CHAPTER-NOTES.md, pattern/prototype tasks to INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md, and HTML/CSS/React tasks to FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md. Current standards cross-checks take precedence over older technical examples. Open the full note when a task requires more detail than the bounded context pack includes.
+
+For the full source-to-note mapping and evidence-scope caveats, consult research/notes/CHAPTER-SYNTHESIS-COVERAGE.md before making claims about book coverage.

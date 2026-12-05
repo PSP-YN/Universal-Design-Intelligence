@@ -53,3 +53,5 @@ These notes add source-located synthesis for sources that previously appeared ma
 - Frontend foundations: FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md — CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide.
 
 These are selected chapter-level notes, not exhaustive chapter-by-chapter coverage. Preserve PDF page-index and EPUB section-locator caveats, and verify changing technical details against current standards and official documentation.
+
+For an explicit source-by-source index, see CHAPTER-SYNTHESIS-COVERAGE.md. It distinguishes selected synthesis from exhaustive chapter-by-chapter coverage.

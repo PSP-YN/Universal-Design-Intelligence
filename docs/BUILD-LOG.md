@@ -475,3 +475,9 @@ The design-context generator now also includes a gitignored owner-specific desig
 - The first hosted run for the expanded source notes found that generic SaaS dashboard tasks filled the three-note budget with visual, frontend and discovery notes before receiving the interaction note.
 - Reordered routing so explicitly relevant technical/research topics are selected first, while generic design tasks retain interaction, visual and accessibility coverage.
 - The test exposed the issue; the priority correction preserves the new source-specific notes without displacing the existing balanced design context.
+
+## 2026-12-06 — 24-book source coverage index
+
+- Added CHAPTER-SYNTHESIS-COVERAGE.md mapping all 24 books to their selected source-specific notes and evidence scope.
+- Clarified that every source is represented in the operational catalogue and selected domain synthesis, but the notes are not exhaustive chapter-by-chapter summaries.
+- Linked the coverage index from the book-to-domain map and UDI skill; retained the open roadmap item for deeper source-specific synthesis.

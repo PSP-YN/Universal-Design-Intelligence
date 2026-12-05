@@ -301,7 +301,7 @@
 - [x] Use browser audit findings to fix and regression-test a component-lab overflow and mobile accessible-name defect.
 - [x] Verify packed `@udi/react` in an isolated consumer project, including ESM exports, TypeScript declarations and CSS imports.
 - [x] Verify title, author and publication year for all 24 books; record the two externally verified sources and unresolved exact editions.
-- [x] Add selected chapter-level synthesis for Observing the User Experience, Designing User Interfaces, CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide, with source locators and version caveats.\n- [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
+- [x] Ensure all 24 books are represented in the operational principles catalogue and a selected source/domain synthesis; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md.\n- [x] Add selected chapter-level synthesis for Observing the User Experience, Designing User Interfaces, CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide, with source locators and version caveats.\n- [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
 - [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
 - [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
