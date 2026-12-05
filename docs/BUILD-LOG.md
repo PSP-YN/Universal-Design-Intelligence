@@ -326,3 +326,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - UDI-assisted benchmark run creation now invokes the local context generator, stores the exact context pack beside the brief, records the UDI Git revision and SHA-256 fingerprint, and adds an attachment instruction. Baseline runs deliberately omit the pack; a missing local evidence index aborts assisted-run creation.
 - Added `--no-profile`, `--platform`, `--project` and `--context-limit` options for reproducible context generation and privacy control.
 - Scorecard validation now requires tool/model-version, UDI revision and OS/browser/viewport/time-budget metadata; paired and aggregated comparisons reject environment or revision mismatches.
+
+
+## 2026-12-06 — Interaction design source deepening
+
+- Added selected passage-level notes for The Design of Everyday Things, Don't Make Me Think, Revisited and About Face.
+- Expanded evidence around affordances/signifiers, slips versus mistakes, error prevention/recovery, scanning/satisficing, lightweight mobile usability testing, goal-directed scenarios, modeless feedback, progress cues and undo.
+- Corrected legacy EPUB locator wording in the initial interaction synthesis to reflect section-title/spine-path locators.

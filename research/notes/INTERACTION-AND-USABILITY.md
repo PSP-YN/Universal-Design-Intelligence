@@ -1,6 +1,6 @@
 # Interaction, Usability and Visual Hierarchy — Evidence Notes
 
-Review status: initial topic retrieval from the local source corpus. PDF locators below refer to extracted PDF page numbers, not necessarily the printed page number. EPUB locators are chunk sequence numbers and must not be treated as page references.
+Review status: initial topic retrieval from the local source corpus. PDF locators below refer to extracted PDF page indices, not necessarily printed page numbers. EPUB locators use human-readable section titles and spine file paths; they are not page references.
 
 ## Donald A. Norman — The Design of Everyday Things
 - The scanned source is a 1990 Doubleday/Currency edition; the book was originally published as *The Psychology of Everyday Things* in 1988. Treat the edition as historically important but verify current implementation details elsewhere.
