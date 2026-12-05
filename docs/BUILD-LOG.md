@@ -351,3 +351,13 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Set the workflow's installed Node.js runtime to 24. GitHub announced Node 20 runner removal for September 23, 2026; this removes the warning from the affected actions once the updated workflow completes.
 - YAML parsed successfully with PyYAML; local Python suite (31 tests), 28-pair contrast audit and `git diff --check` passed.
 - Hardened benchmark scorecards to reject missing/edited case acceptance tests and invalid trial numbers; the complete test list must match the versioned case exactly.
+
+
+## 2026-12-06 — Accessibility, content, grid and performance research addendum
+
+- Added a source-located research addendum covering Inclusive Design for a Digital World, A Web for Everyone, Content Design, Strategic Writing for UX, About Face, Thinking with Type, Grid Systems in Graphic Design, Making and Breaking the Grid, Web Performance in Action, The Mom Test and Lean UX.
+- Cross-checked accessibility guidance against the current W3C WCAG 2.2 Recommendation and WAI understanding documents.
+- Explicitly separated WCAG 2.2 AA requirements (focus not obscured minimum, dragging alternatives, target size minimum) from the AAA focus-appearance criterion; the notes do not misstate AAA as AA.
+- Added practical validation methods for keyboard focus, drag alternatives, target dimensions, content hierarchy, typography, responsive grids, perceived performance and customer discovery.
+- Updated source-register and roadmap status only for the accessibility standards cross-check actually completed. CSS, React and current performance-metric cross-checks remain open.
+- No private source text, extracted corpus, SQLite index or local profile was added to the repository.
