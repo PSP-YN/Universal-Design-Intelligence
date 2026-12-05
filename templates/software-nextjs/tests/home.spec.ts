@@ -468,3 +468,28 @@ test("visual baseline: public landing page desktop", async ({ page }) => {
     maxDiffPixelRatio: 0.03,
   });
 });
+
+
+test("searchable combobox filters options and supports keyboard selection", async ({ page }) => {
+  await page.goto("/components");
+  const owner = page.getByRole("combobox", { name: "Project owner" });
+  await owner.focus();
+  await owner.fill("access");
+  const listbox = page.getByRole("listbox", { name: "Project owner options" });
+  await expect(listbox.getByRole("option")).toHaveCount(1);
+  await expect(listbox.getByRole("option", { name: /Taylor Chen/ })).toBeVisible();
+  await owner.press("ArrowDown");
+  await owner.press("Enter");
+  await expect(owner).toHaveValue("Taylor Chen");
+  await expect(owner).toHaveAttribute("aria-expanded", "false");
+});
+
+test("searchable combobox announces empty results and closes with Escape", async ({ page }) => {
+  await page.goto("/components");
+  const owner = page.getByRole("combobox", { name: "Project owner" });
+  await owner.focus();
+  await owner.fill("no matching owner");
+  await expect(page.getByText("No matching options.")).toBeVisible();
+  await owner.press("Escape");
+  await expect(owner).toHaveAttribute("aria-expanded", "false");
+});

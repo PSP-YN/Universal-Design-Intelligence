@@ -26,7 +26,8 @@
 - [x] Desktop/mobile layout, navigation, skip-link, 404 and automated contrast checks in browser tests
 - [x] Expand React component set (dialogs, tabs, tables, alerts, loading feedback, native form fields, progress)
 - [x] Add action menu and pagination primitives with keyboard/browser coverage
-- [ ] Add comboboxes, select/listbox, date/time inputs and advanced data-grid interactions
+- [x] Add a searchable single-select combobox with keyboard navigation, filtering, loading/empty states and ARIA listbox semantics.
+- [ ] Add multi-select/listbox, date/time inputs and advanced data-grid interactions
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
@@ -211,3 +212,13 @@
 - [x] Keyboard-scrollable wide-table region with a visible small-screen scroll hint.
 - [ ] Add Firefox/WebKit and real-device screenshot matrix; evaluate visual changes with human review.
 - [ ] Manual screen-reader, zoom/reflow, touch-target and real-user usability testing.
+
+
+### Searchable combobox — implemented
+
+- [x] Controlled/uncontrolled single selection with option descriptions and disabled options.
+- [x] Case-insensitive local filtering, loading and empty states.
+- [x] ARIA combobox/listbox/option relationships and active-descendant state.
+- [x] Arrow navigation, Home/End, Enter selection and Escape dismissal.
+- [x] Component-lab example, SSR smoke assertions and browser keyboard/filter tests.
+- [ ] Remote async option loading/debounce and virtualization remain application-level extensions; manual screen-reader and touch validation remain open.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Alert, Badge, Breadcrumbs, Button, Card, CheckboxField, DataTable, Dialog, DropdownMenu, FormErrorSummary, Pagination, Progress, SelectField, Spinner, Tabs, TextareaField, TextField } from "../dist/index.js";
+import { Alert, Badge, Breadcrumbs, Button, Card, CheckboxField, DataTable, Dialog, DropdownMenu, FormErrorSummary, Pagination, Progress, ComboboxField, SelectField, Spinner, Tabs, TextareaField, TextField } from "../dist/index.js";
 
 const html = renderToStaticMarkup(
   React.createElement(
@@ -24,6 +24,7 @@ const html = renderToStaticMarkup(
     React.createElement(Tabs, { label: "Example tabs", items: [{ id: "one", label: "One", content: "First panel" }, { id: "two", label: "Two", content: "Second panel" }] }),
     React.createElement(Dialog, { open: true, onClose: () => {}, title: "Confirm action" }, "Dialog content"),
     React.createElement(SelectField, { label: "Project status", options: [{ value: "ready", label: "Ready" }], hint: "Choose the current state." }),
+    React.createElement(ComboboxField, { label: "Owner", options: [{ value: "alex", label: "Alex Morgan", description: "Design" }], defaultValue: "alex" }),
     React.createElement(TextareaField, { label: "Project notes", error: "Add a short note." }),
     React.createElement(CheckboxField, { label: "I agree to the project terms.", hint: "Required to continue.", required: true }),
     React.createElement(Progress, { label: "Upload progress", value: 65, showValue: true }),
@@ -60,10 +61,12 @@ assert.match(html, /Work items/);
 assert.match(html, /<th[^>]*scope="col"/);
 assert.match(html, /class="udi-table__sort"/);
 assert.match(html, /<label[^>]*>Project status<\/label>/);
+assert.match(html, /role="combobox"/);
+assert.match(html, /Alex Morgan/);
 assert.match(html, /<textarea/);
 assert.match(html, /type="checkbox"/);
 assert.match(html, /<progress[^>]*aria-label="Upload progress"/);
 assert.match(html, /udi-form-error-summary/);
 assert.match(html, /Email address: Enter a valid email address\./);
 assert.match(html, /href="#email"/);
-console.log("UDI React SSR smoke: 32 assertions passed.");
+console.log("UDI React SSR smoke: 34 assertions passed.");

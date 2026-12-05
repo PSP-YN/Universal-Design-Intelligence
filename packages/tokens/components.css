@@ -225,3 +225,20 @@
 .udi-table-wrap:focus-visible { outline: 3px solid var(--udi-color-focus, #8b4b22); outline-offset: 3px; }
 .udi-table__scroll-hint { display: none; }
 @media (max-width: 640px) { .udi-table { min-width: 36rem; } .udi-table-wrap { overscroll-behavior-inline: contain; scrollbar-width: thin; } .udi-table__scroll-hint { display: block; margin: 0; padding: 7px 12px; border-block-end: 1px solid var(--udi-color-border); color: var(--udi-color-text-muted); font-size: .72rem; } }
+
+
+/* Searchable single-select combobox */
+.udi-combobox { position: relative; }
+.udi-combobox__control { position: relative; }
+.udi-combobox__input { padding-inline-end: 42px; }
+.udi-combobox__chevron { position: absolute; inset-inline-end: 14px; inset-block-start: 50%; transform: translateY(-55%); color: var(--udi-color-text-muted); pointer-events: none; }
+.udi-combobox__listbox { position: absolute; z-index: 40; inset-inline: 0; inset-block-start: calc(100% + 5px); max-height: 17rem; overflow-y: auto; margin: 0; padding: 5px; border: 1px solid var(--udi-color-border); border-radius: var(--udi-radius-md); background: var(--udi-color-surface); color: var(--udi-color-text); box-shadow: 0 14px 36px rgb(0 0 0 / 16%); list-style: none; }
+.udi-combobox__option { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid transparent; border-radius: calc(var(--udi-radius-md) - 2px); cursor: pointer; }
+.udi-combobox__option[data-active="true"] { border-color: var(--udi-color-border); background: var(--udi-color-surface-muted); }
+.udi-combobox__option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.udi-combobox__option[aria-selected="true"] { font-weight: 700; }
+.udi-combobox__option-copy { display: grid; min-width: 0; gap: 2px; }
+.udi-combobox__option-copy strong { font-size: .875rem; }
+.udi-combobox__option-copy small, .udi-combobox__message { color: var(--udi-color-text-muted); font-size: .78rem; }
+.udi-combobox__message { padding: 12px 10px; }
+.udi-combobox__input:focus-visible { outline: 3px solid var(--udi-color-focus, #8b4b22); outline-offset: 2px; }

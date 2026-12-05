@@ -9,7 +9,7 @@ This package is currently local and unpublished. It supports React 18+ and React
 ```tsx
 import "@udi/react/tokens.css";
 import "@udi/react/styles.css";
-import { Alert, Badge, Button, Card, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
+import { Alert, Badge, Button, Card, ComboboxField, DataTable, QueryClient, useAsyncQuery } from "@udi/react";
 ```
 
 ## Async query layer
@@ -190,3 +190,24 @@ const [open, setOpen] = useState(false);
 `AppShell` is a router-agnostic responsive application frame. Pass `brand`, grouped `navigation` items, `activeHref`, `pageTitle`, optional workspace/page descriptions, breadcrumbs, header actions, sidebar footer and page children. Navigation links expose `aria-current="page"`; nested section matching is supported. Desktop uses a persistent sidebar, while narrow viewports use a native modal navigation dialog with Escape handling and focus restoration. The app shell does not implement authentication, authorization, route loading, or a navigation data source. Keep data-fetching and router concerns in the consuming application.
 
 `AppShell` and `DataTable` are client components. Keep event handlers and DataTable render callbacks inside client components; do not pass functions from Server Components across the React Server Component boundary. Static page content can be passed as children.
+
+
+## Searchable combobox
+
+`ComboboxField` is a searchable single-select control for a bounded option list. It supports controlled (`value`/`onChange`) and uncontrolled (`defaultValue`) usage, optional option descriptions, disabled options, loading and empty states, and field hint/error messaging.
+
+```tsx
+<ComboboxField
+  label="Project owner"
+  value={ownerId}
+  onChange={setOwnerId}
+  options={[
+    { value: "alex", label: "Alex Morgan", description: "Design systems" },
+    { value: "sam", label: "Sam Rivera", description: "Frontend engineering" },
+    { value: "guest", label: "Guest", disabled: true },
+  ]}
+  hint="Search by name or role."
+/>
+```
+
+The field implements the ARIA combobox/listbox pattern with active-descendant state, case-insensitive filtering, Arrow Up/Down, Home/End, Enter and Escape. For remote datasets, debounce and fetch options in the consuming application and pass `loading`; this component intentionally does not own network requests or virtualization.

@@ -220,3 +220,10 @@ Ubuntu baseline generation completed through the manual `workflow_dispatch` upda
 Hardened `QueryClient.subscribe` so an in-flight request is cancelled when its final observer unsubscribes, including component unmount and query-key changes. Shared requests remain active while at least one observer remains. Cancellation increments the request revision before aborting, clears stale controller/promise references, and returns an empty query to idle without allowing late results to publish. `useAsyncQuery` now memoizes the `useSyncExternalStore` subscribe/getSnapshot callbacks by client and query key, preventing unnecessary resubscriptions.
 
 Added assertions for shared observer retention and last-observer cancellation. Verification: React typecheck passed; 32 SSR, 20 QueryClient, 17 URL-state and 3 form-hook assertions passed; package dry-run passed. Full Next.js TypeScript and ESLint checks passed; all 48 Playwright Chromium tests passed, and the optimized production build passed with all workspace routes statically generated. GitHub Actions run 47551075612 passed both React-library and Next.js-starter jobs.
+
+
+## 2026-12-05 — Searchable combobox primitive
+
+Added `ComboboxField` to the React package and component lab. The field supports controlled/uncontrolled single selection, local case-insensitive filtering, option descriptions, disabled options, loading/empty states, associated hint/error messaging, and ARIA combobox/listbox/option semantics. Keyboard support includes Arrow Up/Down, Home/End, Enter and Escape. Remote fetching, debounce and virtualization remain consumer responsibilities.
+
+Verification: React typecheck/build and package dry-run passed; SSR smoke 34 assertions, QueryClient 20, URL state 17 and form hook 3 passed. Next.js typecheck and ESLint passed; Playwright Chromium 50/50 passed including keyboard filtering/selection, empty results, axe scan and existing visual baselines. Optimized Next.js production build passed and all routes prerendered. GitHub CI publication pending.
