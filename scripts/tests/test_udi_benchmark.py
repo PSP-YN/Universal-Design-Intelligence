@@ -34,7 +34,7 @@ class BenchmarkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             runs = Path(tmp) / "runs"
             runs.mkdir()
-            context_text = "# UDI Design Context\n\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence excerpt\n"
+            context_text = "# UDI Design Context\n\n## Relevant source-synthesis notes\n\n### INTERACTION-CHAPTER-NOTES.md\nSelected research notes\n\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence excerpt\n"
             def fake_run(command, **kwargs):
                 if command[1] == "rev-parse":
                     return SimpleNamespace(stdout="abc123\n")
@@ -47,8 +47,29 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(card["udi_revision"], "abc123")
             self.assertEqual(card["udi_context_sha256"], hashlib.sha256(context_text.encode()).hexdigest())
             self.assertTrue((folder / "UDI-CONTEXT.md").exists())
+            self.assertIn("## Relevant source-synthesis notes", (folder / "UDI-CONTEXT.md").read_text())
             self.assertTrue((folder / "MODEL-PROMPT.md").exists())
             self.assertIn("attach `UDI-CONTEXT.md`", (folder / "BRIEF.md").read_text())
+
+    def test_udi_run_rejects_context_without_research_notes_and_cleans_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp) / "runs"
+            runs.mkdir()
+
+            def fake_run(command, **kwargs):
+                if command[1] == "rev-parse":
+                    return SimpleNamespace(stdout="abc123\n")
+                output_index = command.index("--output") + 1
+                Path(command[output_index]).write_text(
+                    "# UDI Context\n\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence\n",
+                    encoding="utf-8",
+                )
+                return SimpleNamespace(stdout="")
+
+            with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run):
+                with self.assertRaisesRegex(RuntimeError, "research synthesis notes"):
+                    udi.create_run("saas-dashboard", "Test Model", True, 1, no_profile=True)
+            self.assertEqual(list(runs.iterdir()), [])
 
     def test_baseline_run_does_not_generate_udi_context(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -73,7 +94,7 @@ class BenchmarkTests(unittest.TestCase):
                 if command[1] == "rev-parse":
                     return SimpleNamespace(stdout="abc123\n")
                 output_index = command.index("--output") + 1
-                Path(command[output_index]).write_text("# Context\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence\n", encoding="utf-8")
+                Path(command[output_index]).write_text("# Context\n## Relevant source-synthesis notes\n\n### INTERACTION-CHAPTER-NOTES.md\nSelected notes\n\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence\n", encoding="utf-8")
                 return SimpleNamespace(stdout="")
             with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run):
                 baseline = udi.create_run("saas-dashboard", "Test Model", False, 1)

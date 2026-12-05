@@ -387,3 +387,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added an explicit truncation marker when a note exceeds the context budget; full source notes remain available in the repository.
 - Updated README, design-engine documentation and the UDI skill so other AI tools know these notes are injected and when to inspect the full source.
 - Added tests for note selection, topic routing, context budget, truncation disclosure and focused research behavior.
+
+## 2026-12-06 — Benchmark context integrity for research-note delivery
+
+- UDI-assisted benchmark creation now rejects context packs that contain private-book excerpts but omit the task-specific research-synthesis section.
+- Failed context preparation now removes the incomplete run directory instead of leaving a partial benchmark artifact.
+- Updated benchmark tests for note-section enforcement and failure cleanup.
+- Real local smoke run for the SaaS dashboard case confirmed selected synthesis notes, private-book evidence, matching SHA-256 scorecard fingerprint, `--no-profile` behavior and Git ignore coverage; the temporary trial-99 artifact was removed after verification.
+- Python suite passed 41/41 after the changes.

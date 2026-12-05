@@ -210,8 +210,10 @@ def create_run(case_id: str, model: str, udi_assisted: bool, trial: int, platfor
             context_text = context_bytes.decode("utf-8")
             if "## Relevant private-book evidence" not in context_text or "- **" not in context_text:
                 raise RuntimeError("UDI context contains no retrieved private-book evidence; rebuild/check the local knowledge index")
+            if "## Relevant source-synthesis notes" not in context_text:
+                raise RuntimeError("UDI context contains no task-specific research synthesis notes; check the committed research notes and topic routing")
             card["udi_context_sha256"] = hashlib.sha256(context_bytes).hexdigest()
-    except (OSError, subprocess.CalledProcessError) as exc:
+    except (OSError, subprocess.CalledProcessError, RuntimeError) as exc:
         shutil.rmtree(folder, ignore_errors=True)
         raise RuntimeError(f"Could not prepare benchmark run/context: {exc}") from exc
     (folder / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
