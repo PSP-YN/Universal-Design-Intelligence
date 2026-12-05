@@ -42,6 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 0
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -58,6 +59,7 @@ jobs:
         working-directory: packages/react
       - run: pnpm install --frozen-lockfile
         working-directory: templates/software-nextjs
+      - run: apt-get update && apt-get install -y fonts-noto-core
       - run: pnpm typecheck
         working-directory: templates/software-nextjs
       - run: pnpm lint
