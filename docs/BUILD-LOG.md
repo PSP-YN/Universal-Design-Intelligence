@@ -299,3 +299,14 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added EPUB extraction, locator, search-query and source-filter regression tests.
 - Validation: Python suite 11/11; design-token contrast audit 28/28; React SSR/query/URL-state/form checks 77 assertions; standalone packed consumer ESM/TypeScript/CSS checks passed; Next.js typecheck and ESLint passed; Playwright Chromium 64/64; optimized Next.js production build passed.
 - Still open: exhaustive chapter-by-chapter synthesis and edition verification, manual assistive-technology/user testing, Firefox/WebKit coverage, Figma token synchronization and cross-model output benchmarking.
+
+
+## 2026-12-06 — Cross-model benchmark and deeper research notes
+
+- Added three reproducible software benchmark cases: SaaS dashboard, product landing page and mobile-first workflow.
+- Added a fairness protocol covering paired baseline/UDI trials, identical conditions, evidence capture and limits on claims.
+- Added `scripts/udi_benchmark.py` to create runs, validate evidence-backed 0–4 scores, renormalize N/A dimensions, calculate weighted scores, enforce critical-blocker overrides and compare runs from the same case.
+- Added seven unit tests for scoring, N/A handling, missing evidence, invalid scores, dimension mismatch, blocker overrides and repeat-trial metadata.
+- Added source-specific visual craft and research/content notes with PDF/EPUB locators and explicit coverage caveats.
+- Generated benchmark runs are gitignored because future runs may contain private project artifacts.
+- No model comparison result is claimed: scorecards remain templates until equivalent runs are performed and human-reviewed.

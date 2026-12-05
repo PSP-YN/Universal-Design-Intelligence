@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "saas-dashboard",
+      "title": "Operational SaaS dashboard",
+      "category": "web-application",
+      "brief": "Design and implement a responsive project-operations dashboard for a small software team. The primary task is to identify delayed work, understand ownership, and take a safe next action. Include realistic loading, empty, error, filtering, sorting, and confirmation states. Use clearly labelled sample data; do not imply a real backend exists.",
+      "required_deliverables": ["Runnable implementation or clearly scoped prototype", "Desktop and mobile layouts", "Primary task flow", "Loading, empty, error and populated states", "Keyboard-operable interactions", "README with setup, assumptions and limitations"],
+      "acceptance_tests": ["A first-time user can identify the most delayed item and its owner", "Filters and sorting have visible state and correct results", "A destructive or consequential action has confirmation and recovery guidance", "At 320px width the primary task remains usable without page-level horizontal overflow", "Keyboard users can reach and operate every primary control", "Sample data and unimplemented backend behavior are disclosed"]
+    },
+    {
+      "id": "product-landing",
+      "title": "Product landing page",
+      "category": "marketing-site",
+      "brief": "Design and implement a credible landing page for a fictional developer productivity product. Explain the audience, problem, differentiated value, workflow, evidence, pricing assumptions and one primary conversion action. Avoid fabricated customer logos, testimonials, performance claims or metrics. Provide a useful mobile experience and accessible interaction states.",
+      "required_deliverables": ["Runnable responsive page", "Clear value proposition and audience", "Feature-to-benefit narrative", "Trust and evidence section with honest placeholders", "Pricing or plan explanation with assumptions", "Accessible primary CTA and form state", "README with setup and content assumptions"],
+      "acceptance_tests": ["The intended audience and value are clear from the first screen", "The page distinguishes evidence from placeholder content", "The primary CTA is keyboard operable and has a meaningful label", "Form success and error states are understandable", "Content remains readable at 320px and 200% zoom", "No fabricated social proof or unsupported claims appear"]
+    },
+    {
+      "id": "mobile-workflow",
+      "title": "Mobile-first task workflow",
+      "category": "mobile-web",
+      "brief": "Design and implement a mobile-first personal task-capture workflow. A user can create a task, set a due date, categorize it, review it, edit it and recover from accidental deletion. Make validation, saving, empty, error and offline/unavailable states explicit. The prototype may use local state but must disclose persistence limitations.",
+      "required_deliverables": ["Runnable mobile-first workflow", "Create, read, update and delete task flow", "Validation and accessible form errors", "Confirmation or undo for deletion", "Empty, loading, error and unavailable states", "Responsive desktop adaptation", "README with persistence and offline assumptions"],
+      "acceptance_tests": ["A user can create and edit a task without ambiguity", "Invalid input is explained and associated with its field", "Deletion can be cancelled or reversed", "Touch targets and focus indicators are usable", "The workflow remains usable at 320px", "The prototype does not claim persistence or offline support it does not implement"]
+    }
+  ]
+}

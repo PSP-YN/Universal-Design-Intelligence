@@ -11,6 +11,8 @@
 - [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
 - [ ] Verify all bibliographic metadata and editions
 - [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
+- [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design
+- [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
 - [ ] Cross-check book-derived rules against current primary documentation
 
 ## Stage 1 — Software/frontend foundation (active)
@@ -71,7 +73,8 @@
 - [x] Global UDI skill entry points for supported local agent systems
 - [ ] JARVIS integration (deferred to protect its existing uncommitted changes)
 - [ ] Knowledge retrieval API/MCP adapter
-- [ ] Benchmark suite and versioned quality scorecards
+- [x] Versioned cross-model benchmark cases, fairness protocol, evidence-backed scorecards, weighted scoring and blocker override CLI
+- [ ] Run paired baseline/UDI trials on at least two models; collect human-reviewed results before making comparative claims
 
 
 ### Navigation primitives — completed

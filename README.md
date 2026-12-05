@@ -117,6 +117,8 @@ Modes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieve
 - `docs/DESIGN-INTELLIGENCE-ENGINE.md` — end-to-end design workflow and full UI/UX coverage.
 - `research/notes/BOOK-TO-DOMAIN-MAP.md` — how each of the 24 books contributes to design, UX, visual craft, accessibility, content or implementation.
 - `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` — original evidence-backed design rules, locators, application guidance and validation checks.
+- `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md` — selected source-specific notes with locator and coverage caveats.
+- `benchmarks/` — repeatable cross-model software design cases, paired baseline/UDI protocol and evidence-backed scoring CLI (`python3 scripts/udi_benchmark.py`).
 - `docs/AI-TOOL-ADAPTERS.md` — handoff guidance for ChatGPT, Codex, Claude Code, Gemini, Cursor, Copilot, Antigravity, Figma AI/Make, v0 and Penpot.
 - `templates/design/` — product brief, UX audit, usability test and design-system specification.
 

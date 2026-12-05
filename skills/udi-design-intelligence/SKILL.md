@@ -11,9 +11,11 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 
 1. Read `AGENTS.md`.
 2. Read `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md` and `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`.
-3. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
-4. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.
-5. If present, read `local/OWNER-DESIGN-PREFERENCES.md`; it is gitignored and must remain local.
+3. For source-specific visual/research synthesis, consult `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`; preserve their locator caveats.
+4. For comparing AI outputs, use `benchmarks/PROTOCOL.md`, `benchmarks/cases.json` and `scripts/udi_benchmark.py`. Never claim a model wins without equivalent trials and human-reviewed evidence.
+5. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
+6. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.
+7. If present, read `local/OWNER-DESIGN-PREFERENCES.md`; it is gitignored and must remain local.
 6. Inspect the target project, current UI, stack, git state and tests before proposing changes.
 
 ## Use the user's book library

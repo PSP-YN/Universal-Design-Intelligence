@@ -33,3 +33,6 @@ udi-audit-output/
 
 # Owner-specific personal context stays on this machine
 local/
+
+# Generated benchmark runs can contain private project artifacts
+benchmarks/runs/
