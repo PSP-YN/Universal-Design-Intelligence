@@ -7,7 +7,7 @@ Compare AI-assisted design and implementation workflows on the same tasks. This 
 ## Fair comparison rules
 
 1. Select one case from `cases.json`; use the exact same brief, acceptance tests, required deliverables and UDI context-pack policy for every model.
-2. Record the exact model/product name, version if exposed, date, tool, enabled tools, relevant settings, UDI revision and project commit.
+2. Record the exact model/product name, version if exposed, date, tool, enabled tools, relevant settings, UDI revision and project commit. UDI-assisted run folders include a generated `UDI-CONTEXT.md` and SHA-256 fingerprint; attach that file only for assisted trials.
 3. Start each model from an equivalent clean project snapshot. Do not let one model inspect another model's output.
 4. Give each model the same time budget, task instructions, dependency/network permissions and iteration budget. Record unavoidable differences.
 5. If testing UDI's value, run paired trials: baseline (no UDI pack) and UDI-assisted (same brief plus generated pack). Do not mix these results.
@@ -15,7 +15,7 @@ Compare AI-assisted design and implementation workflows on the same tasks. This 
 7. Run the same automated checks and acceptance tests. A passing build does not prove good UX; a screenshot does not prove functionality or accessibility.
 8. Score each dimension 0–4 using the rubric. Every scored dimension needs evidence; N/A needs a reason. Every acceptance test must be marked pass, fail or not-applicable with evidence; `not-run` scorecards cannot be finalized. A reviewer should score without being told which model produced the artifact when practical.
 9. Record critical blockers separately. A blocker overrides the numeric score; do not hide it inside an average.
-10. Compare only a paired baseline and UDI-assisted run with the same model/version, case and trial number. The CLI recalculates scores from source scorecards. Repeat trials before making broad claims. Use the CLI `aggregate` command to calculate median/range and paired score differences across matching trial numbers. Report sample size and conditions; never generalize from one run.
+10. Compare only a paired baseline and UDI-assisted run with the same model/version, tool, UDI revision, project commit, operating system, browser, viewport, time budget, case and trial number. The scorecard validator requires this metadata before scoring. The CLI recalculates scores from source scorecards. Repeat trials before making broad claims. Use the CLI `aggregate` command to calculate median/range and paired score differences across matching trial numbers. Report sample size and conditions; never generalize from one run.
 
 ## Standard instruction to each AI
 

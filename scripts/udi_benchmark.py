@@ -6,6 +6,9 @@ import argparse
 import json
 import re
 import sys
+import hashlib
+import shutil
+import subprocess
 from datetime import date
 from statistics import median
 from pathlib import Path
@@ -62,6 +65,7 @@ def make_scorecard(case: dict[str, Any], model: str, run_id: str, trial: int = 1
         "model_version": "",
         "udi_assisted": None,
         "udi_revision": "",
+        "udi_context_sha256": "",
         "project_commit": "",
         "environment": {"os": "", "browser": "", "viewport": "", "time_budget_minutes": None},
         "scores": {
@@ -127,6 +131,23 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
 
     if not isinstance(card.get("udi_assisted"), bool):
         raise ValueError("udi_assisted must be true or false")
+    for field in ("tool", "model_version", "udi_revision"):
+        if not str(card.get(field, "")).strip():
+            raise ValueError(f"{field} is required for a scoreable benchmark run")
+    environment = card.get("environment")
+    if not isinstance(environment, dict):
+        raise ValueError("environment must be an object")
+    for field in ("os", "browser", "viewport"):
+        if not str(environment.get(field, "")).strip():
+            raise ValueError(f"environment.{field} is required")
+    budget = environment.get("time_budget_minutes")
+    if isinstance(budget, bool) or not isinstance(budget, (int, float)) or budget <= 0:
+        raise ValueError("environment.time_budget_minutes must be a positive number")
+    context_hash = str(card.get("udi_context_sha256", ""))
+    if card["udi_assisted"] and not re.fullmatch(r"[0-9a-f]{64}", context_hash):
+        raise ValueError("UDI-assisted scorecards require a valid SHA-256 context fingerprint")
+    if not card["udi_assisted"] and context_hash:
+        raise ValueError("Baseline scorecards must not contain a UDI context fingerprint")
     blockers = card.get("critical_blockers", [])
     if not isinstance(blockers, list) or any(not isinstance(item, str) or not item.strip() for item in blockers):
         raise ValueError("critical_blockers must be a list of non-empty descriptions")
@@ -149,7 +170,7 @@ def calculate(card: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def create_run(case_id: str, model: str, udi_assisted: bool, trial: int) -> Path:
+def create_run(case_id: str, model: str, udi_assisted: bool, trial: int, platform: str = "", project: str = "", no_profile: bool = False, context_limit: int = 12) -> Path:
     cases = {case["id"]: case for case in load_cases()["cases"]}
     if case_id not in cases:
         raise ValueError(f"Unknown case '{case_id}'. Available: {', '.join(sorted(cases))}")
@@ -163,6 +184,24 @@ def create_run(case_id: str, model: str, udi_assisted: bool, trial: int) -> Path
     folder.mkdir(parents=True)
     card = make_scorecard(cases[case_id], model, run_id, trial)
     card["udi_assisted"] = udi_assisted
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+        card["udi_revision"] = revision
+        if udi_assisted:
+            resolved_platform = platform or ("mobile" if cases[case_id]["category"] == "mobile-web" else "web")
+            context_path = folder / "UDI-CONTEXT.md"
+            command = [sys.executable, str(ROOT / "scripts" / "udi_design.py"), "design", cases[case_id]["brief"], "--project", project or cases[case_id]["title"], "--platform", resolved_platform, "--limit", str(max(1, min(context_limit, 20))), "--output", str(context_path)]
+            if no_profile:
+                command.append("--no-profile")
+            subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+            context_bytes = context_path.read_bytes()
+            context_text = context_bytes.decode("utf-8")
+            if "## Relevant private-book evidence" not in context_text or "- **" not in context_text:
+                raise RuntimeError("UDI context contains no retrieved private-book evidence; rebuild/check the local knowledge index")
+            card["udi_context_sha256"] = hashlib.sha256(context_bytes).hexdigest()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise RuntimeError(f"Could not prepare benchmark run/context: {exc}") from exc
     (folder / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
     brief = (
         f"# {cases[case_id]['title']}\n\n"
@@ -172,6 +211,7 @@ def create_run(case_id: str, model: str, udi_assisted: bool, trial: int) -> Path
         + "".join(f"- [ ] {item}\n" for item in cases[case_id]["required_deliverables"])
         + "\n## Acceptance tests\n"
         + "".join(f"- [ ] {item}\n" for item in cases[case_id]["acceptance_tests"])
+        + ("\n## UDI context\n\nFor this UDI-assisted run, attach `UDI-CONTEXT.md` together with this brief. Do not attach it for baseline runs.\n" if udi_assisted else "")
         + "\n## Standard AI instruction\n\nSee [benchmark protocol](../PROTOCOL.md).\n"
     )
     (folder / "BRIEF.md").write_text(brief, encoding="utf-8")
@@ -205,6 +245,13 @@ def compare_runs(paths: list[Path]) -> None:
         raise ValueError("Paired runs must use the same model name/version")
     if rows[0][3] != rows[1][3]:
         raise ValueError("Paired runs must use the same trial number")
+    cards = []
+    for path in paths:
+        card_path = path / "scorecard.json" if path.is_dir() else path
+        cards.append(json.loads(card_path.read_text(encoding="utf-8")))
+    for field in ("tool", "model_version", "udi_revision", "environment", "project_commit"):
+        if cards[0].get(field) != cards[1].get(field):
+            raise ValueError(f"Paired runs must use identical {field} metadata")
     if {rows[0][2], rows[1][2]} != {False, True}:
         raise ValueError("Pair must contain exactly one baseline and one UDI-assisted run")
     print("| Condition | Score | Status |")
@@ -250,6 +297,9 @@ def aggregate_runs(baseline_paths: list[Path], udi_paths: list[Path]) -> dict[st
         raise ValueError("All aggregate runs must use the same benchmark case")
     if len(models) != 1 or not next(iter(models)):
         raise ValueError("All aggregate runs must use the same model name/version")
+    metadata = {(card.get("tool"), card.get("model_version"), card.get("udi_revision"), json.dumps(card.get("environment"), sort_keys=True), card.get("project_commit")) for card in all_cards}
+    if len(metadata) != 1:
+        raise ValueError("All aggregate runs must use identical tool, version, UDI revision, environment and project commit metadata")
 
     trials = sorted(baseline)
     baseline_scores = [baseline[t][1]["score_out_of_100"] for t in trials]
@@ -282,6 +332,10 @@ def main() -> int:
     group.add_argument("--udi", action="store_true")
     group.add_argument("--baseline", action="store_true")
     new.add_argument("--trial", type=int, default=1, help="Repeat number for this case/model/condition (default: 1)")
+    new.add_argument("--platform", default="", help="Override inferred platform for UDI context generation")
+    new.add_argument("--project", default="", help="Project/repository name included in UDI context")
+    new.add_argument("--no-profile", action="store_true", help="Exclude the local owner-preferences profile from UDI context")
+    new.add_argument("--context-limit", type=int, default=12, help="Maximum private-book excerpts in UDI context (1-20)")
     score = sub.add_parser("score", help="Validate and score a completed scorecard")
     score.add_argument("path", type=Path)
     compare = sub.add_parser("compare", help="Compare scored runs from the same case")
@@ -292,14 +346,14 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "new":
-            create_run(args.case, args.model, args.udi, args.trial)
+            create_run(args.case, args.model, args.udi, args.trial, args.platform, args.project, args.no_profile, args.context_limit)
         elif args.command == "score":
             score_run(args.path)
         elif args.command == "compare":
             compare_runs(args.paths)
         else:
             aggregate_runs(args.baseline, args.udi)
-    except (ValueError, FileExistsError, OSError, json.JSONDecodeError) as exc:
+    except (ValueError, FileExistsError, OSError, RuntimeError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     return 0

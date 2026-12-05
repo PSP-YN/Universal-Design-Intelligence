@@ -322,3 +322,7 @@ The design-context generator now also includes a gitignored owner-specific desig
 
 - Added paired multi-trial aggregation with strict matching of trial numbers, case, model/version and baseline/UDI condition; reports medians, ranges and paired-delta distribution.
 - Added aggregation tests for correct summaries and mismatched trial rejection.
+
+- UDI-assisted benchmark run creation now invokes the local context generator, stores the exact context pack beside the brief, records the UDI Git revision and SHA-256 fingerprint, and adds an attachment instruction. Baseline runs deliberately omit the pack; a missing local evidence index aborts assisted-run creation.
+- Added `--no-profile`, `--platform`, `--project` and `--context-limit` options for reproducible context generation and privacy control.
+- Scorecard validation now requires tool/model-version, UDI revision and OS/browser/viewport/time-budget metadata; paired and aggregated comparisons reject environment or revision mismatches.

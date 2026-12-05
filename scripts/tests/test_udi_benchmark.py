@@ -4,6 +4,9 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
+from types import SimpleNamespace
+from unittest.mock import patch
+import hashlib
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "udi_benchmark.py"
@@ -21,7 +24,49 @@ class BenchmarkTests(unittest.TestCase):
         for item in card["acceptance_tests"]:
             item.update(result="pass", evidence="Verified in test fixture")
         card["udi_assisted"] = False
+        card["tool"] = "ChatGPT"
+        card["model_version"] = "GPT-6"
+        card["udi_revision"] = "test-revision"
+        card["environment"] = {"os": "Linux", "browser": "Chromium", "viewport": "1440x900", "time_budget_minutes": 60}
         return card
+
+    def test_udi_run_generates_and_fingerprints_context_pack(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp) / "runs"
+            runs.mkdir()
+            context_text = "# UDI Design Context\n\n## Relevant private-book evidence\n- **Book — locator 2:** Evidence excerpt\n"
+            def fake_run(command, **kwargs):
+                if command[1] == "rev-parse":
+                    return SimpleNamespace(stdout="abc123\n")
+                output_index = command.index("--output") + 1
+                Path(command[output_index]).write_text(context_text, encoding="utf-8")
+                return SimpleNamespace(stdout="")
+            with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run):
+                folder = udi.create_run("saas-dashboard", "Test Model", True, 1, no_profile=True)
+            card = json.loads((folder / "scorecard.json").read_text())
+            self.assertEqual(card["udi_revision"], "abc123")
+            self.assertEqual(card["udi_context_sha256"], hashlib.sha256(context_text.encode()).hexdigest())
+            self.assertTrue((folder / "UDI-CONTEXT.md").exists())
+            self.assertIn("attach `UDI-CONTEXT.md`", (folder / "BRIEF.md").read_text())
+
+    def test_baseline_run_does_not_generate_udi_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp) / "runs"
+            runs.mkdir()
+            def fake_run(command, **kwargs):
+                return SimpleNamespace(stdout="abc123\n")
+            with patch.object(udi, "RUNS", runs), patch.object(udi.subprocess, "run", side_effect=fake_run) as mocked:
+                folder = udi.create_run("saas-dashboard", "Test Model", False, 1)
+            self.assertFalse((folder / "UDI-CONTEXT.md").exists())
+            self.assertEqual(mocked.call_count, 1)
+            card = json.loads((folder / "scorecard.json").read_text())
+            self.assertEqual(card["udi_context_sha256"], "")
+
+    def test_udi_assisted_score_requires_context_fingerprint(self):
+        card = self.complete_card()
+        card["udi_assisted"] = True
+        with self.assertRaisesRegex(ValueError, "SHA-256 context fingerprint"):
+            udi.calculate(card)
 
     def test_scorecard_records_trial_number(self):
         case = udi.load_cases()["cases"][0]
@@ -92,6 +137,8 @@ class BenchmarkTests(unittest.TestCase):
                 folder.mkdir()
                 card = self.complete_card()
                 card["udi_assisted"] = assisted
+                if assisted:
+                    card["udi_context_sha256"] = "a" * 64
                 card["result"] = {"score_out_of_100": 99, "status": "STRONG_IN_SCOPE"}
                 for item in card["scores"].values():
                     item["score"] = 2 if assisted else 1
@@ -113,6 +160,8 @@ class BenchmarkTests(unittest.TestCase):
                     card = self.complete_card()
                     card["trial"] = trial
                     card["udi_assisted"] = assisted
+                    if assisted:
+                        card["udi_context_sha256"] = "a" * 64
                     for item in card["scores"].values():
                         item["score"] = score
                     (folder / "scorecard.json").write_text(json.dumps(card))
@@ -133,10 +182,28 @@ class BenchmarkTests(unittest.TestCase):
                 card = self.complete_card()
                 card["trial"] = trial
                 card["udi_assisted"] = assisted
+                if assisted:
+                    card["udi_context_sha256"] = "a" * 64
                 (folder / "scorecard.json").write_text(json.dumps(card))
                 collection.append(folder)
             with self.assertRaisesRegex(ValueError, "same trial numbers"):
                 udi.aggregate_runs(baseline_paths, udi_paths)
+
+    def test_compare_rejects_environment_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for index, assisted in enumerate((False, True)):
+                folder = Path(tmp) / str(index)
+                folder.mkdir()
+                card = self.complete_card()
+                card["udi_assisted"] = assisted
+                if assisted:
+                    card["udi_context_sha256"] = "a" * 64
+                    card["environment"]["viewport"] = "390x844"
+                (folder / "scorecard.json").write_text(json.dumps(card))
+                paths.append(folder)
+            with self.assertRaisesRegex(ValueError, "identical environment"):
+                udi.compare_runs(paths)
 
     def test_compare_rejects_different_trials(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -146,6 +213,8 @@ class BenchmarkTests(unittest.TestCase):
                 folder.mkdir()
                 card = self.complete_card()
                 card["udi_assisted"] = assisted
+                if assisted:
+                    card["udi_context_sha256"] = "a" * 64
                 card["trial"] = index + 1
                 (folder / "scorecard.json").write_text(json.dumps(card))
                 paths.append(folder)

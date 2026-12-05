@@ -14,9 +14,12 @@ Compare AI-assisted design and implementation workflows on reproducible tasks. T
 ```bash
 python3 scripts/udi_benchmark.py new --case saas-dashboard --model "Model name/version" --baseline --trial 1
 python3 scripts/udi_benchmark.py new --case saas-dashboard --model "Model name/version" --udi --trial 1
+
+# Optional privacy/target overrides:
+python3 scripts/udi_benchmark.py new --case saas-dashboard --model "Model name/version" --udi --no-profile --platform web --project "My benchmark workspace"
 ```
 
-Use `--trial 2`, `--trial 3`, etc. for independent repetitions; each trial receives a distinct run directory. Run each generated `BRIEF.md` independently under equivalent conditions. Fill the corresponding `scorecard.json` with scores from 0–4, evidence for every scored dimension, N/A reasons where applicable, acceptance-test outcomes, environment and blockers.
+Use `--trial 2`, `--trial 3`, etc. for independent repetitions; each trial receives a distinct run directory. Run each generated `BRIEF.md` independently under equivalent conditions. UDI-assisted runs automatically generate `UDI-CONTEXT.md` from the local corpus and record its SHA-256 fingerprint plus the UDI Git revision; attach that file only for UDI-assisted trials. Baseline runs deliberately do not generate or include the context pack. Use `--no-profile` to exclude local owner preferences. Fill the corresponding `scorecard.json` with tool/model version, OS/browser/viewport/time budget, scores from 0–4, evidence for every scored dimension, N/A reasons where applicable, acceptance-test outcomes, environment and blockers.
 
 ```bash
 python3 scripts/udi_benchmark.py score benchmarks/runs/<run-id>
@@ -28,4 +31,4 @@ python3 scripts/udi_benchmark.py aggregate \
   --udi benchmarks/runs/<udi-1> benchmarks/runs/<udi-2> benchmarks/runs/<udi-3>
 ```
 
-The scoring tool rejects missing evidence, invalid scores, unexplained N/A dimensions and acceptance tests left `not-run`. Every acceptance test needs a pass/fail/not-applicable result and evidence; N/A also needs a reason. Comparison requires exactly one baseline and one UDI-assisted run with the same case, model/version and trial number. It recalculates both scores from the scorecards rather than trusting stored results, then reports the paired difference. A critical blocker overrides the score. The `aggregate` command requires matching trial numbers, the same case and model/version; it reports median scores, ranges and paired-delta median/range. Aggregate repeated paired trials separately and report sample size and conditions; do not generalize from one pair.
+The scoring tool rejects missing evidence, invalid scores, unexplained N/A dimensions, missing UDI context fingerprints and acceptance tests left `not-run`. Every acceptance test needs a pass/fail/not-applicable result and evidence; N/A also needs a reason. Comparison requires exactly one baseline and one UDI-assisted run with the same case, model/version, tool, UDI revision, project commit and environment metadata, plus the same trial number. It recalculates both scores from the scorecards rather than trusting stored results, then reports the paired difference. A critical blocker overrides the score. The `aggregate` command requires matching trial numbers, the same case and model/version; it reports median scores, ranges and paired-delta median/range. Aggregate repeated paired trials separately and report sample size and conditions; do not generalize from one pair.
