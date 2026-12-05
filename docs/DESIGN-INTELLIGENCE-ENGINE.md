@@ -115,7 +115,7 @@ Review in this order:
 
 ## Evidence and source discipline
 
-Use `python3 scripts/udi_design.py research "topic"` to retrieve relevant local book passages. The tool returns short excerpts with source names and locators; use them as research leads, not unquestionable truth. Cite book/source and locator in design notes. Verify technical standards and fast-changing practices against current official sources. Distinguish STANDARD, OFFICIAL GUIDANCE, RESEARCH, PRACTICE, HYPOTHESIS and PROJECT DECISION. Do not claim all books have been read cover-to-cover: extraction/indexing is complete for the current 24-book corpus, while complete chapter-level synthesis and edition verification remain ongoing.
+Use `python3 scripts/udi_design.py research "topic"` to retrieve relevant local book passages. The tool returns short excerpts with source names and locators plus up to three task-relevant, bounded synthesis notes from `research/notes/`; use them as research leads, not unquestionable truth, and open the full note when deeper coverage is required. Cite book/source and locator in design notes. Verify technical standards and fast-changing practices against current official sources. Distinguish STANDARD, OFFICIAL GUIDANCE, RESEARCH, PRACTICE, HYPOTHESIS and PROJECT DECISION. Do not claim all books have been read cover-to-cover: extraction/indexing is complete for the current 24-book corpus, while complete chapter-level synthesis and edition verification remain ongoing.
 
 ## Owner-specific design profile
 

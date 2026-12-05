@@ -35,6 +35,20 @@ TRIGGERS = {
     "engineering": ("typescript", "haskell", "type system", "type-level", "types", "generics", "component api", "component library", "design tokens", "react component"),
 }
 
+RESEARCH_NOTE_FILES = {
+    "interaction": "INTERACTION-CHAPTER-NOTES.md",
+    "visual": "REFRACTORING-UI-CHAPTER-NOTES.md",
+    "accessibility": "ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md",
+    "frontend": "ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md",
+    "content": "RESEARCH-AND-CONTENT-CHAPTER-NOTES.md",
+    "research": "PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md",
+    "journey": "RESEARCH-AND-CONTENT-CHAPTER-NOTES.md",
+}
+CURRENT_ACCESSIBILITY_NOTE = "RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md"
+CURRENT_FRONTEND_NOTE = "CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md"
+NOTE_CHAR_BUDGET = 20000
+NOTE_FILE_LIMIT = 3
+
 PREFERRED_SOURCES = {
     "research": ["Observing_the_user_experience", "The_Mom_Test", "Lean_UX", "Mapping Experiences", "About_Face"],
     "interaction": ["The_Design_of_Everyday_Things", "About_Face", "Designing_User_Interfaces", "Dont_Make_Me_Think"],
@@ -59,7 +73,7 @@ BASE = """You are operating with the user's personal Universal Design Intelligen
 
 NON-NEGOTIABLES
 - Read the supplied project files and inspect the current implementation before changing anything.
-- Apply relevant original operational rules from `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`; retrieve the cited local passages for the actual task and preserve source locators.
+- Apply relevant original operational rules from `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` and the task-specific source-synthesis notes included below; retrieve cited local passages for the actual task and preserve source locators.
 - Use the book-to-domain map and EPUB section index to select the right evidence. Do not dump all 24 books into context or let an unrelated specialist book steer visual design.
 - Use the private corpus by domain: research, interaction, visual craft, accessibility, content, behavior, journeys, CSS/React, performance and system correctness. Do not force irrelevant engineering or architecture books into visual design decisions.
 - Start from the real user, context, task and constraints. Never invent user research, analytics, personas, testimonials or product facts.
@@ -149,6 +163,60 @@ def retrieve_for_topics(task: str, limit: int, topics: list[str]) -> list[tuple[
         con.close()
     return output[:limit]
 
+def select_research_notes(task: str, topics: list[str], mode: str = "design",
+                          max_chars: int = NOTE_CHAR_BUDGET) -> list[tuple[str, str]]:
+    """Select a small, task-relevant set of committed synthesis notes for AI context."""
+    text = task.lower()
+    explicit = {
+        topic for topic, terms in {
+            "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "onboarding"),
+            "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand"),
+            "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "focus", "target size"),
+            "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state"),
+            "research": ("research", "interview", "observe", "usability", "discovery", "customer"),
+            "frontend": ("react", "next.js", "nextjs", "css", "frontend", "front-end", "performance", "web vitals"),
+            "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard"),
+        }.items()
+        if any(term in text for term in terms)
+    }
+    ordered_topics = [topic for topic in topics if topic in explicit]
+    ordered_topics += [topic for topic in ("interaction", "visual", "accessibility", "content", "frontend", "research", "journey") if topic in topics and topic not in ordered_topics]
+    if mode == "research" and not explicit:
+        ordered_topics = topics[:]
+    candidates: list[str] = []
+    for topic in ordered_topics:
+        if topic == "accessibility" and any(term in text for term in ("wcag", "focus not obscured", "target size", "keyboard accessibility")):
+            name = CURRENT_ACCESSIBILITY_NOTE
+        elif topic == "frontend" and any(term in text for term in ("react", "next.js", "nextjs", "web vitals", "performance")):
+            name = CURRENT_FRONTEND_NOTE
+        elif topic == "visual" and any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):
+            name = "TYPE-AND-GRID-DETAIL-NOTES.md"
+        else:
+            name = RESEARCH_NOTE_FILES.get(topic)
+        if name and name not in candidates:
+            candidates.append(name)
+    if not candidates and mode != "research":
+        candidates = [RESEARCH_NOTE_FILES["interaction"], RESEARCH_NOTE_FILES["visual"], RESEARCH_NOTE_FILES["accessibility"]]
+    notes_dir = ROOT / "research" / "notes"
+    selected: list[tuple[str, str]] = []
+    remaining = max(0, max_chars)
+    for name in candidates:
+        if len(selected) >= NOTE_FILE_LIMIT or remaining < 700:
+            break
+        path = notes_dir / name
+        if not path.is_file():
+            continue
+        content = path.read_text(encoding="utf-8").strip()
+        if len(content) > remaining:
+            # Preserve complete Markdown lines and keep the disclosure inside the budget.
+            marker = "\n\n[Note truncated to fit the context budget; consult the full repository note for complete coverage.]"
+            available = max(0, remaining - len(marker))
+            content = content[:available].rsplit("\n", 1)[0].rstrip() + marker
+        if content:
+            selected.append((name, content))
+            remaining -= len(content)
+    return selected
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=[*MODES, "research"])
@@ -177,6 +245,13 @@ def main() -> int:
         lines += ["## Owner's local design preferences", OWNER_PROFILE.read_text(encoding="utf-8").strip(), ""]
     if args.mode != "research":
         lines += [BASE, "", "## Canonical local instructions", "Read `AGENTS.md`, `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`, `docs/UDI-OPERATING-MODEL.md`, `docs/QUALITY-GATES.md` and `docs/playbooks/PRODUCT-UI-UX.md` before substantial product UI work.", ""]
+    note_topics = selected_topics(args.task, args.mode)
+    research_notes = select_research_notes(args.task, note_topics, args.mode)
+    if research_notes:
+        lines += ["## Relevant source-synthesis notes", "",
+                  "These are selected summaries from the repository's research notes, not full-book reproductions. Follow their source/locator caveats and verify technical requirements against current official documentation.", ""]
+        for note_name, note_content in research_notes:
+            lines += [f"### {note_name}", "", note_content, ""]
     lines += ["## Relevant private-book evidence", ""]
     if passages:
         for source, locator, excerpt in passages:

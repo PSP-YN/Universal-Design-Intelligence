@@ -11,7 +11,7 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 
 1. Read `AGENTS.md`.
 2. Read `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md` and `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`.
-3. For source-specific synthesis, consult the visual craft, research/content, accessibility/frontend and type/grid notes in `research/notes/`; preserve their locator and edition caveats.
+3. For source-specific synthesis, consult the visual craft, research/content, accessibility/frontend, interaction, type/grid, Refactoring UI and current-framework notes in `research/notes/`; preserve their locator and edition caveats. The context generator injects up to three relevant synthesis notes within a bounded character budget; open the full note when the task needs deeper coverage.
 4. For comparing AI outputs, use `benchmarks/PROTOCOL.md`, `benchmarks/cases.json` and `scripts/udi_benchmark.py`. Never claim a model wins without equivalent trials and human-reviewed evidence.
 5. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
 6. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.
@@ -20,7 +20,7 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 
 ## Use the user's book library
 
-Run `python3 ~/.config/udi/scripts/udi_design.py research "specific topic"` for targeted source retrieval. Search a specific title with `python3 ~/.config/udi/scripts/search_knowledge.py "keyboard focus" --source A_Web_for_Everyone`; use `--any` for broad OR search. PDF locators are extracted page indices; EPUB locators identify spine section titles/files. The generated `local/EPUB-SECTION-INDEX.md` lists available EPUB sections. For a task prompt use `python3 ~/.config/udi/scripts/udi_design.py design "task description"` (modes: `design`, `audit`, `implement`, `critique`, `research`). Include the returned short source excerpts and locators in the model context. The generator automatically includes the local owner profile unless `--no-profile` is supplied; review it before sharing the pack with a remote model. Never pretend a model has access to the corpus if the excerpts were not supplied. Do not dump whole books into prompts. Cross-check technical claims with current official standards/docs.
+Run `python3 ~/.config/udi/scripts/udi_design.py research "specific topic"` for targeted source retrieval. Search a specific title with `python3 ~/.config/udi/scripts/search_knowledge.py "keyboard focus" --source A_Web_for_Everyone`; use `--any` for broad OR search. PDF locators are extracted page indices; EPUB locators identify spine section titles/files. The generated `local/EPUB-SECTION-INDEX.md` lists available EPUB sections. For a task prompt use `python3 ~/.config/udi/scripts/udi_design.py design "task description"` (modes: `design`, `audit`, `implement`, `critique`, `research`). Include the returned short source excerpts and locators in the model context. The generator includes up to three task-relevant research synthesis notes plus short book excerpts, and automatically includes the local owner profile unless `--no-profile` is supplied; review it before sharing the pack with a remote model. Never pretend a model has access to the corpus if the excerpts were not supplied. Do not dump whole books into prompts. Cross-check technical claims with current official standards/docs.
 
 ## Design workflow
 

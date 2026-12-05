@@ -7,6 +7,7 @@ spec = importlib.util.spec_from_file_location("udi_design", SCRIPT)
 udi = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(udi)
 
+
 class UdiDesignTests(unittest.TestCase):
     def test_modes_are_complete(self):
         self.assertTrue({"design", "audit", "implement", "critique", "research"}.issubset(udi.MODES))
@@ -28,6 +29,44 @@ class UdiDesignTests(unittest.TestCase):
         visual_sources = [row[0] for row in udi.retrieve("typography hierarchy", 12)]
         self.assertFalse(any("Thinking_with_Types_Type_level" in source for source in visual_sources))
 
+    def test_design_context_selects_relevant_research_notes_within_budget(self):
+        topics = udi.selected_topics("design a SaaS dashboard", "design")
+        notes = udi.select_research_notes("design a SaaS dashboard", topics, "design")
+        names = [name for name, _ in notes]
+        self.assertIn("INTERACTION-CHAPTER-NOTES.md", names)
+        self.assertIn("REFRACTORING-UI-CHAPTER-NOTES.md", names)
+        self.assertLessEqual(len(notes), udi.NOTE_FILE_LIMIT)
+        self.assertLessEqual(sum(len(content) for _, content in notes), udi.NOTE_CHAR_BUDGET)
+
+    def test_typography_and_grid_tasks_select_type_grid_notes(self):
+        topics = udi.selected_topics("responsive typography and grid system", "design")
+        notes = udi.select_research_notes("responsive typography and grid system", topics, "design")
+        self.assertIn("TYPE-AND-GRID-DETAIL-NOTES.md", [name for name, _ in notes])
+
+    def test_research_note_budget_marks_truncated_content(self):
+        topics = udi.selected_topics("visual design", "design")
+        notes = udi.select_research_notes("visual design", topics, "design", max_chars=1400)
+        self.assertTrue(notes)
+        self.assertLessEqual(sum(len(content) for _, content in notes), 1400)
+        self.assertIn("truncated to fit the context budget", notes[0][1])
+
+    def test_explicit_accessibility_research_includes_wcag_addendum(self):
+        topics = udi.selected_topics("WCAG 2.2 keyboard focus and target size audit", "audit")
+        notes = udi.select_research_notes("WCAG 2.2 keyboard focus and target size audit", topics, "audit")
+        names = [name for name, _ in notes]
+        self.assertIn(udi.CURRENT_ACCESSIBILITY_NOTE, names)
+
+    def test_react_work_includes_current_framework_crosscheck(self):
+        topics = udi.selected_topics("React dashboard component architecture", "design")
+        notes = udi.select_research_notes("React dashboard component architecture", topics, "design")
+        names = [name for name, _ in notes]
+        self.assertIn(udi.CURRENT_FRONTEND_NOTE, names)
+
+    def test_focused_research_selects_domain_note(self):
+        topics = udi.selected_topics("journey mapping", "research")
+        notes = udi.select_research_notes("journey mapping", topics, "research")
+        self.assertEqual([name for name, _ in notes], ["RESEARCH-AND-CONTENT-CHAPTER-NOTES.md"])
+
     @unittest.skipUnless(udi.DB.exists(), "private local book index is not included in clean CI checkouts")
     def test_topic_retrieval_uses_domain_sources(self):
         cases = [
@@ -48,6 +87,7 @@ class UdiDesignTests(unittest.TestCase):
                     self.assertIn("Learning_React", sources[0])
                 if query.startswith("Haskell"):
                     self.assertIn("Thinking_with_Types", sources[0])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -377,3 +377,13 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Recorded React render purity, Effects as external-system synchronization, server/client component boundaries, metadata APIs, production CSS validation, accessible forms, server-action authorization and p75 field-metric thresholds.
 - Confirmed the starter uses the Next.js core-web-vitals ESLint config and direct ESLint CLI, consistent with Next.js 16 guidance.
 - Kept modern CSS feature compatibility as an open item pending CSSWG/MDN and real-browser verification.
+
+
+## 2026-12-06 — Research-note integration into AI context packs
+
+- Closed a context-delivery gap: task context packs now include up to three topic-selected, committed research synthesis notes within a 20,000-character budget, alongside relevant private-book excerpts.
+- Added task routing for interaction, visual craft, accessibility, content, research/journey and current React/Next.js/performance guidance.
+- WCAG-specific tasks select the WCAG 2.2 addendum; React/Next.js/performance tasks select the current framework standards cross-check.
+- Added an explicit truncation marker when a note exceeds the context budget; full source notes remain available in the repository.
+- Updated README, design-engine documentation and the UDI skill so other AI tools know these notes are injected and when to inspect the full source.
+- Added tests for note selection, topic routing, context budget, truncation disclosure and focused research behavior.
