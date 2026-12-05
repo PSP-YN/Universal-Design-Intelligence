@@ -16,7 +16,7 @@ Canonical root: `~/.config/udi` (symlink to the user's UDI repository). Treat th
 5. Read `docs/playbooks/PRODUCT-UI-UX.md` for software/product interface work.
 6. Read `docs/QUALITY-GATES.md` and the relevant discipline playbook.
 7. If present, read `local/OWNER-DESIGN-PREFERENCES.md`; it is gitignored and must remain local.
-6. Inspect the target project, current UI, stack, git state and tests before proposing changes.
+8. Inspect the target project, current UI, stack, git state and tests before proposing changes.
 
 ## Use the user's book library
 
