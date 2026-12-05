@@ -194,7 +194,8 @@
 - [x] Seven viewport widths (320, 360, 390, 768, 1024, 1280, 1440) checked for document/body horizontal overflow.
 - [x] Automated axe scans for dark high-contrast workspace settings and the open mobile navigation dialog.
 - [ ] Add baselines for light/dark/high-contrast component states and common form/table/dialog states.
-- [ ] Validate screenshot tolerances on GitHub-hosted Ubuntu and add Firefox/WebKit coverage.
+- [ ] Generate and commit the Ubuntu Chromium baseline artifact; validate strict same-runner comparisons in CI.
+- [ ] Add Firefox/WebKit coverage.
 - [ ] Manual visual review at 200%/400% zoom, touch and real-device testing.
 
 

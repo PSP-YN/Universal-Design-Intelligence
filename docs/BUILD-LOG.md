@@ -203,3 +203,8 @@ Playwright now accepts `PLAYWRIGHT_PORT` and uses an isolated `.next-playwright`
 ## 2026-12-05 — Normalize screenshot typography across Linux runners
 
 GitHub Actions revealed that the first visual baselines were generated with Fedora's system font fallback while the CI runner used Ubuntu's font fallback. This changed line wrapping and page height, causing three screenshot tests to fail despite 45 other browser tests passing. Standardized the design-token font stack on Noto Sans with Arial fallback and added `fonts-noto-core` to the Ubuntu CI setup. This preserves a neutral, broad-coverage sans-serif while making font selection explicit. Screenshot thresholds remain unchanged until the cross-runner result is measured.
+
+
+## 2026-12-05 — Platform-specific visual baselines
+
+Noto Sans pinning alone did not make Fedora and Ubuntu Chromium screenshots pixel-identical; line wrapping and page height still differed. Rather than loosening the 1.5% screenshot-diff threshold, Playwright now selects distinct `chromium-fedora` and `chromium-ubuntu` projects based on the CI environment. The workflow supports a manual `update_snapshots` input that regenerates Ubuntu snapshots and uploads them as an artifact for review and commit. Each environment keeps strict same-runner comparisons.
