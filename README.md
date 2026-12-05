@@ -16,7 +16,7 @@ The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has 
 3. Preview the design-system showcase by opening `showcase/index.html`.
 4. Use `packages/tokens/udi.css` and `packages/tokens/components.css` as a starting point, not a mandatory visual style.
 5. For the React adapter, run `cd packages/react && pnpm install && pnpm test`.
-6. For a Next.js product starter, see `templates/software-nextjs/README.md`; copy that folder into a new project, then run `pnpm install`.
+6. For the Next.js product starter, clone the full repository and follow `templates/software-nextjs/README.md`. The starter currently imports the local `@udi/react` package, so copying only the starter folder will break that workspace-relative dependency.
 7. Run static HTML hygiene: `python3 scripts/udi_audit.py showcase/index.html`.
 8. Run SEO hygiene: `python3 scripts/udi_seo_audit.py showcase/index.html`.
 9. Search book knowledge: `python3 scripts/search_knowledge.py "affordance"`.
