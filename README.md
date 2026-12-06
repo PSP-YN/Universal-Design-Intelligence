@@ -78,7 +78,7 @@ Local agent integrations are optional conveniences. The knowledge library remain
 
 UDI now has a knowledge-first charter, a topic index, a 24-source coverage map, a source register, an editorial standard and applied guides for end-to-end product/UI/UX, visual direction, interaction states, visual hierarchy, information architecture, forms, design review and video/reel production. The 24-book corpus and extracted text remain private local research inputs; public notes are original concise synthesis drafts, not exhaustive reproductions or proof that every source claim has been independently human-reviewed.
 
-Supporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-coverage, device, assistive-technology and real-user validation work.
+Supporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-page verification, human review and exact supplied-file provenance. Device, assistive-technology and participant testing apply only when evaluating optional software interfaces; they are not prerequisites for the knowledge library.
 
 ## Optional agent-assisted retrieval
 
