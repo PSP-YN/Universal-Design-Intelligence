@@ -49,3 +49,8 @@ This schema separates synthesis drafting from evidence acceptance. A note may be
 ```
 
 Report counts by state and locator type, not one binary completion number. Publish no private source excerpts or local paths.
+
+
+## Generated review manifest
+
+The generated 311-row manifest mirrors this schema, including the evidence_span field. Empty evidence spans and not_started states are intentional until a reviewer checks the underlying source. Run python3 scripts/build_research_review_manifest.py --check to confirm the manifest still matches the current synthesis headings.

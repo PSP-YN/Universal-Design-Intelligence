@@ -1,46 +1,53 @@
 # UDI Canonical Remaining-Work Register
 
-Scope: personal, knowledge-first design and creative library. This replaces duplicated roadmap checkbox counting. It excludes a mobile app, SaaS backend, authentication, JARVIS integration and public product launch.
+**Scope:** personal, knowledge-first design and creative library. This is the single authoritative backlog. It excludes a mobile app, SaaS backend, authentication, JARVIS integration and public product launch.
 
-## Core acceptance — owner/local corpus required
+Last reconciled: 2026-12-06.
+
+## Core acceptance — owner/private-corpus evidence required
 
 | ID | Work | Evidence required | Status |
 |---|---|---|---|
-| CORE-01 | Review 311 synthesis drafts against source text; record state/reviewer/date | Local source passages and metadata per entry | Blocked pending owner source review |
-| CORE-02 | Verify OCR-derived Norman headings and page mapping | Source page images and locator evidence | Blocked pending local source access |
-| CORE-03 | Inspect image-heavy Grid Systems and Making and Breaking the Grid examples used by notes | Figure/page review records | Blocked pending local source access |
-| CORE-04 | Verify physical-page candidates for A Web for Everyone and flagged PDFs | Page-image checks | Blocked pending local source access |
-| CORE-05 | Run owner acceptance tasks UDI-01..05 and record actual evidence | Completed OWNER-ACCEPTANCE-TEST.md | Not run by owner |
-| CORE-06 | Resolve exact supplied file revision/printing for Refactoring UI and The Mom Test, or retain explicit provenance exception | Local metadata/front matter and file checksum | Unresolved; external record is not file identity |
-| CORE-07 | Audit high-priority claims for attribution, locator precision, applicability, counterexamples, currentness, rights and criteria | Editorial review records | Not fully reviewed |
-| CORE-08 | Re-run corpus integrity audit locally and retain dated output | Private PDFs/EPUBs and SQLite | Owner-local validation required |
+| CORE-01 | Review all 311 synthesis drafts against original source passages | Per-entry source-text review, reviewer, date, confidence and exception in the review manifest | Open — all entries currently not_started |
+| CORE-02 | Verify OCR-derived Don Norman headings and page mapping | Source page-image comparison and corrected locator evidence | Open — local image review required |
+| CORE-03 | Inspect image-heavy examples in Grid Systems in Graphic Design and Making and Breaking the Grid | Figure/page review records linked to affected notes | Open — local image review required |
+| CORE-04 | Verify flagged physical-page candidates in PDFs, including A Web for Everyone | Physical-page checks and locator corrections | Open — local source review required |
+| CORE-05 | Complete owner acceptance tests UDI-01 through UDI-05 | Actual test results and owner sign-off in OWNER-ACCEPTANCE-TEST.md | Open — not run by owner |
+| CORE-06 | Resolve exact supplied-file revision/printing for Refactoring UI and The Mom Test, or retain an explicit provenance exception | Local file metadata/front matter, checksum and documented limitation | Open — external bibliographic identity does not prove local file identity |
+| CORE-07 | Editorially review high-priority claims | Attribution, locator precision, claim type, applicability, counterexamples, currentness, rights-safe paraphrase and acceptance criteria | Open — partial notes exist; full review not evidenced |
+| CORE-08 | Re-run the local corpus integrity audit after corpus changes | Dated audit_source_corpus.py output; latest audit on 2026-12-06 passed | Maintenance gate — latest run passed |
 
-## Repository work
+## Repository implementation — completed
 
-| ID | Work | Status |
-|---|---|---|
-| REPO-01 | Add seven dedicated creative-domain playbooks | Implemented in this change; CI pending |
-| REPO-02 | Define per-entry evidence review metadata | Implemented in this change; CI pending |
-| REPO-03 | Consolidate duplicated tasks into this register | Implemented in this change; CI pending |
-| REPO-04 | Add static source-register/synthesis link validator | scripts/audit_library_references.py; local execution and CI wiring still need confirmation | Implemented; execution pending
-| REPO-05 | Refresh official-source register with current checks | Pending |
+| ID | Work | Evidence | Status |
+|---|---|---|---|
+| REPO-01 | Add seven creative-domain playbooks and route matching tasks to them | Seven playbooks; seven routing regression tests and seven generated-context checks | Complete |
+| REPO-02 | Define per-entry evidence review metadata and generate the review manifest | RESEARCH-REVIEW-METADATA-SCHEMA.md; 311-row SYNTHESIS-REVIEW-MANIFEST.csv; manifest consistency check | Complete as tooling; source review itself remains CORE-01 |
+| REPO-03 | Consolidate duplicate roadmap checklists into this canonical register | IMPLEMENTATION-ROADMAP.md links here and no longer repeats a checkbox backlog | Complete |
+| REPO-04 | Validate repository-relative Markdown links and source-register references | audit_markdown_links.py; audit_library_references.py; both run in CI | Complete |
+| REPO-05 | Refresh official-source register | Targeted W3C/WCAG status review recorded 2026-12-06; broader volatile browser/framework/platform/privacy source review still requires a separate pass | Partially complete |
+| REPO-06 | CI-check review manifest coverage | build_research_review_manifest.py --check in CI | Complete |
+| REPO-07 | Perform repository cleanup and classify local generated data | REPOSITORY-CLEANUP-AUDIT-2026-12-06.md; safe caches removed, protected local data retained | Complete |
+| REPO-08 | Verify latest full quality workflow | GitHub Actions run 47638481373, all four jobs successful | Complete |
 
-| REPO-06 | Generate and CI-check a review row for every synthesis heading | scripts/build_research_review_manifest.py and SYNTHESIS-REVIEW-MANIFEST.csv | Implemented; 311 rows generated, review states remain not_started |
+## Optional tracks — deferred until justified by a concrete project
 
-## Optional tracks
-- Screen-reader, keyboard, zoom/reflow and device checks for optional UI components.
-- Figma live-file/Variables/Tokens Studio round-trip.
-- Paired baseline/UDI trials with at least two real AI tools and human-reviewed scorecards.
-- Deployment, domain, indexing, structured data and analytics for a public showcase.
-- Virtualized tables and additional integrations only after real requirements and profiling.
-- Package publication only with release ownership and support policy.
+- Manual screen-reader, keyboard, zoom/reflow, touch and physical-device checks for optional interface components/starters.
+- Moderated or unmoderated user testing with a defined audience, tasks, consent and evidence.
+- Figma live-file Variables/Tokens Studio round-trip.
+- Paired baseline/UDI trials in at least two real AI tools, with identical conditions and human-reviewed scorecards.
+- Public showcase deployment, custom domain, indexing, structured data and analytics.
+- Virtualized tables, backend/authentication/provider examples and package publication.
+- Additional component patterns or creative playbooks driven by real project needs.
 
 ## Explicitly out of scope
+
 - Building a phone app or requiring phone validation.
-- Backend/authentication/SaaS architecture.
+- Backend/authentication/SaaS architecture as a default.
 - JARVIS integration.
-- Publishing private books, extracted text or SQLite corpus.
-- Guarantees of good design, conversion, virality or accessibility.
+- Publishing private books, extracted text, SQLite corpus or owner-only preferences.
+- Guarantees of good design, conversion, virality, accessibility conformance or AI benchmark superiority.
 
 ## Exit criteria
-Core baseline is complete only when CORE-01..08 have evidence-based dispositions. A blocked item may close only with documented reason, scope limitation and accepted residual risk—not by changing it to passed.
+
+The research library baseline is accepted only when CORE-01 through CORE-07 have evidence-based dispositions and CORE-08 remains a passing maintenance check. A blocked item may close only with a documented reason, scope limitation and accepted residual risk—not by changing its status to passed without evidence.

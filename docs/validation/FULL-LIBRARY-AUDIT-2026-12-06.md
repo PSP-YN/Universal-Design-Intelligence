@@ -149,3 +149,20 @@ The detailed status and evidence requirements are maintained in docs/validation/
 - Generated research/ledger/SYNTHESIS-REVIEW-MANIFEST.csv with 311 stable rows across all 24 synthesis files. Each row records the heading, source, synthesis path, locator fields, text/figure/claim review states, reviewer, date, confidence, exceptions and follow-up. All review states intentionally remain not_started.
 - Added the manifest consistency check and source-register link audit to the GitHub Actions quality job so stale manifest coverage and broken source-register references fail CI.
 - The manifest is metadata-only; it contains no extracted book text or private local paths.
+
+
+## Current verification and cleanup addendum — 2026-12-06
+
+This addendum supersedes older verification counts and workflow status recorded earlier in this report.
+
+- The private corpus audit was rerun locally: 24 sources, 2,445,549 words, 11,288 passages, 264 chapter locators, zero missing sources, zero sources without a TOC and SQLite integrity OK.
+- Python base suite: 76 passed; 6 MCP-specific tests are skipped when the optional SDK is absent from the base interpreter. The separate isolated MCP environment passed all 6 MCP tests.
+- React package build/typecheck passed; SSR smoke passed 42 assertions, QueryClient passed 20, URL table state passed 17 and form-hook SSR passed 3.
+- Next.js typecheck and ESLint passed locally; Remotion typecheck passed locally.
+- Design-token contrast audit passed all 28 pairs; Figma token exports are current.
+- Repository Markdown audit now checks 188 local links and heading anchors across 145 Markdown files with zero errors.
+- The latest completed GitHub Actions run at the time of this addendum, [47638481373](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47638481373), passed all four jobs. A subsequent change adds the repository-wide Markdown link checker to CI; its own run must be checked after push.
+- The roadmap was reduced from 392 lines and 46 duplicated unchecked boxes to a 72-line scope/status document. The canonical remaining-work register is the only active backlog.
+- The repository cleanup audit records protected local assets, intentional duplicates and safe cleanup boundaries at docs/validation/REPOSITORY-CLEANUP-AUDIT-2026-12-06.md.
+
+The 311 review manifest now includes the evidence_span field defined by the review schema. All 311 source-text, figure and claim states remain not_started until actual review is recorded. The source review and owner acceptance gates remain open.

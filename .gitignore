@@ -42,3 +42,15 @@ benchmarks/runs/
 
 # Optional isolated environment for the local MCP adapter
 .venv-udi-mcp/
+
+# Python test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+*.py[cod]
+
+# Local virtual environments and generic tool caches
+.venv/
+.cache/

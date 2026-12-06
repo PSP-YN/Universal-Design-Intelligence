@@ -103,6 +103,7 @@ def build_rows() -> list[dict[str, str]]:
                 "section_heading": heading,
                 "locator_type": "unknown",
                 "locator": "",
+                "evidence_span": "",
                 "source_text_review": "not_started",
                 "figure_review": "not_started",
                 "claim_review": "not_started",
@@ -118,7 +119,7 @@ def build_rows() -> list[dict[str, str]]:
         raise ValueError(f"Expected 311 entries across 24 sources, found {len(rows)}")
     return rows
 
-FIELDS = ["entry_id", "source_id", "synthesis_path", "section_heading", "locator_type", "locator", "source_text_review", "figure_review", "claim_review", "reviewer", "reviewed_on", "confidence", "exceptions", "follow_up"]
+FIELDS = ["entry_id", "source_id", "synthesis_path", "section_heading", "locator_type", "locator", "evidence_span", "source_text_review", "figure_review", "claim_review", "reviewer", "reviewed_on", "confidence", "exceptions", "follow_up"]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -142,7 +143,7 @@ def main() -> int:
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Wrote {OUT.relative_to(ROOT)} with {len(rows)} entries across {len(SOURCES)} source works")
