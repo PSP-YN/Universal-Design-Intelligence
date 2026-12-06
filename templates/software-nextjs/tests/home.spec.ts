@@ -598,7 +598,7 @@ test("multi-select has no automatically detectable WCAG A/AA violations", async 
 
 test("hackathon template explains problem, solution, demo, build, impact and team", async ({ page }) => {
   await page.goto("/templates/hackathon");
-  await expect(page).toHaveTitle(/Hackathon project landing page template/);
+  await expect(page).toHaveTitle(/Hackathon project page template/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Make the problem");
   for (const section of ["problem", "solution", "demo", "build", "impact", "team"]) await expect(page.locator(`#${section}`)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Project sections" })).toBeVisible();
