@@ -344,6 +344,7 @@
 - [x] Establish a library-first scope charter and explicit non-application boundary.
 - [x] Add a navigable knowledge index linked to existing source synthesis, standards and practical guidance.
 - [x] Add a reusable evidence-aware knowledge-entry template.
+- [x] Add an applied interaction-state and recovery reference covering pending, success, empty, no-results, offline, error, form recovery, destructive actions and validation scenarios.
 - [x] Add an editorial quality standard for source hierarchy, claim classification, research synthesis, examples and validation.
 - [ ] Expand the 24-book corpus with genuinely chapter-level notes, exact locators and cross-source comparison; selected synthesis is not exhaustive coverage.
 - [ ] Audit every existing note for source attribution, claim type, stale technical guidance, unsupported generalizations and practical validation criteria.
