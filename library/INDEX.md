@@ -103,6 +103,7 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 
 ## Research quality and completion tracking
 - [Research review metadata schema](../docs/validation/RESEARCH-REVIEW-METADATA-SCHEMA.md)
+- [311-entry synthesis review manifest](../research/ledger/SYNTHESIS-REVIEW-MANIFEST.csv) — review-state tracker; all entries start unverified.
 - [Canonical remaining-work register](../docs/validation/REMAINING-WORK-REGISTER.md)
 - [Owner acceptance test](../docs/validation/OWNER-ACCEPTANCE-TEST.md)
 - [Full library audit](../docs/validation/FULL-LIBRARY-AUDIT-2026-12-06.md)

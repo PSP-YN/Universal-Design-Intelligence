@@ -25,6 +25,8 @@ Scope: personal, knowledge-first design and creative library. This replaces dupl
 | REPO-04 | Add static source-register/synthesis link validator | scripts/audit_library_references.py; local execution and CI wiring still need confirmation | Implemented; execution pending
 | REPO-05 | Refresh official-source register with current checks | Pending |
 
+| REPO-06 | Generate and CI-check a review row for every synthesis heading | scripts/build_research_review_manifest.py and SYNTHESIS-REVIEW-MANIFEST.csv | Implemented; 311 rows generated, review states remain not_started |
+
 ## Optional tracks
 - Screen-reader, keyboard, zoom/reflow and device checks for optional UI components.
 - Figma live-file/Variables/Tokens Studio round-trip.

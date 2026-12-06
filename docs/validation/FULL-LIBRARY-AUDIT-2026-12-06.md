@@ -142,3 +142,10 @@ The remaining work is not safely or honestly automatable from the public reposit
 6. The private corpus integrity audit must be rerun in the owner's local environment; private books and extracted text must not be uploaded to public CI.
 
 The detailed status and evidence requirements are maintained in docs/validation/REMAINING-WORK-REGISTER.md. The repository is broader and better governed after this follow-up, but the overall library must not be labelled fully human-verified or production-complete until those gates have evidence.
+
+
+### Additional review-tracking implementation
+
+- Generated research/ledger/SYNTHESIS-REVIEW-MANIFEST.csv with 311 stable rows across all 24 synthesis files. Each row records the heading, source, synthesis path, locator fields, text/figure/claim review states, reviewer, date, confidence, exceptions and follow-up. All review states intentionally remain not_started.
+- Added the manifest consistency check and source-register link audit to the GitHub Actions quality job so stale manifest coverage and broken source-register references fail CI.
+- The manifest is metadata-only; it contains no extracted book text or private local paths.
