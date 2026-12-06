@@ -252,3 +252,7 @@ Current manifest locator coverage is 303/311 (97.4%): 148 PDF physical-page, 80 
 ### Source-passage review pilot — 2026-12-06
 
 A first bounded source-text check was completed for the *Refactoring UI* entry “Start from the problem and the content”. The supplied PDF text layer was inspected at physical pages 8–9 and 67. The feature-first flight-search example is present; the narrow-canvas recommendation is contextual guidance in the section “You don’t have to fill the whole screen”, not a universal fixed-width requirement. The manifest now records `source_text_review=text_checked` with those page references. Figure review and claim acceptance remain open; reviewer and review date remain blank. This is not a verified entry because human editorial acceptance and edition provenance are still outstanding.
+
+### Source-passage review batch 2 — 2026-12-06
+
+The *Refactoring UI* entry “Visual hierarchy and emphasis” was checked against supplied PDF physical pages 30–31, 39, 42 and 66. Text extraction and rendered page images were inspected. The page images corroborate the hierarchy before/after example, de-emphasized navigation example, concise value-label examples, and section-width examples. The synthesis wording for page 66 was narrowed: it concerns width restraint within sections, rather than a general claim that all hierarchy/restraint rules apply at section level. Manifest states: `source_text_review=text_checked`, `figure_review=visually_checked`; `claim_review` remains `not_started`. No reviewer acceptance or edition-level provenance is implied.

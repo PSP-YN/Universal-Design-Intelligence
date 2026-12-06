@@ -21,7 +21,7 @@ Review status: targeted retrieval from the supplied PDF, not an exhaustive revie
 - PDF locator 30: visual hierarchy is described as the relative perceived importance of interface elements.
 - PDF locator 39, “Emphasize by de-emphasizing”: reducing competing emphasis can make the primary element more apparent.
 - PDF locator 42: information can be presented in a more directly scannable form rather than relying on verbose labels.
-- PDF locator 66: hierarchy and restraint apply within individual sections, not only to the whole page.
+- PDF locator 66: width restraint also applies within individual sections; a full-width navigation bar does not imply every section must be full-width.
 
 **Application**
 - Establish a clear primary action and one dominant information priority per view or section.
