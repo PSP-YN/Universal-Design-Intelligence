@@ -173,8 +173,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Grid_systems_in_graphic_design_a_vis_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 69,578; extracted text: `research/extracted/Grid_systems_in_graphic_design_a_vis_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/GRID-SYSTEMS-IN-GRAPHIC-DESIGN-CHAPTER-SYNTHESIS.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
+- Coverage state: **11 major-section syntheses drafted from the supplied 1981 scan and bilingual TOC; visual example verification remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - The book; Grid and design philosophy; The typographic grid; Purpose of the grid — TOC section headings; page numbers not legible in supplied scan
   - Sizes of paper; Typographic measuring system; Typeface alphabets; Width of column; Leading; Margin proportions; Page numbers; Body and display faces — TOC section headings; page numbers not legible in supplied scan
@@ -258,8 +258,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.epub
 - Format: EPUB; extracted words: 63,043; extracted text: `research/extracted/Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/MAKING-AND-BREAKING-THE-GRID-CHAPTER-SYNTHESIS.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
+- Coverage state: **17 major-section syntheses drafted from the supplied third-edition EPUB TOC and text; image-example review remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Cover — EPUB section xhtml/01_Cover.xhtml
 

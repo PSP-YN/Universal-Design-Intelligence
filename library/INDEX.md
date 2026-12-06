@@ -97,3 +97,5 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [The Elements of Typographic Style — chapter synthesis](../research/notes/ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md)
 - [HTML & CSS QuickStart Guide — chapter synthesis](../research/notes/HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md)
 - [Thinking with Types — chapter synthesis](../research/notes/THINKING-WITH-TYPES-CHAPTER-SYNTHESIS.md)
+- [Grid Systems in Graphic Design — major-section synthesis](../research/notes/GRID-SYSTEMS-IN-GRAPHIC-DESIGN-CHAPTER-SYNTHESIS.md)
+- [Making and Breaking the Grid — chapter synthesis](../research/notes/MAKING-AND-BREAKING-THE-GRID-CHAPTER-SYNTHESIS.md)
