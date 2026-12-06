@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **252**
+- Chapter/section locators detected: **250**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -51,7 +51,7 @@ python3 scripts/audit_source_corpus.py
 
 ### About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 250,306; extracted text: `research/extracted/About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/INTERACTION-CHAPTER-NOTES.md`
+- Existing synthesis: `research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
 - Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - CH 1 — A Design Process for Digital Products — TOC printed p. 3
@@ -78,32 +78,30 @@ python3 scripts/audit_source_corpus.py
 
 ### CSS_The_Definitive_Guide_Web_Layout_a_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 320,921; extracted text: `research/extracted/CSS_The_Definitive_Guide_Web_Layout_a_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`, `research/notes/CURRENT-CSS-STANDARDS-CROSSCHECK.md`
+- Existing synthesis: `research/notes/CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md`, `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`, `research/notes/CURRENT-CSS-STANDARDS-CROSSCHECK.md`
 - Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — CSS Fundamentals — candidate PDF physical page 15 (verify against page image)
-  - Chapter 2 — Selectors — candidate PDF physical page 43 (verify against page image)
-  - Chapter 3 — Pseudo-Class and -Element Selectors — candidate PDF physical page 89 (verify against page image)
-  - Chapter 4 — Specificity, Inheritance, and the Cascade — candidate PDF physical page 170 (verify against page image)
-  - Chapter 5 — Values and Units — candidate PDF physical page 199 (verify against page image)
-  - Chapter 6 — Basic Visual Formatting — candidate PDF physical page 270 (verify against page image)
-  - Chapter 16 — Box Sizing with Aspect Ratios — candidate PDF physical page 320 (verify against page image)
-  - Chapter 16 — The values we won’t really talk about are the Ruby-related values, which need their own book — candidate PDF physical page 352 (verify against page image)
-  - Chapter 7 — Padding, Borders, Outlines, and Margins — candidate PDF physical page 356 (verify against page image)
-  - Chapter 8 — Backgrounds — candidate PDF physical page 456 (verify against page image)
-  - Chapter 9 — Gradients — candidate PDF physical page 525 (verify against page image)
-  - Chapter 10 — Floating and Positioning — candidate PDF physical page 581 (verify against page image)
-  - Chapter 11 — Flexible Box Layout — candidate PDF physical page 653 (verify against page image)
-  - Chapter 12 — Grid Layout — candidate PDF physical page 771 (verify against page image)
-  - Chapter 13 — Table Layout in CSS — candidate PDF physical page 882 (verify against page image)
-  - Chapter 14 — Fonts — candidate PDF physical page 927 (verify against page image)
-  - Chapter 15 — Text Properties — candidate PDF physical page 1030 (verify against page image)
-  - Chapter 16 — Lists and Generated Content — candidate PDF physical page 1116 (verify against page image)
-  - Chapter 17 — Transforms — candidate PDF physical page 1188 (verify against page image)
-  - Chapter 18 — Transitions — candidate PDF physical page 1241 (verify against page image)
-  - Chapter 19 — Animation — candidate PDF physical page 1285 (verify against page image)
-  - Chapter 20 — Filters, Blending, Clipping, and — candidate PDF physical page 1352 (verify against page image)
-  - Chapter 21 — CSS At-Rules — candidate PDF physical page 1439 (verify against page image)
+  - Chapter 1 — CSS Fundamentals — PDF physical page 15; chapter heading verified in extracted text
+  - Chapter 2 — Selectors — PDF physical page 43; chapter heading verified in extracted text
+  - Chapter 3 — Pseudo-Class and -Element Selectors — PDF physical page 89; chapter heading verified in extracted text
+  - Chapter 4 — Specificity, Inheritance, and the Cascade — PDF physical page 170; chapter heading verified in extracted text
+  - Chapter 5 — Values and Units — PDF physical page 199; chapter heading verified in extracted text
+  - Chapter 6 — Basic Visual Formatting — PDF physical page 270; chapter heading verified in extracted text
+  - Chapter 7 — Padding, Borders, Outlines, and Margins — PDF physical page 356; chapter heading verified in extracted text
+  - Chapter 8 — Backgrounds — PDF physical page 456; chapter heading verified in extracted text
+  - Chapter 9 — Gradients — PDF physical page 525; chapter heading verified in extracted text
+  - Chapter 10 — Floating and Positioning — PDF physical page 581; chapter heading verified in extracted text
+  - Chapter 11 — Flexible Box Layout — PDF physical page 653; chapter heading verified in extracted text
+  - Chapter 12 — Grid Layout — PDF physical page 771; chapter heading verified in extracted text
+  - Chapter 13 — Table Layout in CSS — PDF physical page 882; chapter heading verified in extracted text
+  - Chapter 14 — Fonts — PDF physical page 927; chapter heading verified in extracted text
+  - Chapter 15 — Text Properties — PDF physical page 1030; chapter heading verified in extracted text
+  - Chapter 16 — Lists and Generated Content — PDF physical page 1116; chapter heading verified in extracted text
+  - Chapter 17 — Transforms — PDF physical page 1188; chapter heading verified in extracted text
+  - Chapter 18 — Transitions — PDF physical page 1241; chapter heading verified in extracted text
+  - Chapter 19 — Animation — PDF physical page 1285; chapter heading verified in extracted text
+  - Chapter 20 — Filters, Blending, Clipping, and Masking — PDF physical page 1352; chapter heading verified in extracted text
+  - Chapter 21 — CSS At-Rules — PDF physical page 1439; chapter heading verified in extracted text
 
 ### Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).epub
 - Format: EPUB; extracted words: 22,473; extracted text: `research/extracted/Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).txt`
@@ -135,39 +133,39 @@ python3 scripts/audit_source_corpus.py
 
 ### Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 63,161; extracted text: `research/extracted/Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md`
+- Existing synthesis: `research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md`, `research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md`
 - Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — Deﬁnition of the User Interface — candidate PDF physical page 24 (verify against page image)
-  - Chapter 2 — The Web and Graphic User Interfaces — candidate PDF physical page 41 (verify against page image)
-  - Chapter 3 — Explanation to Typography — candidate PDF physical page 91 (verify against page image)
-  - Chapter 4 — Visual Design Basics — candidate PDF physical page 125 (verify against page image)
-  - Chapter 5 — Thinking User Interaction — candidate PDF physical page 172 (verify against page image)
-  - Chapter 7 — Usability — candidate PDF physical page 284 (verify against page image)
-  - Chapter 8 — Interface Elements — candidate PDF physical page 305 (verify against page image)
-  - Chapter 9 — Foreword to E-Commerce — candidate PDF physical page 346 (verify against page image)
-  - Chapter 10 — Introduction to Figma — candidate PDF physical page 361 (verify against page image)
-  - Chapter 11 — Building a Shopping Cart — candidate PDF physical page 375 (verify against page image)
-  - Chapter 12 — Farewell and Future Considerations — candidate PDF physical page 461 (verify against page image)
+  - Chapter 1 — Definition of the User Interface — PDF physical page 24; chapter heading verified in extracted text
+  - Chapter 2 — The Web and Graphic User Interfaces — PDF physical page 41; chapter heading verified in extracted text
+  - Chapter 3 — Explanation to Typography — PDF physical page 91; chapter heading verified in extracted text
+  - Chapter 4 — Visual Design Basics — PDF physical page 125; chapter heading verified in extracted text
+  - Chapter 5 — Thinking User Interaction — PDF physical page 172; chapter heading verified in extracted text
+  - Chapter 7 — Usability — PDF physical page 284; chapter heading verified in extracted text
+  - Chapter 8 — Interface Elements — PDF physical page 305; chapter heading verified in extracted text
+  - Chapter 9 — Foreword to E-Commerce — PDF physical page 346; chapter heading verified in extracted text
+  - Chapter 10 — Introduction to Figma — PDF physical page 361; chapter heading verified in extracted text
+  - Chapter 11 — Building a Shopping Cart — PDF physical page 375; chapter heading verified in extracted text
+  - Chapter 12 — Farewell and Future Considerations — PDF physical page 461; chapter heading verified in extracted text
 
 ### Dont_Make_Me_Think,_Revisited_A_Commo_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 44,805; extracted text: `research/extracted/Dont_Make_Me_Think,_Revisited_A_Commo_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/INTERACTION-CHAPTER-NOTES.md`
+- Existing synthesis: `research/notes/DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
 - Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — Don’t make me think! — candidate PDF physical page 29 (verify against page image)
-  - Chapter 2 — How we really use the Web — candidate PDF physical page 38 (verify against page image)
-  - Chapter 3 — Billboard Design 101 — candidate PDF physical page 47 (verify against page image)
-  - Chapter 10 — In general, you’ll be fine if you just stick to one color for all text links or — candidate PDF physical page 61 (verify against page image)
-  - Chapter 4 — Animal, Vegetable, or Mineral? — candidate PDF physical page 68 (verify against page image)
-  - Chapter 5 — Omit words — candidate PDF physical page 75 (verify against page image)
-  - Chapter 6 — Street signs and Breadcrumbs — candidate PDF physical page 81 (verify against page image)
-  - Chapter 7 — The Big Bang Theory of Web Design — candidate PDF physical page 110 (verify against page image)
-  - Chapter 9 — Usability testing on 10 cents a day — candidate PDF physical page 135 (verify against page image)
-  - Chapter 10 — Mobile: It’s not just a city in Alabama — candidate PDF physical page 168 (verify against page image)
-  - Chapter 11 — Usability as common courtesy — candidate PDF physical page 194 (verify against page image)
-  - Chapter 12 — Accessibility and you — candidate PDF physical page 203 (verify against page image)
-  - Chapter 13 — Guide for the perplexed1 — candidate PDF physical page 213 (verify against page image)
+  - Chapter 1 — Don’t make me think! — PDF physical page 29; chapter heading verified in extracted text
+  - Chapter 2 — How we really use the Web — PDF physical page 38; chapter heading verified in extracted text
+  - Chapter 3 — Billboard Design 101 — PDF physical page 47; chapter heading verified in extracted text
+  - Chapter 4 — Animal, Vegetable, or Mineral? — PDF physical page 68; chapter heading verified in extracted text
+  - Chapter 5 — Omit words — PDF physical page 75; chapter heading verified in extracted text
+  - Chapter 6 — Street signs and Breadcrumbs — PDF physical page 81; chapter heading verified in extracted text
+  - Chapter 7 — The Big Bang Theory of Web Design — PDF physical page 110; chapter heading verified in extracted text
+  - Chapter 8 — The Farmer and the Cowman Should Be Friends — PDF physical page 128; chapter heading verified in extracted text
+  - Chapter 9 — Usability testing on 10 cents a day — PDF physical page 135; chapter heading verified in extracted text
+  - Chapter 10 — Mobile: It’s not just a city in Alabama anymore — PDF physical page 168; chapter heading verified in extracted text
+  - Chapter 11 — Usability as common courtesy — PDF physical page 194; chapter heading verified in extracted text
+  - Chapter 12 — Accessibility and you — PDF physical page 203; chapter heading verified in extracted text
+  - Chapter 13 — Guide for the perplexed — PDF physical page 213; chapter heading verified in extracted text
 
 ### Grid_systems_in_graphic_design_a_vis_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 69,578; extracted text: `research/extracted/Grid_systems_in_graphic_design_a_vis_z_library_sk,_1lib_sk,.txt`

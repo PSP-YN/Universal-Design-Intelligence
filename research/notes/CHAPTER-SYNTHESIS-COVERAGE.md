@@ -7,17 +7,17 @@ This index records where each source contributes to UDI's current source-specifi
 | # | Book | Primary note(s) | Evidence scope |
 |---:|---|---|---|
 | 1 | The Design of Everyday Things — Donald A. Norman | INTERACTION-CHAPTER-NOTES.md; OPERATIONAL-DESIGN-PRINCIPLES.md | Affordances, signifiers, mapping, feedback, error and mental models; selected interaction evidence |
-| 2 | Don't Make Me Think, Revisited — Steve Krug | INTERACTION-CHAPTER-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Scanning, navigation, conventions and practical usability testing |
+| 2 | Don't Make Me Think, Revisited — Steve Krug | DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md; INTERACTION-CHAPTER-NOTES.md | All 13 chapters synthesized with PDF physical-page text locators |
 | 3 | Refactoring UI — Adam Wathan and Steve Schoger | REFRACTORING-UI-CHAPTER-NOTES.md; VISUAL-CRAFT-CHAPTER-NOTES.md | Visual hierarchy, spacing, typography, color and interface craft; external 2019 publication record located; edition number and local-file match remain unverified |
-| 4 | About Face — Alan Cooper et al. | INTERACTION-CHAPTER-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Goal-directed interaction, controls, error recovery and user mental models |
+| 4 | About Face — Alan Cooper et al. | ABOUT-FACE-CHAPTER-SYNTHESIS.md; INTERACTION-CHAPTER-NOTES.md | Original synthesis for all 21 TOC chapters, with PDF physical-page locators; text-layer checked, not visually checked page-by-page |
 | 5 | A Web for Everyone — Sarah Horton and Whitney Quesenbery | ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Semantic structure, headings, labels, keyboard focus and inclusive design |
 | 6 | Designing User Interfaces — Dario Calonaci | INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md; PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md | Pattern libraries, interface states and prototyping; selected Figma workflow evidence |
-| 7 | CSS: The Definitive Guide — Eric A. Meyer and Estelle Weyl | FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; CURRENT-CSS-STANDARDS-CROSSCHECK.md | Grid/Flexbox, source order, cascade and current CSS layout cross-check |
-| 8 | Learning React — Alex Banks and Eve Porcello | FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md | Components, Hooks, Effects and cleanup; React 19 guidance supersedes older examples |
-| 9 | Web Performance in Action — Jeremy L. Wagner | ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md; CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md | Loading/rendering fundamentals and current Core Web Vitals cross-check |
+| 7 | CSS: The Definitive Guide — Eric A. Meyer and Estelle Weyl | CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md; FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; CURRENT-CSS-STANDARDS-CROSSCHECK.md | All 21 chapter syntheses with PDF physical-page text locators; current standards cross-check remains separate |
+| 8 | Learning React — Alex Banks and Eve Porcello | LEARNING-REACT-CHAPTER-SYNTHESIS.md; FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md | All 12 chapter syntheses with PDF physical-page locators; React 19/current framework guidance supersedes historical examples |
+| 9 | Web Performance in Action — Jeremy L. Wagner | WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md; ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md; CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md | All 12 chapter syntheses with PDF physical-page locators; 2017 tooling/protocol examples explicitly marked historical |
 | 10 | Designing Data-Intensive Applications — Martin Kleppmann | PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md; OPERATIONAL-DESIGN-PRINCIPLES.md | Reliability, consistency and system correctness; specialist engineering context, not visual-design authority |
 | 11 | Content Design — Sarah Richards | RESEARCH-AND-CONTENT-CHAPTER-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Content hierarchy, headings, vocabulary and task-focused content |
-| 12 | Strategic Writing for UX — Torrey Podmajersky | RESEARCH-AND-CONTENT-CHAPTER-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Voice, UX-writing patterns, interface states and measurement |
+| 12 | Strategic Writing for UX — Torrey Podmajersky | STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md; RESEARCH-AND-CONTENT-CHAPTER-NOTES.md | All nine chapters synthesized with printed-page TOC locators and selected physical PDF supporting locators |
 | 13 | The Mom Test — Rob Fitzpatrick | THE-MOM-TEST-CHAPTER-NOTES.md; PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md | Customer conversations and evidence quality; external 2013 Robfitz Ltd record and ISBN 9781492180746 located; local-file match remains unverified |
 | 14 | Lean UX — Jeff Gothelf and Josh Seiden | RESEARCH-AND-CONTENT-CHAPTER-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Hypotheses, feedback loops, iterative learning and research |
 | 15 | Observing the User Experience — Elizabeth Goodman, Mike Kuniavsky and Andrea Moed | USER-RESEARCH-METHODS-CHAPTER-NOTES.md; RESEARCH-AND-CONTENT-CHAPTER-NOTES.md | Contextual observation, usability testing, mobile research and research reporting |
@@ -30,6 +30,16 @@ This index records where each source contributes to UDI's current source-specifi
 | 22 | Inclusive Design for a Digital World — Reginé M. Gilbert | ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Inclusive design context, accessibility and navigability |
 | 23 | HTML & CSS QuickStart Guide — David DuRocher | FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md | Semantic HTML, forms, native validation and responsive sizing |
 | 24 | Thinking with Types: Type-Level Programming in Haskell — Sandy Maguire | PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md; OPERATIONAL-DESIGN-PRINCIPLES.md | Haskell type-level programming and correctness; explicitly not a typography source |
+
+## Completed source-specific chapter syntheses
+
+- [About Face — all 21 chapter syntheses](ABOUT-FACE-CHAPTER-SYNTHESIS.md). This is a concise chapter-by-chapter synthesis of chapter openings and selected supporting passages, not a full line-by-line review of every subsection.
+- [Don't Make Me Think, Revisited — all 13 chapter syntheses](DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md).
+- [Designing User Interfaces — chapter syntheses](DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md); Chapter 6 remains provisional pending locator/text recovery.
+- [CSS: The Definitive Guide — all 21 chapter syntheses](CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md).
+- [Strategic Writing for UX — all nine chapter syntheses](STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md).\n- [Learning React — all 12 chapter syntheses](LEARNING-REACT-CHAPTER-SYNTHESIS.md); current React 19 guidance supersedes historical API examples.\n- [Web Performance in Action — all 12 chapter syntheses](WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md); current performance standards supersede historical tooling/protocol examples.
+- [The Mom Test — all eight chapter syntheses](THE-MOM-TEST-CHAPTER-NOTES.md).
+- [Refactoring UI — nine major-section syntheses](REFRACTORING-UI-CHAPTER-NOTES.md).
 
 ## Shared cross-source guidance
 
@@ -47,10 +57,15 @@ This index records where each source contributes to UDI's current source-specifi
 ## Coverage status
 
 - All 24 source identities are represented in the operational catalogue and at least one selected synthesis/domain note.
-- Targeted chapter-level notes now exist for interaction, visual craft, user research, interface patterns/prototyping, frontend foundations, typography/grid, accessibility/content and product discovery.
+- Chapter-by-chapter syntheses are now present for all 21 chapters of *About Face*, all 21 chapters of *CSS: The Definitive Guide*, all 12 chapters of *Learning React*, all 12 chapters of *Web Performance in Action*, all nine chapters of *Strategic Writing for UX*, all 13 chapters of *Don't Make Me Think, Revisited*, all eight chapters of *The Mom Test* and all nine major sections of *Refactoring UI*. *Designing User Interfaces* has 11 concise chapter syntheses and one explicitly provisional entry.
+- Other sources have targeted chapter-level/domain notes, not exhaustive chapter-by-chapter synthesis.
 - This is not exhaustive chapter-by-chapter coverage. Remaining work is to expand selected notes where a task or source requires deeper evidence, and to retain current-specification checks for technical claims.
 
 
 ## New cross-source applied pattern synthesis
 
 - [Interaction states, feedback and recovery patterns](INTERACTION-STATE-AND-RECOVERY-PATTERNS.md) translates selected interaction, usability, accessibility and HTML form evidence into a practical state model, form-recovery guidance, loading/empty/error distinctions, destructive-action safeguards and a validation matrix. It is a cross-source applied reference, not a new claim of exhaustive chapter coverage.
+
+## Current synthesis count
+
+There are 116 completed concise chapter or major-section syntheses across nine source works: About Face (21), CSS: The Definitive Guide (21), Don't Make Me Think, Revisited (13), Learning React (12), Web Performance in Action (12), Strategic Writing for UX (9), The Mom Test (8), and Refactoring UI (9 major sections). Designing User Interfaces has 11 chapter syntheses plus one provisional Chapter 6 entry awaiting exact text/locator recovery. This is not complete coverage of all 24 source documents.

@@ -31,6 +31,10 @@ Rendered files are written to `out/` (ignored by Git). To render a custom compos
 pnpm exec remotion render src/index.ts UDI-Vertical-Showcase out/custom.mp4
 ```
 
+## UDI library intro reel
+
+The vertical composition is a 30-second, 1080×1920 silent introduction to the personal knowledge library. It uses original typography and vector shapes only; no stock footage, external music or unlicensed media. Corpus figures come from the local source audit. It explicitly states that a locator is not a chapter review. Text is embedded in each scene as captions. Review the full render on a phone before publishing.
+
 ## Reusable components
 
 - `AnimatedTitle` — spring-based title, kicker and subtitle reveal.

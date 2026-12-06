@@ -74,3 +74,10 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [Owner acceptance test](../docs/validation/OWNER-ACCEPTANCE-TEST.md) — task-based validation of the personal knowledge library.
 - [Accessibility and device validation](../docs/validation/ACCESSIBILITY-AND-DEVICE-VALIDATION.md) — reading-surface and assistive-technology test protocol.
 - [AI benchmark status](../docs/validation/AI-BENCHMARK-STATUS.md) — what is tested and what is still required for a human-reviewed comparison.
+
+## Source-specific chapter syntheses
+- [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)
+
+## Video and motion assets
+- [UDI library introduction reel (MP4)](../media/reels/udi-library-intro-vertical.mp4)
+- [Reel transcript](../media/reels/udi-library-intro-vertical-transcript.md)

@@ -7,6 +7,7 @@
     "dev": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "render:vertical": "remotion render src/index.ts UDI-Vertical-Showcase out/udi-vertical.mp4",
+    "render:udi-reel": "remotion render src/index.ts UDI-Vertical-Showcase ../../../media/reels/udi-library-intro-vertical.mp4",
     "render:landscape": "remotion render src/index.ts UDI-Landscape-Showcase out/udi-landscape.mp4"
   },
   "dependencies": {

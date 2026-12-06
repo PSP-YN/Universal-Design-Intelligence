@@ -20,8 +20,10 @@ export const Showcase: React.FC = () => <AbsoluteFill style={{ background: theme
 </AbsoluteFill>;
 
 export const VerticalShowcase: React.FC = () => <AbsoluteFill style={{ background: theme.colors.forest, padding: 72, justifyContent: "center" }}>
-  <Sequence from={0} durationInFrames={180}><Scene><AnimatedTitle kicker="UDI / Motion system" title="Design with intent." subtitle="A reusable vertical story format." /></Scene></Sequence>
-  <Sequence from={180} durationInFrames={180}><Scene background={theme.colors.ink}><StatReveal value="01" label="One idea per scene." /></Scene></Sequence>
-  <Sequence from={360} durationInFrames={180}><Scene background={theme.colors.paper}><QuoteCard quote="Motion should make meaning easier to follow." attribution="UDI motion principle" /></Scene></Sequence>
-  <Sequence from={540} durationInFrames={180}><Scene><AnimatedTitle kicker="Closing thought" title="Clarity is the effect." /></Scene></Sequence>
+  <Sequence from={0} durationInFrames={150}><Scene><AnimatedTitle kicker="UDI / personal knowledge library" title="Make better design decisions." subtitle="A research reference for product thinking, UI/UX, visual craft and creative work." /></Scene></Sequence>
+  <Sequence from={150} durationInFrames={150}><Scene background={theme.colors.ink}><StatReveal value="24" label="Source documents in the private research corpus" source="Local source register: 19 PDFs and 5 EPUBs" /></Scene></Sequence>
+  <Sequence from={300} durationInFrames={150}><Scene background={theme.colors.ink}><StatReveal value="11,288" label="Searchable source passages" source="Local SQLite full-text index" /></Scene></Sequence>
+  <Sequence from={450} durationInFrames={150}><Scene><AnimatedTitle kicker="From research to practice" title="Research. Design. Build. Validate." subtitle="Discovery, interaction, visual systems, accessibility, frontend and video production." /></Scene></Sequence>
+  <Sequence from={600} durationInFrames={150}><Scene background={theme.colors.paper}><QuoteCard quote="A chapter locator is not a chapter review." attribution="UDI evidence standard" /></Scene></Sequence>
+  <Sequence from={750} durationInFrames={150}><Scene><AnimatedTitle kicker="UDI / personal knowledge library" title="Clarity over claims." subtitle="Selected syntheses. Visible limitations. Evidence before decisions." /></Scene></Sequence>
 </AbsoluteFill>;
