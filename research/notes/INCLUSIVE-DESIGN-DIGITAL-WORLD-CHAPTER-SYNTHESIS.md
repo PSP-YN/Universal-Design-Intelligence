@@ -127,3 +127,25 @@
 - All 12 chapter openings and bodies have local extracted-text evidence. Chapters 4, 6, 8 and 12 were recovered from the extracted PDF text and are now synthesized with physical-page locators. The locator positions are text-layer checked; page-image verification remains outstanding.
 - This is not a full review of all examples, exercises, figures or appendices.
 - Validate current legal and standards requirements independently; the book's discussion does not replace legal advice or current WCAG 2.2 conformance work.
+
+
+## Chapter-opening image verification — 2026-12-06
+
+The 12 chapter-opening pages were located from the Springer chapter DOI markers embedded in the supplied PDF, then checked against the corresponding scan images. The earlier OCR candidates at physical pages 19–25 were table-of-contents pages and were not valid chapter-openers.
+
+| Chapter | PDF physical page | Verified heading |
+|---:|---:|---|
+| 1 | 31 | Designing with Accessibility in Mind |
+| 2 | 71 | If It’s Annoying, It’s Not Accessible |
+| 3 | 104 | Accessible ≠ Inclusive: The Compliance Trap |
+| 4 | 144 | Assistive Technologies and Inclusive Experiences |
+| 5 | 191 | Inclusive Design Research |
+| 6 | 226 | Building Inclusion with Information Architecture and Design Systems |
+| 7 | 256 | Usability Testing: Listening, Learning, and Building Trust |
+| 8 | 284 | Building Inclusive Systems: From Planning to Implementation |
+| 9 | 312 | Designing for a Connected World |
+| 10 | 353 | Gaming and Accessibility |
+| 11 | 385 | Entertainment and Accessibility |
+| 12 | 422 | Beyond the Web, Innovation, the Future, and You! |
+
+These are 1-based PDF physical pages, not printed-page numbers. The checks establish chapter heading identity and page location only; they do not verify the accuracy, completeness, attribution or currentness of the chapter syntheses.

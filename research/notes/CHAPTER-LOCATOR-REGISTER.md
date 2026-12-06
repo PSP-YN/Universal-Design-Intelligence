@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **258**
+- Chapter/section locators detected: **263**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -215,15 +215,20 @@ python3 scripts/audit_source_corpus.py
 ### Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).pdf
 - Format: PDF; extracted words: 125,631; extracted text: `research/extracted/Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).txt`
 - Existing synthesis: `research/notes/INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md`, `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`
-- Coverage state: **12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; PDF text-layer physical-page locators recorded; page-image and human review remain open**
+- Coverage state: **12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; all 12 chapter-opening headings and physical-page locators checked against scan images; synthesis claims and examples remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 3 — Accessible ≠ Inclusive: The Compliance Trap — candidate PDF physical page 19 (verify against page image)
-  - Chapter 4 — Assistive Technologies and Inclusive Experiences — candidate PDF physical page 20 (verify against page image)
-  - Chapter 5 — Inclusive Design Research — candidate PDF physical page 21 (verify against page image)
-  - Chapter 6 — Building Inclusion with Information Architecture and — candidate PDF physical page 22 (verify against page image)
-  - Chapter 8 — Building Inclusive Systems: From Planning to — candidate PDF physical page 23 (verify against page image)
-  - Chapter 9 — Designing for a Connected World — candidate PDF physical page 24 (verify against page image)
-  - Chapter 10 — Gaming and Accessibility — candidate PDF physical page 25 (verify against page image)
+  - Chapter 1 — Designing with Accessibility in Mind — PDF physical page 31; chapter-opener image checked
+  - Chapter 2 — If It’s Annoying, It’s Not Accessible — PDF physical page 71; chapter-opener image checked
+  - Chapter 3 — Accessible ≠ Inclusive: The Compliance Trap — PDF physical page 104; chapter-opener image checked
+  - Chapter 4 — Assistive Technologies and Inclusive Experiences — PDF physical page 144; chapter-opener image checked
+  - Chapter 5 — Inclusive Design Research — PDF physical page 191; chapter-opener image checked
+  - Chapter 6 — Building Inclusion with Information Architecture and Design Systems — PDF physical page 226; chapter-opener image checked
+  - Chapter 7 — Usability Testing: Listening, Learning, and Building Trust — PDF physical page 256; chapter-opener image checked
+  - Chapter 8 — Building Inclusive Systems: From Planning to Implementation — PDF physical page 284; chapter-opener image checked
+  - Chapter 9 — Designing for a Connected World — PDF physical page 312; chapter-opener image checked
+  - Chapter 10 — Gaming and Accessibility — PDF physical page 353; chapter-opener image checked
+  - Chapter 11 — Entertainment and Accessibility — PDF physical page 385; chapter-opener image checked
+  - Chapter 12 — Beyond the Web, Innovation, the Future, and You! — PDF physical page 422; chapter-opener image checked
 
 ### Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.epub
 - Format: EPUB; extracted words: 79,488; extracted text: `research/extracted/Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.txt`

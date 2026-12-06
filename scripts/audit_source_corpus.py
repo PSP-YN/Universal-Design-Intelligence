@@ -94,6 +94,19 @@ MANUAL_TOC = {
   ('Chapter 10 — Introduction to Figma','PDF physical page 361; chapter heading verified in extracted text'),
   ('Chapter 11 — Building a Shopping Cart','PDF physical page 375; chapter heading verified in extracted text'),
   ('Chapter 12 — Farewell and Future Considerations','PDF physical page 461; chapter heading verified in extracted text')],
+ 'Inclusive Design': [
+  ('Chapter 1 — Designing with Accessibility in Mind','PDF physical page 31; chapter-opener image checked'),
+  ('Chapter 2 — If It’s Annoying, It’s Not Accessible','PDF physical page 71; chapter-opener image checked'),
+  ('Chapter 3 — Accessible ≠ Inclusive: The Compliance Trap','PDF physical page 104; chapter-opener image checked'),
+  ('Chapter 4 — Assistive Technologies and Inclusive Experiences','PDF physical page 144; chapter-opener image checked'),
+  ('Chapter 5 — Inclusive Design Research','PDF physical page 191; chapter-opener image checked'),
+  ('Chapter 6 — Building Inclusion with Information Architecture and Design Systems','PDF physical page 226; chapter-opener image checked'),
+  ('Chapter 7 — Usability Testing: Listening, Learning, and Building Trust','PDF physical page 256; chapter-opener image checked'),
+  ('Chapter 8 — Building Inclusive Systems: From Planning to Implementation','PDF physical page 284; chapter-opener image checked'),
+  ('Chapter 9 — Designing for a Connected World','PDF physical page 312; chapter-opener image checked'),
+  ('Chapter 10 — Gaming and Accessibility','PDF physical page 353; chapter-opener image checked'),
+  ('Chapter 11 — Entertainment and Accessibility','PDF physical page 385; chapter-opener image checked'),
+  ('Chapter 12 — Beyond the Web, Innovation, the Future, and You!','PDF physical page 422; chapter-opener image checked')],
  'A_Web_for_Everyone': [
   ('Chapter 1 — A Web for Everyone','PDF physical page 20; chapter-opener image checked'),
   ('Chapter 2 — People First: Designing for Differences','PDF physical page 30; chapter-opener image checked'),
@@ -137,7 +150,7 @@ MANUAL_TOC = {
 }
 
 CHAPTER_SYNTHESIS_STATE = {
- 'Inclusive Design for a Digital World': '12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; PDF text-layer physical-page locators recorded; page-image and human review remain open',
+ 'Inclusive Design for a Digital World': '12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; all 12 chapter-opening headings and physical-page locators checked against scan images; synthesis claims and examples remain for human review',
 
  'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
  'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
