@@ -28,7 +28,7 @@ Last reconciled: 2026-12-06.
 | REPO-05 | Refresh official-source register | Expanded 2026-12-06 review covers Google Search Central updates, Core Web Vitals, React, Next.js, Playwright, axe-core, MDN and reduced-motion guidance, Schema.org, YouTube Shorts, MeitY DPDP commencement notices, CC BY 4.0, U.S. Copyright Office AI reports and EBU R 128 in RESEARCH-SOURCES.md | Partially complete — Storybook documentation and browser-vendor-specific implementation/compatibility pages remain for a future project-triggered refresh |
 | REPO-06 | CI-check review manifest coverage | build_research_review_manifest.py --check in CI | Complete |
 | REPO-07 | Perform repository cleanup and classify local generated data | REPOSITORY-CLEANUP-AUDIT-2026-12-06.md; safe caches removed, protected local data retained | Complete |
-| REPO-08 | Verify latest full quality workflow | GitHub Actions run 47638481373, all four jobs successful; newer run 47640129134 is pending its Next.js Playwright and route-audit steps | Complete on prior run; latest run pending |
+| REPO-08 | Verify latest full quality workflow | Run 47640521441 (commit e9aa5b8) completed successfully across all four jobs; later commits have separate workflows | Prior revision verified; current HEAD still requires its own successful workflow |
 
 ## Optional tracks — deferred until justified by a concrete project
 
