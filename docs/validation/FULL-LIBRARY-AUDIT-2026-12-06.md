@@ -248,3 +248,7 @@ Current manifest locator coverage is 303/311 (97.4%): 148 PDF physical-page, 80 
 - The TOC does not give separate page numbers for each item within the photography/illustration/solid-tint group; its existing locator therefore remains explicitly partial (solid tint p. 101). No missing subtopic page was inferred.
 - Current manifest: 311/311 rows have populated locator metadata (148 PDF physical-page, 88 printed-page, 75 EPUB section); zero rows have locator_type=unknown. This is locator population, not proof of full source passage or figure review.
 - All 311 source-text, figure and claim review states remain not_started. Exact Refactoring UI and The Mom Test digital revisions remain unverified. Owner acceptance tests UDI-01–UDI-05 remain unrun.
+
+### Source-passage review pilot — 2026-12-06
+
+A first bounded source-text check was completed for the *Refactoring UI* entry “Start from the problem and the content”. The supplied PDF text layer was inspected at physical pages 8–9 and 67. The feature-first flight-search example is present; the narrow-canvas recommendation is contextual guidance in the section “You don’t have to fill the whole screen”, not a universal fixed-width requirement. The manifest now records `source_text_review=text_checked` with those page references. Figure review and claim acceptance remain open; reviewer and review date remain blank. This is not a verified entry because human editorial acceptance and edition provenance are still outstanding.
