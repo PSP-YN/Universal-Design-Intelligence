@@ -9,12 +9,16 @@ This is the entry point to the knowledge corpus. Use the topic map to locate a d
 - [Book-to-domain map](../research/notes/BOOK-TO-DOMAIN-MAP.md)
 
 ## Interaction design and usability
+- [Information architecture and navigation field guide](INFORMATION-ARCHITECTURE-AND-NAVIGATION.md)
+- [Form design and validation field guide](FORM-DESIGN-AND-VALIDATION.md)
+- [Design review and quality validation playbook](DESIGN-REVIEW-AND-QUALITY-VALIDATION.md)
 - [Interaction and usability](../research/notes/INTERACTION-AND-USABILITY.md)
 - [Interaction chapter notes](../research/notes/INTERACTION-CHAPTER-NOTES.md)
 - [Interaction states, feedback and recovery patterns](../research/notes/INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
 - [Interface patterns and prototyping](../research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md)
 
 ## Visual design and design systems
+- [Visual hierarchy and layout field guide](VISUAL-HIERARCHY-AND-LAYOUT.md)
 - [Visual craft](../research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md)
 - [Typography and grid details](../research/notes/TYPE-AND-GRID-DETAIL-NOTES.md)
 - [Operational design principles](../research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md)
