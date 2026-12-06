@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build evidence-backed, reusable design prompts from UDI's private local book index."""
+"""Retrieve source-located evidence and build task-specific briefs from UDI's design knowledge library."""
 from __future__ import annotations
 import argparse
 import re
@@ -51,7 +51,7 @@ USER_RESEARCH_NOTE = "USER-RESEARCH-METHODS-CHAPTER-NOTES.md"
 INTERFACE_PATTERNS_NOTE = "INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md"
 FRONTEND_FOUNDATIONS_NOTE = "FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md"
 NOTE_CHAR_BUDGET = 20000
-NOTE_FILE_LIMIT = 3
+NOTE_FILE_LIMIT = 5
 
 PREFERRED_SOURCES = {
     "research": ["Observing_the_user_experience", "The_Mom_Test", "Lean_UX", "Mapping Experiences", "About_Face"],
@@ -73,7 +73,7 @@ MODES = {
     "critique": "Critique the actual rendered design. Separate objective defects, evidence-backed recommendations and subjective direction choices. Provide prioritized, actionable fixes.",
     "research": "Research this design/UX topic using the local book corpus. Synthesize across sources, retain source locators and clearly label gaps or conflicting guidance.",
 }
-BASE = """You are operating with the user's personal Universal Design Intelligence (UDI) system. This is a personal project workspace, not a generic template exercise.
+BASE = """You are using the user's personal Universal Design Intelligence (UDI) knowledge library. It is a research and decision-support reference for the owner's projects, not an application, SaaS product or generic template exercise. Optional scripts retrieve relevant evidence; the library itself remains useful without them.
 
 NON-NEGOTIABLES
 - Read the supplied project files and inspect the current implementation before changing anything.
@@ -177,7 +177,7 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
     text = task.lower()
     explicit = {
         topic for topic, terms in {
-            "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "onboarding", "pattern", "prototype", "component", "design system", "figma"),
+            "interaction": ("interaction", "flow", "navigation", "information architecture", "dashboard", "search", "filter", "form", "dialog", "menu", "onboarding", "pattern", "prototype", "component", "design system", "figma"),
             "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand"),
             "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "focus", "target size"),
             "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state"),
@@ -188,6 +188,8 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
         if any(term in text for term in terms)
     }
     explicit_priority = ("frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
+    if any(term in text for term in ("typography", "type scale", "type hierarchy", "grid system", "visual hierarchy", "composition")) and not any(term in text for term in ("css", "react", "next.js", "nextjs", "html", "frontend", "front-end")):
+        explicit_priority = ("visual", "interaction", "research", "accessibility", "content", "frontend", "journey")
     fallback_priority = ("interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
     ordered_topics = [topic for topic in explicit_priority if topic in topics and topic in explicit]
     ordered_topics += [topic for topic in fallback_priority if topic in topics and topic not in ordered_topics]
@@ -199,6 +201,9 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
     def add(name: str | None) -> None:
         if name and name not in candidates:
             candidates.append(name)
+
+    if mode in {"audit", "critique"}:
+        add("DESIGN-REVIEW-AND-QUALITY-VALIDATION.md")
 
     for topic in ordered_topics:
         if topic == "frontend":
@@ -220,16 +225,23 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
             else:
                 add(RESEARCH_NOTE_FILES.get(topic))
         elif topic == "interaction":
-            if any(term in text for term in ("pattern", "prototype", "component", "design system", "figma")):
-                add(INTERFACE_PATTERNS_NOTE)
-                add(RESEARCH_NOTE_FILES.get(topic))
+            if any(term in text for term in ("navigation", "information architecture", "dashboard", "search", "filter", "findability")):
+                add("INFORMATION-ARCHITECTURE-AND-NAVIGATION.md")
+            elif any(term in text for term in ("form", "forms", "validation", "input field", "onboarding form")):
+                add("FORM-DESIGN-AND-VALIDATION.md")
+            elif any(term in text for term in ("loading", "empty state", "error state", "recovery", "offline", "feedback", "interaction state")):
+                add("../research/notes/INTERACTION-STATE-AND-RECOVERY-PATTERNS.md")
             else:
                 add(RESEARCH_NOTE_FILES.get(topic))
+            if any(term in text for term in ("pattern", "prototype", "component", "design system", "figma")):
+                add(INTERFACE_PATTERNS_NOTE)
         elif topic == "accessibility" and any(term in text for term in ("wcag", "focus not obscured", "target size", "keyboard accessibility")):
             add(CURRENT_ACCESSIBILITY_NOTE)
             add(RESEARCH_NOTE_FILES.get(topic))
-        elif topic == "visual" and any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):
-            add("TYPE-AND-GRID-DETAIL-NOTES.md")
+        elif topic == "visual":
+            if any(term in text for term in ("grid", "typography", "type scale", "type hierarchy")):
+                add("TYPE-AND-GRID-DETAIL-NOTES.md")
+            add("VISUAL-HIERARCHY-AND-LAYOUT.md")
             add(RESEARCH_NOTE_FILES.get(topic))
         else:
             add(RESEARCH_NOTE_FILES.get(topic))
@@ -242,7 +254,12 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
     for name in candidates:
         if len(selected) >= NOTE_FILE_LIMIT or remaining < 700:
             break
-        path = notes_dir / name
+        if name.startswith("../research/notes/"):
+            path = ROOT / "research" / "notes" / name.rsplit("/", 1)[-1]
+        elif name in {"VISUAL-HIERARCHY-AND-LAYOUT.md", "INFORMATION-ARCHITECTURE-AND-NAVIGATION.md", "FORM-DESIGN-AND-VALIDATION.md", "DESIGN-REVIEW-AND-QUALITY-VALIDATION.md"}:
+            path = ROOT / "library" / name
+        else:
+            path = notes_dir / name
         if not path.is_file():
             continue
         note_content = path.read_text(encoding="utf-8").strip()
@@ -257,7 +274,7 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=[*MODES, "research"])
+    parser.add_argument("mode", choices=list(MODES))
     parser.add_argument("task", help="Project/task description or research topic")
     parser.add_argument("--project", default="", help="Target repository or product name/path")
     parser.add_argument("--audience", default="", help="Known target audience; do not invent")

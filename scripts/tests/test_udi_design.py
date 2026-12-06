@@ -35,10 +35,34 @@ class UdiDesignTests(unittest.TestCase):
         topics = udi.selected_topics("design a SaaS dashboard", "design")
         notes = udi.select_research_notes("design a SaaS dashboard", topics, "design")
         names = [name for name, _ in notes]
-        self.assertIn("INTERACTION-CHAPTER-NOTES.md", names)
-        self.assertIn("REFRACTORING-UI-CHAPTER-NOTES.md", names)
+        self.assertIn("INFORMATION-ARCHITECTURE-AND-NAVIGATION.md", names)
+        self.assertIn("VISUAL-HIERARCHY-AND-LAYOUT.md", names)
         self.assertLessEqual(len(notes), udi.NOTE_FILE_LIMIT)
         self.assertLessEqual(sum(len(content) for _, content in notes), udi.NOTE_CHAR_BUDGET)
+
+    def test_visual_design_includes_library_hierarchy_guide(self):
+        topics = udi.selected_topics("visual design and layout hierarchy", "design")
+        notes = udi.select_research_notes("visual design and layout hierarchy", topics, "design")
+        self.assertIn("VISUAL-HIERARCHY-AND-LAYOUT.md", [name for name, _ in notes])
+
+    def test_dashboard_navigation_includes_information_architecture_guide(self):
+        topics = udi.selected_topics("design a dashboard with navigation and search", "design")
+        notes = udi.select_research_notes("design a dashboard with navigation and search", topics, "design")
+        self.assertIn("INFORMATION-ARCHITECTURE-AND-NAVIGATION.md", [name for name, _ in notes])
+
+    def test_forms_include_form_design_guide(self):
+        topics = udi.selected_topics("design accessible forms with validation", "design")
+        notes = udi.select_research_notes("design accessible forms with validation", topics, "design")
+        self.assertIn("FORM-DESIGN-AND-VALIDATION.md", [name for name, _ in notes])
+
+    def test_audit_includes_design_review_playbook(self):
+        topics = udi.selected_topics("audit the visual design and responsive layout", "audit")
+        notes = udi.select_research_notes("audit the visual design and responsive layout", topics, "audit")
+        self.assertIn("DESIGN-REVIEW-AND-QUALITY-VALIDATION.md", [name for name, _ in notes])
+
+    def test_prompt_contract_defines_udi_as_knowledge_library(self):
+        self.assertIn("knowledge library", udi.BASE.lower())
+        self.assertNotIn("design and ux operating system", udi.BASE.lower())
 
     def test_css_tasks_select_current_css_standards(self):
         topics = udi.selected_topics("CSS container queries and logical properties", "design")

@@ -1,10 +1,10 @@
 # UDI Design Intelligence Engine
 
-**Purpose:** a personal, local-first design and UX operating system for the owner's software and creative projects. This is not a generic template catalogue; it is tailored to the owner’s own projects and tools. The books in `research/` are a private evidence corpus; source files, extracted text and the SQLite index must remain local and untracked.
+**Purpose:** a personal design and creative knowledge library for the owner's projects. Research, source-linked synthesis, practical patterns and decision guides are the primary deliverables. This is not an application, SaaS platform or generic template catalogue. Optional local scripts and agent adapters retrieve relevant material from the private evidence corpus; they are conveniences, not the library's purpose. Source files, extracted text and the SQLite index must remain local and untracked.
 
 ## Operating promise
 
-UDI supplies structured context, evidence, workflows, prompts, reusable design standards and quality checks to whichever AI or human tool is doing the work. It does not magically upgrade a model's underlying capability, guarantee a perfect design, or replace real users. It improves the inputs, decision process, implementation constraints and verification loop around that model.
+UDI organizes structured knowledge, evidence, practical workflows, reusable design standards and quality checks so the owner or an AI tool can apply them to a project. Optional context-generation utilities package selected material for a task. It does not magically upgrade a model's underlying capability, guarantee a perfect design, or replace real users. It improves the inputs, decision process, implementation constraints and verification loop around that model.
 
 ## The end-to-end design loop
 
@@ -115,7 +115,7 @@ Review in this order:
 
 ## Evidence and source discipline
 
-Use `python3 scripts/udi_design.py research "topic"` to retrieve relevant local book passages. The tool returns short excerpts with source names and locators plus up to three task-relevant, bounded synthesis notes from `research/notes/`; use them as research leads, not unquestionable truth, and open the full note when deeper coverage is required. Cite book/source and locator in design notes. Verify technical standards and fast-changing practices against current official sources. Distinguish STANDARD, OFFICIAL GUIDANCE, RESEARCH, PRACTICE, HYPOTHESIS and PROJECT DECISION. Do not claim all books have been read cover-to-cover: extraction/indexing is complete for the current 24-book corpus, while complete chapter-level synthesis and edition verification remain ongoing.
+Use `python3 scripts/udi_design.py research "topic"` to retrieve relevant local book passages. The tool returns short excerpts with source names and locators plus bounded, task-relevant synthesis notes and practical field guides from `research/notes/` and `library/`. It prioritizes visual hierarchy, information architecture, form design, interaction-state recovery and design-review guidance when the task calls for them. Use retrieved material as research leads, not unquestionable truth, and open the full source note or guide when deeper coverage is required. Cite book/source and locator in design notes. Verify technical standards and fast-changing practices against current official sources. Distinguish STANDARD, OFFICIAL GUIDANCE, RESEARCH, PRACTICE, HYPOTHESIS and PROJECT DECISION. Do not claim all books have been read cover-to-cover: extraction/indexing is complete for the current 24-book corpus, while complete chapter-level synthesis and edition verification remain ongoing.
 
 ## Owner-specific design profile
 
