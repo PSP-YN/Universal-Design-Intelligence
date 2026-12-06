@@ -488,3 +488,12 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Located a Google Books bibliographic record for Refactoring UI listing Adam Wathan and Steve Schoger, publisher Adam Wathan & Steve Schoger, 2019; the record does not state an edition number.
 - Located a Google Books record for The Mom Test listing Rob Fitzpatrick, Robfitz Ltd, October 9, 2013, 136 pages and ISBN 9781492180746; the record labels the issue illustrated/reprint/revised.
 - Updated the source register and coverage index with these external facts. Did not claim that either record definitively identifies the supplied local file; local-file matching remains open because the extracted front matter is missing.
+
+
+## 2026-12-06 — DataTable column filters and cross-page selection contract
+
+- Added opt-in per-column text filters using each column's `searchValue` or `sortValue` accessor. Local mode filters supplied rows; controlled mode emits a complete filter map for server-owned filtering.
+- Added `getSelectedRows(keys)` so applications with server pagination can resolve selected records across pages before invoking bulk actions. The parent remains the source of truth for selected keys and data access.
+- Added a component-lab example, a browser test for matching/no-match/clear behavior, and shared responsive filter-control styling.
+- Kept filter controls outside the native table so they do not introduce non-data header rows or distort table semantics.
+- Virtualization remains deferred pending realistic large-data performance requirements and accessibility validation.

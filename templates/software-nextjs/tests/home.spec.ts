@@ -219,6 +219,20 @@ test("data table search filters records and reports the result count", async ({ 
   await expect(page.getByText("0 records")).toBeVisible();
 });
 
+test("data table supports per-column filters and clearing them", async ({ page }) => {
+  await page.goto("/components", { waitUntil: "networkidle" });
+  const table = page.getByRole("table", { name: "UDI component implementation status" });
+  const statusFilter = page.getByRole("searchbox", { name: "Filter Status" });
+  await statusFilter.fill("Ready");
+  await expect(table.getByRole("row")).toHaveCount(2);
+  await expect(table.getByRole("row").nth(1)).toContainText("Accessible primitives");
+  await expect(page.getByText("Showing 1–1 of 1 records")).toBeVisible();
+  await statusFilter.fill("missing-status");
+  await expect(table.getByText("No matching records.")).toBeVisible();
+  await statusFilter.fill("");
+  await expect(table.getByRole("row")).toHaveCount(3);
+});
+
 test("data table page size changes visible rows and pagination", async ({ page }) => {
   await page.goto("/components");
   const table = page.getByRole("table", { name: "UDI component implementation status" });

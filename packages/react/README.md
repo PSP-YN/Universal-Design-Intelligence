@@ -150,7 +150,7 @@ DropdownMenu supports Arrow Up/Down, Home/End, Escape with trigger-focus restora
 
 ## DataTable
 
-DataTable uses a native HTML table. It supports client-side search, sorting, pagination, page-size selection, loading/error/empty states and optional row selection. Server-driven filtering, sorting and pagination are controlled by the parent through the manual modes and callbacks; pass only the current server page. The parent owns transport and query state. Pair it with QueryClient/useAsyncQuery for abort-aware fetching and stale-response protection. Selection callbacks include only row objects currently supplied to the table, not every selected record on the server.
+DataTable uses a native HTML table. It supports client-side search, per-column text filters, sorting, pagination, page-size selection, loading/error/empty states and optional row selection. Server-driven global/per-column filtering, sorting and pagination are controlled by the parent through the manual modes and callbacks; pass only the current server page. The parent owns transport and query state. Pair it with QueryClient/useAsyncQuery for abort-aware fetching and stale-response protection. For server-wide selection, keep selected keys in the parent and provide `getSelectedRows(keys)` to resolve the complete selected record set for bulk actions; without that resolver, callbacks contain only rows currently supplied to the table.
 
 ## FormErrorSummary
 

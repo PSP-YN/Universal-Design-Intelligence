@@ -260,3 +260,8 @@
 .udi-multiselect__option-copy strong { font-size: .875rem; }
 .udi-multiselect__option-copy small, .udi-multiselect__message { color: var(--udi-color-text-muted); font-size: .78rem; }
 .udi-multiselect__message { padding: 12px 10px; }
+
+/* DataTable per-column filters */
+.udi-data-table__column-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: .75rem; }
+.udi-data-table__column-filters label { display: grid; gap: .25rem; min-width: min(100%, 12rem); flex: 1 1 12rem; }
+.udi-data-table__column-filters label span { color: var(--udi-color-text-muted); font-size: .875rem; }

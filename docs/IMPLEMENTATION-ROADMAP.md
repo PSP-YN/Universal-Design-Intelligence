@@ -43,7 +43,8 @@
 - [x] Add a searchable single-select combobox with keyboard navigation, filtering, loading/empty states and ARIA listbox semantics.
 - [x] Add searchable multi-select with removable chips, keyboard selection, selection limits and ARIA multi-select listbox semantics.
 - [x] Add native date/time inputs with labels, hints, errors, constraints and SSR/browser coverage
-- [ ] Add advanced data-grid interactions (per-column filters, server-wide selection semantics and virtualization)
+- [x] Add per-column text filters and a resolver contract for server-wide selected rows in bulk actions.
+- [ ] Add virtualized rows/columns after profiling realistic large datasets and validating keyboard/screen-reader behavior.
 - [x] Add initial Linux Chromium screenshot baselines for enterprise workspace desktop and mobile navigation.
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
@@ -141,7 +142,9 @@
 - [x] Optional row selection, controlled/uncontrolled selected keys, visible-page select-all, and bulk actions.
 - [x] Controlled server-driven filtering, sorting and pagination modes.
 - [x] URL-synchronized query, sort, page and page-size state with refresh and browser history restoration.
-- [ ] Per-column filters and server selection across pages.
+- [x] Per-column text filters with local filtering and controlled server-owned filtering callbacks.
+- [x] Server-wide selected-row resolver hook for controlled key sets across pages.
+- [ ] Virtualization remains deferred until real large-dataset requirements and accessibility behavior are validated.
 - [x] Automated cross-browser interaction tests in Chromium, Firefox and WebKit.
 - [ ] Manual screen-reader validation.
 

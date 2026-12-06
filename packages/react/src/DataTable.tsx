@@ -11,6 +11,9 @@ export interface DataTableColumn<T> {
   sortable?: boolean;
   sortValue?: (row: T) => string | number;
   searchValue?: (row: T) => string;
+  /** Render a per-column text filter. Uses searchValue, then sortValue as its accessor. */
+  filterable?: boolean;
+  filterPlaceholder?: string;
 }
 export interface DataTableBulkAction<T> {
   id: string;
@@ -60,6 +63,13 @@ export interface DataTableProps<T> {
   manualFiltering?: boolean;
   filterQuery?: string;
   onFilterChange?: (query: string) => void;
+  /** Per-column filter values, keyed by DataTableColumn.key. */
+  columnFilters?: Record<string, string>;
+  onColumnFiltersChange?: (filters: Record<string, string>) => void;
+  /** Let the server own per-column filtering. */
+  manualColumnFiltering?: boolean;
+  /** Resolve selected rows beyond the current page for server-wide selection. */
+  getSelectedRows?: (selectedKeys: string[]) => T[];
 }
 
 type SortDirection = "ascending" | "descending";
@@ -78,12 +88,15 @@ export function DataTable<T>({
   manualPagination = false, pageIndex = 0, pageCount = 1, totalRowCount,
   onPageChange, onPageSizeChange, manualSorting = false, sortState,
   onSortChange, manualFiltering = false, filterQuery, onFilterChange,
+  columnFilters, onColumnFiltersChange, manualColumnFiltering = false, getSelectedRows,
 }: DataTableProps<T>) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<DataTableSort | null>(null);
   const [internalPageSize, setInternalPageSize] = useState(initialPageSize);
   const [page, setPage] = useState(1);
   const [internalSelectedKeys, setInternalSelectedKeys] = useState<string[]>([]);
+  const [internalColumnFilters, setInternalColumnFilters] = useState<Record<string, string>>({});
+  const activeColumnFilters = columnFilters ?? internalColumnFilters;
   const selectAllRef = useRef<HTMLInputElement>(null);
   const selectionIsControlled = selectedRowKeys !== undefined;
   const selectedKeys = selectedRowKeys ?? internalSelectedKeys;
@@ -92,17 +105,26 @@ export function DataTable<T>({
   const activeSort = manualSorting ? (sortState ?? null) : sort;
   const safePageIndex = manualPagination ? Math.max(0, pageIndex) : Math.max(0, page - 1);
 
-  const filteredRows = useMemo(() => {
-    if (manualFiltering) return rows;
-    const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return rows;
-    return rows.filter((row) => {
-      const searchableText = getSearchText
-        ? getSearchText(row)
-        : columns.map((column) => column.searchValue?.(row) ?? column.sortValue?.(row) ?? "").join(" ");
-      return searchableText.toLocaleLowerCase().includes(normalized);
-    });
-  }, [rows, query, columns, getSearchText, manualFiltering]);
+  const filteredRows = useMemo(() => rows.filter((row) => {
+    if (!manualFiltering) {
+      const normalized = query.trim().toLocaleLowerCase();
+      if (normalized) {
+        const searchableText = getSearchText
+          ? getSearchText(row)
+          : columns.map((column) => column.searchValue?.(row) ?? column.sortValue?.(row) ?? "").join(" ");
+        if (!searchableText.toLocaleLowerCase().includes(normalized)) return false;
+      }
+    }
+    if (!manualColumnFiltering) {
+      for (const column of columns) {
+        const filter = activeColumnFilters[column.key]?.trim().toLocaleLowerCase();
+        if (!column.filterable || !filter) continue;
+        const value = column.searchValue?.(row) ?? column.sortValue?.(row) ?? "";
+        if (!String(value).toLocaleLowerCase().includes(filter)) return false;
+      }
+    }
+    return true;
+  }), [rows, query, columns, getSearchText, manualFiltering, manualColumnFiltering, activeColumnFilters]);
 
   const sortedRows = useMemo(() => {
     if (manualSorting || !activeSort) return filteredRows;
@@ -134,7 +156,7 @@ export function DataTable<T>({
   const selectedVisibleCount = visibleKeys.filter((key) => selectedKeys.includes(key)).length;
   const allVisibleSelected = visibleKeys.length > 0 && selectedVisibleCount === visibleKeys.length;
   const someVisibleSelected = selectedVisibleCount > 0 && !allVisibleSelected;
-  const selectedRows = rows.filter((row) => selectedKeys.includes(getRowKey(row)));
+  const selectedRows = getSelectedRows?.(selectedKeys) ?? rows.filter((row) => selectedKeys.includes(getRowKey(row)));
 
   useEffect(() => {
     if (selectAllRef.current) selectAllRef.current.indeterminate = someVisibleSelected;
@@ -143,7 +165,7 @@ export function DataTable<T>({
   function updateSelection(nextKeys: string[]) {
     const uniqueKeys = [...new Set(nextKeys)];
     if (!selectionIsControlled) setInternalSelectedKeys(uniqueKeys);
-    onSelectionChange?.(uniqueKeys, rows.filter((row) => uniqueKeys.includes(getRowKey(row))));
+    onSelectionChange?.(uniqueKeys, getSelectedRows?.(uniqueKeys) ?? rows.filter((row) => uniqueKeys.includes(getRowKey(row))));
   }
 
   function toggleRowSelection(key: string) {
@@ -172,6 +194,14 @@ export function DataTable<T>({
   function changeQuery(nextQuery: string) {
     if (manualFiltering) onFilterChange?.(nextQuery);
     else { setQuery(nextQuery); setPage(1); }
+  }
+
+  function changeColumnFilter(key: string, value: string) {
+    const next = { ...activeColumnFilters, [key]: value };
+    if (!value) delete next[key];
+    if (columnFilters === undefined) setInternalColumnFilters(next);
+    onColumnFiltersChange?.(next);
+    if (!manualPagination) setPage(1);
   }
 
   function changeSort(key: string) {
@@ -211,6 +241,18 @@ export function DataTable<T>({
         </div>
       ) : null}
       {error ? <p className="udi-data-table__error" role="alert">{error}</p> : null}
+      {columns.some((column) => column.filterable) ? (
+        <div className="udi-data-table__column-filters" role="group" aria-label={caption + " column filters"}>
+          {columns.filter((column) => column.filterable).map((column) => <label key={column.key}>
+            <span>{column.header}</span>
+            <input className="udi-input" type="search"
+              aria-label={`Filter ${column.header}`}
+              placeholder={column.filterPlaceholder ?? `Filter ${column.header}`}
+              value={activeColumnFilters[column.key] ?? ""}
+              onChange={(event) => changeColumnFilter(column.key, event.target.value)} />
+          </label>)}
+        </div>
+      ) : null}
       <div
         className="udi-table-wrap"
         role="region"
@@ -244,7 +286,7 @@ export function DataTable<T>({
           })}</tr></thead>
           <tbody>
             {loading ? <tr><td colSpan={columns.length + (selectable ? 1 : 0)} className="udi-table__empty" role="status">{loadingMessage}</td></tr>
-              : visibleRows.length === 0 ? <tr><td colSpan={columns.length + (selectable ? 1 : 0)} className="udi-table__empty">{error ? "Records could not be loaded." : activeQuery ? "No matching records." : emptyMessage}</td></tr>
+              : visibleRows.length === 0 ? <tr><td colSpan={columns.length + (selectable ? 1 : 0)} className="udi-table__empty">{error ? "Records could not be loaded." : (activeQuery || Object.values(activeColumnFilters).some((value) => value.trim())) ? "No matching records." : emptyMessage}</td></tr>
               : visibleRows.map((row) => <tr key={getRowKey(row)}>{selectable ? <td className="udi-table__selection"><input type="checkbox"
                 aria-label={"Select " + caption.toLocaleLowerCase() + " row " + getRowKey(row)} checked={selectedKeys.includes(getRowKey(row))}
                 onChange={() => toggleRowSelection(getRowKey(row))} /></td> : null}{columns.map((column) =>
