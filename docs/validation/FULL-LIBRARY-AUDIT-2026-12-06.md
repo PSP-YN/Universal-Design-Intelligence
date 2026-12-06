@@ -1,0 +1,117 @@
+# UDI Full Library Audit — 2026-12-06
+
+## Scope and verdict
+
+This audit evaluates UDI as a **personal, knowledge-first design and creative reference library**. It does not treat a deployed SaaS application, mobile app, authentication backend, public documentation website, or JARVIS integration as a completion requirement.
+
+**Verdict: strong repository foundation; core research coverage drafted; evidence acceptance and breadth expansion remain.** The repository is not yet fully human-verified or comprehensive across every creative discipline. Automated code quality is substantially stronger than the human-verified research evidence.
+
+## Repository snapshot
+
+- Default branch: `main`
+- Audited revision before this report: `dd468a15257f06889cb712161f730266328f678f`
+- Tracked repository tree: 290 files
+- Research corpus: 24 source works (19 PDFs, 5 EPUBs), 2,445,549 extracted words, 11,288 indexed passages
+- Chapter/major-section synthesis: 311 concise drafts
+- Locator register: 264 locator candidates
+- Private PDFs, EPUBs, extracted full text and SQLite corpus are not present in the public Git tree.
+- The GitHub repository is public. The MIT license applies to the repository's own licensable code/documentation; it does not grant rights to redistribute third-party books or their protected contents.
+
+## What is implemented
+
+### Primary library
+- Knowledge-first charter, topic index, editorial quality standard and reusable entry template.
+- Cross-source operational principles and applied patterns/anti-patterns.
+- Guides for product discovery, user research, IA/navigation, forms, interaction states, visual hierarchy/layout, design review, accessibility, frontend and performance.
+- Source-specific notes and 311 concise chapter/major-section synthesis drafts across all 24 sources.
+- Local SQLite FTS5 retrieval, bounded context generation, source locator reporting and source-corpus audit tooling.
+- Current cross-check notes for WCAG 2.2, CSS, React/Next.js and Core Web Vitals.
+- Private corpus boundary documented; full source files and extracted body text are not committed.
+
+### Supporting references
+- Design tokens, Figma export workflow and React component package.
+- Next.js starter, component lab, browser test harness and screenshot baselines.
+- Agent instruction files and optional local MCP adapter.
+- Video/reel production playbook, templates, caption validator, Remotion starter and a 30-second vertical introduction reel.
+
+## Verification evidence
+
+The previous complete CI run, [#118](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47630683035), passed all four jobs: React library, Next.js starter (including Playwright and rendered-route viewport audit), Remotion starter and MCP adapter.
+
+Previously recorded local automated checks:
+- 77 Python tests passed; 6 skipped.
+- 28 semantic-token contrast checks passed.
+- Figma token export check current.
+- 171 Markdown links checked with zero missing in the checked set.
+- SQLite integrity passed; all 24 source files indexed.
+- No private PDFs, EPUBs, extracted text or SQLite corpus tracked by Git.
+- Reel metadata and representative frames inspected; reel is silent.
+
+**Important:** CI run #118 verifies the earlier revision. Documentation commits after it triggered later runs; those runs were still in progress at the time of this audit. Do not infer that a later commit passed CI until its own run completes.
+
+## Defects found and repaired during this audit
+
+The source register contained two empty synthesis references:
+- *Thinking with Type* had a missing path to its three-section synthesis.
+- *The Elements of Typographic Style* had a missing path to its 11-chapter synthesis.
+
+Both references were repaired in the source register. The repair is committed separately; its own CI run must complete before it is considered verified by CI.
+
+## Remaining work — prioritized
+
+### P0 — Finish the core library's evidence acceptance
+
+1. **Human source verification of the 311 drafts.** Review each draft against the supplied source passage(s), check the relevant page/section and figures, verify the interpretation, and record reviewer/date/status. A heading locator or text extraction is not proof that the underlying chapter was read. Prioritize OCR-derived *The Design of Everyday Things* headings, scan/image-heavy grid books, and all PDF physical-page candidates.
+2. **Resolve exact local-file provenance for two works.** *Refactoring UI* and *The Mom Test* are confidently identified as works, but the exact supplied digital revision/printing and publisher-file match remain unverified. Preserve that distinction if provenance cannot be recovered.
+3. **Run the owner's five-task acceptance session.** The owner acceptance table is still marked Not run. A maintainer smoke test is recorded, but it is not owner acceptance. Complete navigation, source finding, context generation, sampled locator verification and adding a knowledge entry; record actual evidence.
+4. **Audit existing notes for claim quality.** Check attribution, claim type, source locator precision, stale technical advice, applicability, counterexamples, trade-offs, copyright-safe paraphrase and testable acceptance criteria. The editorial checklist exists, but its review is not complete across every note.
+5. **Refresh the official-source register.** The source list's review date is 2026-12-05 and it already contains useful primary links. Continue the documented queue for browser/framework/design-tool changes, fonts/images/media, privacy obligations in target jurisdictions, motion and platform rules. Record checked dates and superseded guidance.
+
+### P1 — Close the stated creative-library breadth gaps
+
+The current library is strongest in software/frontend, product/UI/UX, typography/grid, accessibility, content design and video/reels. The README's broad ambition includes presentations, graphics and other digital content, but these areas do not yet have equally deep dedicated playbooks. Add evidence-led guides only where they support actual use:
+- Brand identity and visual identity systems (positioning, logo systems, typography/color governance, usage and asset handoff).
+- Graphic design for static assets: posters, social cards, infographics, editorial layouts and visual explanation.
+- Presentation and pitch-deck design: narrative, slide architecture, data storytelling, speaker delivery and export/accessibility.
+- Motion design and animation beyond the current introductory video/reel workflow.
+- Audio and voice production: script-to-voice, recording, editing, sound design, loudness and rights.
+- Illustration, iconography, image direction and media licensing.
+- Platform-specific social publishing and measurement beyond generic growth guidance.
+
+These are breadth improvements, not proof that the existing software and video work is broken.
+
+### P1 — Improve research and retrieval reliability
+
+- Make the real-corpus audit reproducible on the owner's machine and record its output with a dated manifest; GitHub CI cannot validate private local source files that are intentionally absent from the repository.
+- Add per-draft metadata for evidence span, locator type, confidence, source-page review state, figure review state and reviewer. Avoid treating 311 draft files as a single binary completion count.
+- Add automated checks for source-register completeness, note-to-index reachability, duplicate/missing synthesis paths, empty link targets, stale checked dates and contradictory coverage counts.
+- Run a clean external clone/setup on a second machine or clean environment to verify that public instructions do not depend on owner-local assets.
+- Reconcile the 46 unchecked roadmap boxes. Many are duplicates or optional component, device, deployment, backend, Figma and AI-integration tasks. Maintain one canonical backlog and label each item core, optional, deferred or out of scope.
+
+### P2 — Optional integrations and distribution
+
+Only pursue these if they serve an actual project:
+- Figma file/Variables/Tokens Studio round-trip; current JSON export validation is not a live Figma round-trip.
+- Paired AI-tool benchmarks with identical tasks, saved outputs and human-reviewed scorecards; framework/unit tests are not benchmark results.
+- Manual screen-reader, keyboard and zoom/reflow testing for the optional reading surfaces and component examples. A phone is not required for the Markdown library baseline.
+- Real-user/participant sessions for optional UI starters or when evaluating whether the library improves design outcomes.
+- Live documentation/showcase deployment, domain, crawl/indexing and analytics; not required for a personal local-first library.
+- React package registry publication, backend integrations, auth, virtualized data tables, expanded component patterns and JARVIS integration; deferred or application-specific.
+
+## Roadmap hygiene findings
+
+The implementation roadmap contains 220 checked and 46 unchecked checklist entries. The unchecked set is not a clean list of 46 core blockers: it repeats screen-reader/device testing, virtualization, paired AI trials and other optional tasks in multiple sections. Several items are explicitly deferred or application-level. Consolidate them before using the checkbox count as a progress metric.
+
+## Release and privacy decisions
+
+- The repository is public. Confirm that this is intentional for a personal research library; do not upload the private book corpus.
+- Keep attribution and copyright boundaries clear. The MIT license for repository-authored material does not license source-book text, figures, or publisher assets.
+- The 30-second intro reel is silent and has not been published or measured on a target platform. It is a sample deliverable, not a validated growth asset.
+
+## Completion definition
+
+UDI's **core library baseline** can be called complete when the owner acceptance session passes, all 311 drafts have documented source-review status (including explicit exceptions), unresolved file provenance is accurately bounded, high-priority notes pass the editorial audit, and corpus integrity is reproducible.
+
+UDI's **broader creative intelligence library** requires the P1 creative-domain guides selected for the owner's real use cases. Optional device, Figma, deployment, backend and paired-AI work must remain separate acceptance tracks.
+
+No claim of universal design quality, guaranteed usability, virality, ranking, or fully autonomous AI performance is supported by this repository.
