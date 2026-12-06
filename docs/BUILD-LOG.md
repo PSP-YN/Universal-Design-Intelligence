@@ -554,3 +554,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Documented the local tarball distribution contract, React peer dependency, ESM/types/CSS export guarantees and package-content boundary.
 - Added a 0.1.0 changelog and SemVer/release checklist with packed-consumer verification.
 - Marked the local distribution model complete; npm registry publication remains intentionally separate and requires an explicit registry/credential decision.
+
+
+## 2026-12-06 — Secure application integration guidance
+
+- Added a production-boundary guide for server-verified identity, deny-by-default authorization, tenant-scoped queries, Server Actions/Route Handlers, input validation, cache isolation, abuse controls and privacy-minimized observability.
+- Added a security test matrix covering authentication, cross-tenant access, authorization, validation, caching, abuse controls, safe errors, idempotency and uploads.
+- Added a searchable documentation-portal guide and linked the security contract from the repository README.
+- Kept provider-specific runnable integrations and security tests open; the static projects API remains a local fixture and was not represented as production-ready.
