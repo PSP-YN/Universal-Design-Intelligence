@@ -705,3 +705,21 @@ test("academic mini-project template explains deliverables, workflow and integri
     expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
+
+test("visual baselines: component theme states and open dialog", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/components", { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }" });
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  await page.evaluate(() => document.querySelectorAll("nextjs-portal").forEach((node) => node.remove()));
+  const themeSection = page.locator(".lab-section").filter({ hasText: "Theme, contrast and density" });
+  await expect(themeSection).toHaveScreenshot("component-theme-light.png", { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.03 });
+  await page.getByLabel("Theme").selectOption("dark");
+  await page.getByLabel("High contrast").check();
+  await expect(themeSection).toHaveScreenshot("component-theme-dark-high-contrast.png", { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.03 });
+  const dialogSection = page.locator(".lab-section").filter({ hasText: "Dialog" });
+  await dialogSection.getByRole("button", { name: "Open example dialog" }).click();
+  await expect(page.getByRole("dialog", { name: "Confirm workspace action" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Confirm workspace action" })).toHaveScreenshot("component-dialog-open.png", { animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.03 });
+});

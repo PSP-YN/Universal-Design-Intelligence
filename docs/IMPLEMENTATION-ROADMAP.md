@@ -49,7 +49,7 @@
 - [x] Add responsive overflow checks from 320px through 1440px and axe scans for dark high-contrast and open mobile navigation states.
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
-- [ ] Expand visual baselines to additional component states, themes and responsive breakpoints.
+- [x] Expand visual baselines to component theme controls in light and dark/high-contrast modes and an open dialog; manual screen-reader/physical-device validation remains open.
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [ ] Publish versioned packages or define a stable local workspace distribution model
 - [ ] Manual keyboard-only, screen-reader and user task evaluation
@@ -229,7 +229,7 @@
 - [x] Stable screenshot preparation disables motion and caret rendering and waits for document fonts.
 - [x] Seven viewport widths (320, 360, 390, 768, 1024, 1280, 1440) checked for document/body horizontal overflow.
 - [x] Automated axe scans for dark high-contrast workspace settings and the open mobile navigation dialog.
-- [ ] Add baselines for light/dark/high-contrast component states and common form/table/dialog states.
+- [x] Add baselines for light/dark/high-contrast component states and dialog state; form/table state baselines remain future coverage.
 - [x] Generate and commit the Ubuntu Chromium baseline artifact; validate strict same-runner comparisons in the pinned Playwright 1.65.2 Noble container.
 - [x] Add Firefox/WebKit screenshot baselines for the same representative visual states.
 - [ ] Manual visual review at 200%/400% zoom, touch and real-device testing.

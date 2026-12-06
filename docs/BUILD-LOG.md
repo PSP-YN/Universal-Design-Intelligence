@@ -540,3 +540,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added framework-neutral project brief, report outline, validation/ethics checklist, demo runbook, presentation outline and claim/source register.
 - Added a responsive `/templates/academic` route with clear navigation, deliverables, workflow and academic-integrity boundaries.
 - Added sitemap coverage and a cross-browser route test for key sections and 320–1440px layout behavior.
+
+
+## 2026-12-06 — Component visual regression expansion
+
+- Added per-engine screenshot assertions for component theme controls in light and dark/high-contrast modes and an open native dialog.
+- Expanded the Playwright suite to 72 tests per engine (216 total across Chromium, Firefox and WebKit).
+- Updated roadmap and user-facing test coverage counts; generated three per-engine screenshot baselines for each of the new component states. Human visual and assistive-technology review remains open.
