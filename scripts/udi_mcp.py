@@ -39,10 +39,13 @@ def search_udi_knowledge(query: str, limit: int = 8, source: str = "") -> dict[s
     if source and len(source) > 160:
         raise ToolError("source filter must be at most 160 characters")
     bounded_limit = max(1, min(int(limit), 20))
-    rows = search_knowledge.search(query, bounded_limit, source)
+    index_available = search_knowledge.DB.exists()
+    # A clean clone intentionally has no private index. Treat that as an empty
+    # result, not a tool crash; the user can build the private index locally.
+    rows = search_knowledge.search(query, bounded_limit, source) if index_available else []
     return {
         "count": len(rows),
-        "index_available": search_knowledge.DB.exists(),
+        "index_available": index_available,
         "results": [
             {"source": book, "locator": locator, "snippet": snippet}
             for book, locator, snippet in rows

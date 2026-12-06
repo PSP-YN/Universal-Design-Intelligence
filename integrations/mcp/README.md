@@ -12,7 +12,7 @@ python3 -m venv .venv-udi-mcp
 .venv-udi-mcp/bin/python -m pip install -r integrations/mcp/requirements.txt
 ```
 
-Build the private local research index if it is not present:
+The adapter can start without the private index (search returns an explicit empty result). Build the private local research index to enable corpus search:
 
 ```bash
 python3 scripts/build_knowledge_index.py

@@ -40,6 +40,9 @@ class UdiMcpTests(unittest.TestCase):
         payload = result.structured_content
         self.assertLessEqual(payload["count"], 2)
         self.assertEqual(payload["count"], len(payload["results"]))
+        if not payload["index_available"]:
+            self.assertEqual(payload["results"], [])
+            return
         for item in payload["results"]:
             self.assertTrue(item["source"])
             self.assertTrue(item["locator"])
