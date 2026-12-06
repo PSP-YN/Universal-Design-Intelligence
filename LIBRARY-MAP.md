@@ -1,4 +1,6 @@
-# UDI Library Map
+# UDI Knowledge Library Map
+
+UDI is a knowledge library first. Its index is [`library/INDEX.md`](library/INDEX.md); use [`library/EDITORIAL-QUALITY-STANDARD.md`](library/EDITORIAL-QUALITY-STANDARD.md) for every substantive entry. Templates, code and integrations are supporting references only.
 
 ## 00 — Operating system
 - Project intake, scope tiers, constraints, definition of done
@@ -77,7 +79,7 @@
 - Content QA, link checks, metadata and schema validation
 - Release checklist and rollback plan
 
-## 12 — Templates and reference implementations
+## 12 — Optional templates and reference implementations
 - Student mini-project
 - Hackathon submission/event website
 - Startup marketing site
