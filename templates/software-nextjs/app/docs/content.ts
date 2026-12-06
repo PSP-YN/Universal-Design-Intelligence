@@ -63,6 +63,18 @@ export const guides: Guide[] = [
     ]
   },
   {
+    slug: "secure-integrations", title: "Secure application integrations", category: "Implementation", summary: "Extend the starter with server-verified identity, tenant-scoped authorization, safe mutations, protected caching and security tests.", readingTime: "9 min",
+    sections: [
+      { title: "Know the demo boundary", body: "The starter projects API is a fixed in-memory fixture. It validates query parameters but does not authenticate callers, authorize records, isolate tenants, persist data or rate-limit requests. Do not connect customer data until these controls exist." },
+      { title: "Use a server-only identity adapter", body: "Verify sessions/tokens with the selected identity provider's server SDK. Derive user, tenant and role claims from that verified identity, never from form data, query parameters, local storage or React props. Keep privileged keys server-only and outside NEXT_PUBLIC variables." },
+      { title: "Authorize every resource operation", body: "Treat every Route Handler and Server Action as a public entry point. Deny by default, check the exact action and resource on the server, and scope database reads/writes by the verified tenant in the query itself. Hiding a button is not authorization; changing an object ID must not expose another tenant's data." },
+      { title: "Validate and mutate safely", body: "Client validation improves feedback; server validation is authoritative. Enforce size, type, enum, range and unknown-key rules; use parameterized queries and database constraints. Re-fetch and authorize the target within sensitive write flows, and make retries safe for non-idempotent actions." },
+      { title: "Protect cache and operational boundaries", body: "Do not share user-specific cached responses across identities or tenants. Clear client query caches on sign-out and account/tenant switch. Apply rate limits, body limits, pagination ceilings and timeouts at a trusted server/edge boundary. Keep secrets and raw personal content out of logs." },
+      { title: "Test denied paths, not just success", body: "Test missing/expired sessions, insufficient permissions, cross-tenant ID substitution, invalid payloads, cache isolation, rate limits, duplicate submissions and safe error responses. Assert persisted state as well as HTTP/action results. See docs/SECURE-INTEGRATION-PATTERNS.md for the complete security matrix and production gate." },
+      { title: "Production boundary", body: "A successful build, browser suite or axe scan does not establish authentication, authorization, tenant isolation or production security. The provider, database, deployment, privacy policy and incident response must be selected and reviewed for each consuming application." }
+    ]
+  },
+  {
     slug: "growth-measurement", title: "Product growth and measurement", category: "Growth", summary: "Define event taxonomies, meaningful funnels, privacy-aware analytics, controlled experiments and search/AI referral measurement.", readingTime: "8 min",
     sections: [
       { title: "Measure user outcomes", body: "Choose metrics that inform a product decision. Define the population, event, denominator, time window, owner, source and limitations before building a dashboard." },
