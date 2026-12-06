@@ -41,7 +41,7 @@ Review status: targeted retrieval from the supplied PDF, not an exhaustive revie
 - PDF locator 69: do not assume every screen region must be filled.
 - PDF locator 72, “Grids are overrated”: a 12-column grid can simplify layout, but the source cautions against using it as a default solution for every composition.
 - PDF locator 86: avoid ambiguous spacing; spacing relationships should clarify grouping.
-- PDF locator 91: examples connect layout alignment with the spacing/sizing scale.
+- PDF locator 91: the type scale is presented as coordinated with the spacing/sizing scale.
 
 **Application**
 - Define a limited spacing scale and use it consistently; introduce exceptions only when content relationships require them.
