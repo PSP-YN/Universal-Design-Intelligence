@@ -57,10 +57,13 @@ This index records where each source contributes to UDI's current source-specifi
 ## Coverage status
 
 - All 24 source identities are represented in the operational catalogue and at least one selected synthesis/domain note.
-- Chapter-by-chapter syntheses are now present for all 21 chapters of *About Face*, all 21 chapters of *CSS: The Definitive Guide*, all 12 chapters of *A Web for Everyone*, all seven chapters of *The Design of Everyday Things*, all 12 chapters of *Learning React*, all 12 chapters of *Web Performance in Action*, all nine chapters of *Strategic Writing for UX*, all 13 chapters of *Don't Make Me Think, Revisited*, all eight chapters of *The Mom Test* and all nine major sections of *Refactoring UI*. *Designing User Interfaces* has 11 concise chapter syntheses and one explicitly provisional entry.
-- Other sources have targeted chapter-level/domain notes, not exhaustive chapter-by-chapter synthesis.
-- This is not exhaustive chapter-by-chapter coverage. Remaining work is to expand selected notes where a task or source requires deeper evidence, and to retain current-specification checks for technical claims.
+- Fourteen source works have complete chapter-by-chapter or major-section syntheses: *About Face* (21), *A Web for Everyone* (12), *The Design of Everyday Things* (7), *CSS: The Definitive Guide* (21), *Don't Make Me Think, Revisited* (13), *Learning React* (12), *Web Performance in Action* (12), *Mapping Experiences* (14), *Lean UX* (19), *Content Design* (10), *Observing the User Experience* (19), *Strategic Writing for UX* (9), *The Mom Test* (8) and *Refactoring UI* (9 major sections).
+- Two additional sources have partial chapter coverage: *Designing User Interfaces* (11/12; Chapter 6 provisional) and *Inclusive Design for a Digital World* (8/12; Chapters 4, 6, 8 and 12 are TOC-only provisional entries).
+- Eight source documents still have selected domain notes but no complete chapter-by-chapter synthesis: *Designing Data-Intensive Applications*, *Nudge*, *Grid Systems in Graphic Design*, *Making and Breaking the Grid*, *Thinking with Type*, *The Elements of Typographic Style*, *HTML & CSS QuickStart Guide* and *Thinking with Types*.
+- There are 205 completed concise chapter or major-section syntheses across sixteen source works. Five chapter entries remain provisional. The 250-entry locator inventory is not equivalent to 250 verified chapter summaries; PDF text-layer, printed-page, EPUB and OCR locator types have different verification limits.
+- Exact page-image verification, real participant testing, physical-device testing and assistive-technology review remain separate requirements. The exact supplied digital editions of *The Mom Test* and *Refactoring UI* remain unresolved.
 
+- This is not exhaustive coverage of all 24 source documents.
 
 ## New cross-source applied pattern synthesis
 
