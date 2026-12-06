@@ -192,7 +192,7 @@ This section supersedes the older page-image and provenance statements in the ea
 - Base Python suite: 76 passed, 6 optional MCP tests skipped because the base interpreter lacks the optional SDK.
 - Separate MCP environment: all 6 MCP tests passed. Combined distinct passing tests: 82.
 - Latest completed full CI run at this update: run 47640521441 (commit e9aa5b8), all four jobs succeeded. Newer commits have their own workflows; the workflow for the current HEAD must complete before the current revision is called CI-verified.
-- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 301/311 entries (148 PDF physical-page, 78 printed-page and 75 EPUB section locators); 10 entries still need a locator or a deliberate no-locator disposition. The latest register pass mapped all 19 Lean UX chapter starts to exact EPUB navigation targets and added three Thinking with Type section-start locators. The supplied Content Design EPUB navigation exposes only Chapters 1–3 and 6–10; Chapters 4–5 remain unresolved rather than receiving guessed locations. All 311 source-text, figure and claim review states remain not_started.
+- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 303/311 entries (148 PDF physical-page, 80 printed-page and 75 EPUB section locators); 8 entries still need a locator or a deliberate no-locator disposition. The latest register pass mapped all 19 Lean UX chapter starts to exact EPUB navigation targets and added three Thinking with Type section-start locators. The supplied Content Design EPUB navigation exposes only Chapters 1–3 and 6–10; Chapters 4–5 remain unresolved rather than receiving guessed locations. All 311 source-text, figure and claim review states remain not_started.
 
 ### Remaining acceptance gates
 1. CORE-01: all 311 synthesis entries still have not_started source-text, figure and claim review states. They need a source-backed editorial review with reviewer/date/evidence.
@@ -212,14 +212,14 @@ The authoritative status is docs/validation/REMAINING-WORK-REGISTER.md. Do not l
 - Lean UX: all 19 chapter headings now map to their own EPUB chapter file and anchor. The previous register had only a foreword locator, so this recovers 18 additional chapter locators without changing source-review states.
 - Thinking with Type: added exact TOC section-start locators for Letter (printed p. 10), Text (p. 84) and Grid (p. 148).
 - Content Design: the supplied EPUB spine/navigation contains Chapter 1–3 and 6–10; it does not expose chapter-start targets for Chapters 4–5. Those two chapter headings remain unresolved.
-- Current manifest locator coverage: 301/311 (96.8%): 148 PDF physical-page, 78 printed-page and 75 EPUB section locators; 10 entries remain unknown. All 311 source-text, figure and claim review states remain not_started.
+- Current manifest locator coverage: 303/311 (97.4%): 148 PDF physical-page, 80 printed-page and 75 EPUB section locators; 8 entries remain unknown. All 311 source-text, figure and claim review states remain not_started.
 - This is locator metadata recovery only. It does not constitute reading or validating the source passages, figures or synthesis claims.
 
 
 ### Additional EPUB chapter-anchor recovery — 2026-12-06
 
 - Parsed the HTML & CSS QuickStart Guide EPUB's own contents document and verified all 17 chapter-start links against the chapter XHTML targets. Added one exact `textNNNNN.html#anchor` locator for each synthesis heading, including the book's actual Chapter 9 heading, Position and Layout.
-- Current manifest locator coverage: 301/311 (96.8%): 148 PDF physical-page, 78 printed-page and 75 EPUB section locators; 10 entries remain unknown.
+- Current manifest locator coverage: 303/311 (97.4%): 148 PDF physical-page, 80 printed-page and 75 EPUB section locators; 8 entries remain unknown.
 - Remaining unknowns are concentrated in Content Design (10), Designing User Interfaces (1), Grid Systems in Graphic Design (8), Making and Breaking the Grid (17), Nudge: The Final Edition (15) and Refactoring UI (6).
 - No review state was changed: all 311 source-text, figure and claim review states remain not_started. EPUB anchors identify navigation locations only; they do not validate the content of the synthesis.
 
@@ -231,5 +231,12 @@ The authoritative status is docs/validation/REMAINING-WORK-REGISTER.md. Do not l
 - Recovered 17 major-section file locators for *Making and Breaking the Grid* from the supplied EPUB spine: introduction, all major sections in Parts I and II, and exhibits. These are file-level EPUB locators, not paragraph anchors.
 - Recovered six targeted PDF page locators for *Refactoring UI* from the existing source-specific evidence notes (PDF physical pages 8, 30, 55, 98, 119 and 160). Exact supplied digital revision remains unverified.
 - Reconciled the Content Design manifest against the actual EPUB navigation: Chapters 1–3 and 6–10 have exact section-file locators; Chapters 4–5 are absent from the supplied navigation and remain unresolved.
-- Current manifest locator coverage: 301/311 (96.8%): 148 PDF physical-page, 78 printed-page and 75 EPUB section locators; 10 entries remain unknown. The remaining eight Grid Systems entries lack legible page numbers in the supplied scan/TOC, and two Content Design chapter targets are absent from the supplied EPUB navigation.
+- Current manifest locator coverage: 303/311 (97.4%): 148 PDF physical-page, 80 printed-page and 75 EPUB section locators; 8 entries remain unknown. The remaining eight Grid Systems entries lack legible page numbers in the supplied scan/TOC, and two Content Design chapter targets are absent from the supplied EPUB navigation.
 - All 311 source-text, figure and claim review states remain not_started. These improvements resolve navigation metadata only; they do not verify synthesis claims or complete figure review.
+
+
+### Content Design TOC recovery — 2026-12-06
+
+The supplied EPUB archive contains only navigation/spine sections for Chapters 1–3 and 6–10, but its extracted contents page explicitly lists Chapter 4 “User Stories and Job Stories” at printed page 91 and Chapter 5 “Bringing Your Organisation with You” at printed page 109. Those two entries now have TOC printed-page locators, clearly distinguished from EPUB section-file locators. The EPUB archive still lacks the corresponding Chapter 4 and Chapter 5 content files, so the actual chapter text cannot be reviewed from this supplied copy.
+
+Current manifest locator coverage is 303/311 (97.4%): 148 PDF physical-page, 80 printed-page and 75 EPUB section locators; eight Grid Systems in Graphic Design entries remain without defensible page numbers because the supplied scan's relevant TOC page numbers are not legible. All 311 source-text, figure and claim review states remain not_started.

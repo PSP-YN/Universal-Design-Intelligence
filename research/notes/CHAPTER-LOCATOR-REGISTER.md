@@ -120,6 +120,8 @@ python3 scripts/audit_source_corpus.py
   - Chapter 8 — Pair Writing — EPUB section index_split_007.html
   - Chapter 9 — Crits — EPUB section index_split_008.html
   - Chapter 10 — Finished Pages — EPUB section index_split_009.html
+  - Chapter 4 — User Stories and Job Stories — TOC printed p. 91; supplied EPUB has no Chapter 4 spine section
+  - Chapter 5 — Bringing Your Organisation with You — TOC printed p. 109; supplied EPUB has no Chapter 5 spine section
 
 ### Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 227,806; extracted text: `research/extracted/Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.txt`
