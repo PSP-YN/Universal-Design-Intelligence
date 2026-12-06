@@ -112,6 +112,14 @@ python3 scripts/audit_source_corpus.py
   - Chapter 8 — EPUB section index_split_007.html
   - Chapter 9 — EPUB section index_split_008.html
   - Chapter 10 — EPUB section index_split_009.html
+  - Chapter 1 — Why Content Design Matters — EPUB section index_split_002.html
+  - Chapter 2 — The Science of Reading — EPUB section index_split_003.html
+  - Chapter 3 — Content Discovery and Research — EPUB section index_split_004.html
+  - Chapter 6 — Designing Content — EPUB section index_split_005.html
+  - Chapter 7 — Writing Content — EPUB section index_split_006.html
+  - Chapter 8 — Pair Writing — EPUB section index_split_007.html
+  - Chapter 9 — Crits — EPUB section index_split_008.html
+  - Chapter 10 — Finished Pages — EPUB section index_split_009.html
 
 ### Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 227,806; extracted text: `research/extracted/Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.txt`
@@ -141,6 +149,7 @@ python3 scripts/audit_source_corpus.py
   - Chapter 3 — Explanation to Typography — PDF physical page 91; chapter heading verified in extracted text
   - Chapter 4 — Visual Design Basics — PDF physical page 125; chapter heading verified in extracted text
   - Chapter 5 — Thinking User Interaction — PDF physical page 172; chapter heading verified in extracted text
+  - Chapter 6 — Know Your Habits — PDF physical page 270; chapter opening and first section checked in extracted text (pp. 270–278)
   - Chapter 7 — Usability — PDF physical page 284; chapter heading verified in extracted text
   - Chapter 8 — Interface Elements — PDF physical page 305; chapter heading verified in extracted text
   - Chapter 9 — Foreword to E-Commerce — PDF physical page 346; chapter heading verified in extracted text
@@ -294,8 +303,26 @@ python3 scripts/audit_source_corpus.py
 - Format: EPUB; extracted words: 63,043; extracted text: `research/extracted/Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/MAKING-AND-BREAKING-THE-GRID-CHAPTER-SYNTHESIS.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
 - Coverage state: **17 major-section syntheses drafted from the supplied third-edition EPUB TOC and text; image-example review remains open**
-- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Cover — EPUB section xhtml/01_Cover.xhtml
+- Chapter/section locators (EPUB spine section files verified against the supplied EPUB; section-level file locations, not page- or paragraph-level evidence):
+  - Introduction — Thoughts on Structure — EPUB section xhtml/04_Introduction.xhtml
+  - Introduction — Thoughts on Structure (`OEBPS/xhtml/04_Introduction.xhtml`) — EPUB section xhtml/04_Introduction.xhtml
+  - Coming to Order and the history of the grid in visual communication — EPUB section xhtml/05_Part01.xhtml
+  - Understanding Grids — EPUB section xhtml/05_Part01.xhtml
+  - The basics of structured organization — EPUB section xhtml/05_Part01.xhtml
+  - Building a Grid — EPUB section xhtml/05_Part01.xhtml
+  - Making the structure that suits your needs — EPUB section xhtml/05_Part01.xhtml
+  - Using a Grid — EPUB section xhtml/05_Part01.xhtml
+  - Considerations and Best Practices — EPUB section xhtml/05_Part01.xhtml
+  - Exhibits — Design Projects Based on Grids — EPUB section xhtml/05_Part01a.xhtml
+  - Exhibits — Design Projects Based on Grids (`OEBPS/xhtml/05_Part01a.xhtml`) — EPUB section xhtml/05_Part01a.xhtml
+  - On the Other Hand and a historical survey of non-structural design tendencies — EPUB section xhtml/06_Part02.xhtml
+  - Alternative Architectures — EPUB section xhtml/06_Part02.xhtml
+  - Structure Beyond Grid Structure — EPUB section xhtml/06_Part02.xhtml
+  - Intuitive, Relational, and Conceptual — EPUB section xhtml/06_Part02.xhtml
+  - Liberating Layout Strategies — EPUB section xhtml/06_Part02.xhtml
+  - Considering the practical in the impractical — EPUB section xhtml/06_Part02.xhtml
+  - Reconciling Usability and Weirdness — EPUB section xhtml/06_Part02.xhtml
+  - Exhibits — Design Projects Without Grids — EPUB section xhtml/06_Part02.xhtml
 
 ### Mapping Experiences (James Kalbach) (z-library.sk, 1lib.sk, z-lib.sk).epub
 - Format: EPUB; extracted words: 96,429; extracted text: `research/extracted/Mapping Experiences (James Kalbach) (z-library.sk, 1lib.sk, z-lib.sk).txt`
@@ -324,9 +351,23 @@ python3 scripts/audit_source_corpus.py
 ### Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 112,559; extracted text: `research/extracted/Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md`, `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
-- Coverage state: **15/15 chapter syntheses drafted from the supplied final-edition text and TOC; Chapter 8 heading checked against PDF scan image at physical page 24; other chapter locators and synthesis claims remain for human review**
-- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 8 — Econs and Humans: Why Nudges Can Help — PDF physical page 24; section/chapter heading image checked
+- Coverage state: **15/15 chapter syntheses drafted; all 15 chapter-opening headings located in the supplied PDF text layer; Chapter 8 opening also image-checked; full source-passage and claim review remains open**
+- Chapter/section locators (PDF physical pages identified from chapter-number/title headings; locator mapping is not claim verification):
+  - Chapter 1 — Biases and Blunders — PDF physical page 36
+  - Chapter 2 — Resisting Temptation — PDF physical page 60
+  - Chapter 3 — Following the Herd — PDF physical page 74
+  - Chapter 4 — When Do We Need a Nudge? — PDF physical page 99
+  - Chapter 5 — Choice Architecture — PDF physical page 110
+  - Chapter 6 — But Wait, There’s More — PDF physical page 135
+  - Chapter 7 — Smart Disclosure — PDF physical page 141
+  - Chapter 8 — #Sludge — PDF physical page 153; chapter-opening heading image checked
+  - Chapter 9 — Save More Tomorrow — PDF physical page 178
+  - Chapter 10 — Do Nudges Last Forever? Perhaps in Sweden — PDF physical page 196
+  - Chapter 11 — Borrow More Today: Mortgages and Credit Cards — PDF physical page 213
+  - Chapter 12 — Insurance: Don’t Sweat the Small Stuff — PDF physical page 230
+  - Chapter 13 — Organ Donations: The Default Solution Illusion — PDF physical page 243
+  - Chapter 14 — Saving the Planet — PDF physical page 269
+  - Chapter 15 — Much Ado About Nudging — PDF physical page 296
 
 ### Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 191,776; extracted text: `research/extracted/Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.txt`
@@ -367,6 +408,12 @@ python3 scripts/audit_source_corpus.py
   - Working with Images — TOC printed p. 173
   - Finishing Touches — TOC printed p. 191
   - Leveling Up — TOC printed p. 215
+  - Start from the problem and the content — PDF physical page 8; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
+  - Visual hierarchy and emphasis — PDF physical page 30; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
+  - Layout, spacing and responsive composition — PDF physical page 55; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
+  - Typography and legibility — PDF physical page 98; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
+  - Color systems and semantic communication — PDF physical page 119; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
+  - Surface detail and visual consistency — PDF physical page 160; targeted text-layer locator recorded in REFRACTORING-UI-CHAPTER-NOTES.md
 
 ### Strategic Writing for UX Drive Engagement, Conversion, and Retention with Every Word (Torrey Podmajersky) (z-library.sk, 1lib.sk, z-lib.sk).pdf
 - Format: PDF; extracted words: 49,147; extracted text: `research/extracted/Strategic Writing for UX Drive Engagement, Conversion, and Retention with Every Word (Torrey Podmajersky) (z-library.sk, 1lib.sk, z-lib.sk).txt`
