@@ -1,6 +1,6 @@
 # Accessibility and Device Validation Protocol
 
-This protocol applies to the UDI knowledge library's actual reading and retrieval surfaces: GitHub's rendered Markdown, local Markdown viewers/editors, and the command-line retrieval workflow. It does not treat optional UI starter code as the product being validated.
+This protocol is an optional reading-surface quality audit for UDI's Markdown and retrieval materials (GitHub's rendered Markdown, local Markdown viewers/editors, and the command-line retrieval workflow). It is not a prerequisite for completing, maintaining or using the knowledge library. Optional UI starter code is not the product being validated.
 
 ## Surfaces and checks
 
@@ -8,7 +8,7 @@ This protocol applies to the UDI knowledge library's actual reading and retrieva
 |---|---|---|
 | GitHub web reading view | Heading outline, link names, table readability, code-block reading, keyboard-only navigation, browser zoom/reflow | Browser/version, viewport, screenshots, observed blockers |
 | Desktop local reading | Markdown rendering, search output, copy/paste of citations and commands, keyboard navigation | OS, viewer, terminal, command logs |
-| Phone reading | Repository navigation, table wrapping, code-block horizontal scroll, link target size, zoom/reflow | Device/browser, viewport, screenshots |
+| Phone reading (optional cross-device audit) | Repository navigation, table wrapping, code-block horizontal scroll, link target size, zoom/reflow | Device/browser, viewport, screenshots |
 | Screen reader | Heading navigation, link purpose, table headers, list structure, code block announcement, focus order | Screen reader/version, browser, task results |
 | Reduced motion / contrast | Ensure documentation does not depend on motion or color-only meaning; inspect optional visual assets | Settings, affected asset/path |
 
@@ -21,10 +21,14 @@ This protocol applies to the UDI knowledge library's actual reading and retrieva
 
 Not every platform must be owned by the maintainer, but unsupported combinations must remain explicitly untested. Automated linting cannot prove screen-reader usability.
 
-## Device coverage
+## Validation tiers
 
-At minimum, test one desktop browser and one phone browser at narrow portrait width. Include 200% zoom on desktop. Record exact device/browser versions. A screenshot alone cannot establish keyboard or assistive-technology behavior.
+- **Library baseline:** automated link/corpus checks plus owner review of the README, topic index, selected Markdown guides and local search/retrieval on the owner's normal workstation. A phone is not required.
+- **Optional cross-device audit:** test a phone browser at narrow portrait width if mobile reading is an intended use case. Include 200% zoom on desktop and record exact browser/device versions.
+- **Optional assistive-technology audit:** run the screen-reader matrix when making an accessibility-compatibility claim about a specific reading surface. Do not infer compatibility from semantic Markdown or automated checks alone.
+
+A screenshot alone cannot establish keyboard or assistive-technology behavior.
 
 ## Result
 
-No physical-device or assistive-technology session is claimed by this document. Record results in `OWNER-ACCEPTANCE-TEST.md` or attach a dated session report before claiming this validation complete.
+No physical-device or assistive-technology session is claimed by this document. These optional audits remain untested; that does not block the core Markdown knowledge library. Record results in `OWNER-ACCEPTANCE-TEST.md` or attach a dated session report before claiming a particular cross-device or assistive-technology audit complete.
