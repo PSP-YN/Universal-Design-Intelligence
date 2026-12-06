@@ -21,6 +21,13 @@ TOPICS = {
     "journey": ["journey mapping", "experience mapping", "service blueprint", "storyboard", "touchpoint"],
     "architecture": ["data model", "reliability", "consistency", "replication", "failure handling", "schema"],
     "engineering": ["types", "type system", "generics", "dependent types", "type families", "TypeScript", "component API"],
+    "brand": ["brand identity", "visual identity", "logo system", "brand architecture", "positioning"],
+    "graphic": ["graphic design", "poster", "infographic", "social card", "editorial layout"],
+    "presentation": ["pitch deck", "presentation design", "slide design", "data storytelling", "speaker notes"],
+    "motion": ["motion design", "animation", "reduced motion", "motion graphics", "transition"],
+    "audio": ["audio production", "voiceover", "sound design", "mixing", "audio accessibility"],
+    "illustration": ["illustration", "iconography", "image direction", "image licensing", "alt text"],
+    "social": ["social publishing", "social media strategy", "content calendar", "platform publishing", "engagement measurement"],
 }
 TRIGGERS = {
     "research": ("research", "interview", "observe", "observation", "usability", "test users", "persona", "validate", "discovery", "contextual inquiry", "field study", "user research"),
@@ -33,6 +40,13 @@ TRIGGERS = {
     "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard", "user flow"),
     "architecture": ("architecture", "data model", "database", "reliability", "consistency", "offline", "latency", "replication"),
     "engineering": ("typescript", "haskell", "type system", "type-level", "types", "generics", "component api", "component library", "design tokens", "react component"),
+    "brand": ("brand", "branding", "visual identity", "logo system", "brand architecture", "brand guidelines"),
+    "graphic": ("graphic design", "poster", "infographic", "social card", "editorial layout", "thumbnail design"),
+    "presentation": ("pitch deck", "presentation", "slide design", "data storytelling", "speaker notes"),
+    "motion": ("motion design", "animation", "motion graphics", "reduced motion", "animated transition"),
+    "audio": ("audio", "voiceover", "voice over", "sound design", "podcast", "audio mixing", "narration"),
+    "illustration": ("illustration", "iconography", "icon system", "image direction", "image licensing", "art direction"),
+    "social": ("social media", "social publishing", "content calendar", "platform publishing", "social analytics", "reel publishing"),
 }
 
 RESEARCH_NOTE_FILES = {
@@ -43,6 +57,15 @@ RESEARCH_NOTE_FILES = {
     "content": "RESEARCH-AND-CONTENT-CHAPTER-NOTES.md",
     "research": "PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md",
     "journey": "RESEARCH-AND-CONTENT-CHAPTER-NOTES.md",
+}
+PLAYBOOK_FILES = {
+    "brand": "BRAND-IDENTITY-SYSTEMS.md",
+    "graphic": "GRAPHIC-DESIGN-AND-STATIC-ASSETS.md",
+    "presentation": "PRESENTATION-AND-PITCH-DECK-DESIGN.md",
+    "motion": "MOTION-DESIGN-AND-ANIMATION.md",
+    "audio": "AUDIO-VOICE-AND-SOUND-DESIGN.md",
+    "illustration": "ILLUSTRATION-ICONOGRAPHY-AND-IMAGE-DIRECTION.md",
+    "social": "SOCIAL-PUBLISHING-AND-MEASUREMENT.md",
 }
 CURRENT_ACCESSIBILITY_NOTE = "RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md"
 CURRENT_FRONTEND_NOTE = "CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md"
@@ -83,7 +106,7 @@ NON-NEGOTIABLES
 - Start from the real user, context, task and constraints. Never invent user research, analytics, personas, testimonials or product facts.
 - Distinguish evidence, assumptions, hypotheses and project decisions.
 - Produce a differentiated, coherent visual direction with explicit rationale; do not default to generic SaaS styling.
-- Cover information architecture, interaction design, visual hierarchy, typography, color, spacing, responsive behavior, content/microcopy, accessibility, performance and all important UI states.
+- Cover information architecture, interaction design, visual hierarchy, typography, color, spacing, responsive behavior, content/microcopy, accessibility, performance and all important UI states. For creative deliverables, also cover brand identity, graphic composition, presentations, motion, audio, illustration/media rights and platform-aware publishing when relevant.
 - Design loading, empty, error, success, disabled, permission, offline and destructive-action states when relevant.
 - Prefer semantic HTML/native controls; ensure keyboard, focus, touch and screen-reader behavior.
 - Make every visible control functional. No fake metrics, dead buttons or decorative interactions.
@@ -184,13 +207,20 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
             "research": ("research", "interview", "observe", "observation", "usability", "discovery", "customer", "contextual inquiry", "field study", "user research"),
             "frontend": ("react", "next.js", "nextjs", "css", "html", "forms", "form", "frontend", "front-end", "performance", "web vitals", "grid", "flexbox"),
             "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard"),
+            "brand": ("brand", "branding", "visual identity", "logo system", "brand architecture"),
+            "graphic": ("graphic design", "poster", "infographic", "social card", "editorial layout"),
+            "presentation": ("pitch deck", "presentation", "slide design", "data storytelling"),
+            "motion": ("motion design", "animation", "motion graphics", "reduced motion"),
+            "audio": ("audio", "voiceover", "sound design", "podcast", "narration"),
+            "illustration": ("illustration", "iconography", "image direction", "art direction"),
+            "social": ("social media", "social publishing", "content calendar", "platform publishing"),
         }.items()
         if any(term in text for term in terms)
     }
-    explicit_priority = ("frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
+    explicit_priority = ("brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
     if any(term in text for term in ("typography", "type scale", "type hierarchy", "grid system", "visual hierarchy", "composition")) and not any(term in text for term in ("css", "react", "next.js", "nextjs", "html", "frontend", "front-end")):
-        explicit_priority = ("visual", "interaction", "research", "accessibility", "content", "frontend", "journey")
-    fallback_priority = ("interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
+        explicit_priority = ("brand", "graphic", "visual", "interaction", "research", "accessibility", "content", "frontend", "journey")
+    fallback_priority = ("brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
     ordered_topics = [topic for topic in explicit_priority if topic in topics and topic in explicit]
     ordered_topics += [topic for topic in fallback_priority if topic in topics and topic not in ordered_topics]
     if mode == "research" and not explicit:
@@ -243,6 +273,8 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
                 add("TYPE-AND-GRID-DETAIL-NOTES.md")
             add("VISUAL-HIERARCHY-AND-LAYOUT.md")
             add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic in PLAYBOOK_FILES:
+            add(PLAYBOOK_FILES[topic])
         else:
             add(RESEARCH_NOTE_FILES.get(topic))
 
@@ -256,6 +288,8 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
             break
         if name.startswith("../research/notes/"):
             path = ROOT / "research" / "notes" / name.rsplit("/", 1)[-1]
+        elif name in PLAYBOOK_FILES.values():
+            path = ROOT / "docs" / "playbooks" / name
         elif name in {"VISUAL-HIERARCHY-AND-LAYOUT.md", "INFORMATION-ARCHITECTURE-AND-NAVIGATION.md", "FORM-DESIGN-AND-VALIDATION.md", "DESIGN-REVIEW-AND-QUALITY-VALIDATION.md"}:
             path = ROOT / "library" / name
         else:

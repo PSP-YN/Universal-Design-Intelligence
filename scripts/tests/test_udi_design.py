@@ -138,6 +138,23 @@ class UdiDesignTests(unittest.TestCase):
                 if query.startswith("Haskell"):
                     self.assertIn("Thinking_with_Types", sources[0])
 
+    def test_creative_playbooks_are_routed(self):
+        cases = [
+            ("design a brand identity system and logo rules", "brand", "BRAND-IDENTITY-SYSTEMS.md"),
+            ("create a graphic design poster and infographic", "graphic", "GRAPHIC-DESIGN-AND-STATIC-ASSETS.md"),
+            ("build a startup pitch deck presentation", "presentation", "PRESENTATION-AND-PITCH-DECK-DESIGN.md"),
+            ("create motion design and animation", "motion", "MOTION-DESIGN-AND-ANIMATION.md"),
+            ("produce a voiceover and audio sound design", "audio", "AUDIO-VOICE-AND-SOUND-DESIGN.md"),
+            ("create illustration and iconography direction", "illustration", "ILLUSTRATION-ICONOGRAPHY-AND-IMAGE-DIRECTION.md"),
+            ("plan social publishing and measurement", "social", "SOCIAL-PUBLISHING-AND-MEASUREMENT.md"),
+        ]
+        for task, topic, expected_note in cases:
+            with self.subTest(task=task):
+                topics = udi.selected_topics(task, "design")
+                self.assertIn(topic, topics)
+                notes = udi.select_research_notes(task, topics, "design")
+                self.assertIn(expected_note, [name for name, _ in notes])
+
 
 if __name__ == "__main__":
     unittest.main()
