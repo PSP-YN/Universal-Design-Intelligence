@@ -37,7 +37,7 @@ This index records where each source contributes to UDI's current source-specifi
 - [Don't Make Me Think, Revisited — all 13 chapter syntheses](DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md).
 - [Designing User Interfaces — chapter syntheses](DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md); Chapter 6 remains provisional pending locator/text recovery.
 - [CSS: The Definitive Guide — all 21 chapter syntheses](CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md).
-- [Strategic Writing for UX — all nine chapter syntheses](STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md).\n- [Learning React — all 12 chapter syntheses](LEARNING-REACT-CHAPTER-SYNTHESIS.md); current React 19 guidance supersedes historical API examples.\n- [Web Performance in Action — all 12 chapter syntheses](WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md); current performance standards supersede historical tooling/protocol examples.
+- [Strategic Writing for UX — all nine chapter syntheses](STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md).\n- [A Web for Everyone — all 12 chapter syntheses](A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md); local PDF page candidates still need image verification.\n- [The Design of Everyday Things — all seven chapter syntheses](DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md); OCR headings remain provisional pending scan-page checks.\n- [Learning React — all 12 chapter syntheses](LEARNING-REACT-CHAPTER-SYNTHESIS.md); current React 19 guidance supersedes historical API examples.\n- [Web Performance in Action — all 12 chapter syntheses](WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md); current performance standards supersede historical tooling/protocol examples.
 - [The Mom Test — all eight chapter syntheses](THE-MOM-TEST-CHAPTER-NOTES.md).
 - [Refactoring UI — nine major-section syntheses](REFRACTORING-UI-CHAPTER-NOTES.md).
 
@@ -57,7 +57,7 @@ This index records where each source contributes to UDI's current source-specifi
 ## Coverage status
 
 - All 24 source identities are represented in the operational catalogue and at least one selected synthesis/domain note.
-- Chapter-by-chapter syntheses are now present for all 21 chapters of *About Face*, all 21 chapters of *CSS: The Definitive Guide*, all 12 chapters of *Learning React*, all 12 chapters of *Web Performance in Action*, all nine chapters of *Strategic Writing for UX*, all 13 chapters of *Don't Make Me Think, Revisited*, all eight chapters of *The Mom Test* and all nine major sections of *Refactoring UI*. *Designing User Interfaces* has 11 concise chapter syntheses and one explicitly provisional entry.
+- Chapter-by-chapter syntheses are now present for all 21 chapters of *About Face*, all 21 chapters of *CSS: The Definitive Guide*, all 12 chapters of *A Web for Everyone*, all seven chapters of *The Design of Everyday Things*, all 12 chapters of *Learning React*, all 12 chapters of *Web Performance in Action*, all nine chapters of *Strategic Writing for UX*, all 13 chapters of *Don't Make Me Think, Revisited*, all eight chapters of *The Mom Test* and all nine major sections of *Refactoring UI*. *Designing User Interfaces* has 11 concise chapter syntheses and one explicitly provisional entry.
 - Other sources have targeted chapter-level/domain notes, not exhaustive chapter-by-chapter synthesis.
 - This is not exhaustive chapter-by-chapter coverage. Remaining work is to expand selected notes where a task or source requires deeper evidence, and to retain current-specification checks for technical claims.
 
@@ -68,4 +68,4 @@ This index records where each source contributes to UDI's current source-specifi
 
 ## Current synthesis count
 
-There are 116 completed concise chapter or major-section syntheses across nine source works: About Face (21), CSS: The Definitive Guide (21), Don't Make Me Think, Revisited (13), Learning React (12), Web Performance in Action (12), Strategic Writing for UX (9), The Mom Test (8), and Refactoring UI (9 major sections). Designing User Interfaces has 11 chapter syntheses plus one provisional Chapter 6 entry awaiting exact text/locator recovery. This is not complete coverage of all 24 source documents.
+There are 124 completed concise chapter or major-section syntheses across ten source works: About Face (21), A Web for Everyone (12), The Design of Everyday Things (7), CSS: The Definitive Guide (21), Don't Make Me Think, Revisited (13), Learning React (12), Web Performance in Action (12), Strategic Writing for UX (9), The Mom Test (8), and Refactoring UI (9 major sections). Designing User Interfaces has 11 chapter syntheses plus one provisional Chapter 6 entry awaiting exact text/locator recovery. This is not complete coverage of all 24 source documents. Page-image verification and human review remain separate requirements.

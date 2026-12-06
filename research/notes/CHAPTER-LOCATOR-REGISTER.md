@@ -23,14 +23,14 @@ python3 scripts/audit_source_corpus.py
 - EPUB locators use the NCX navigation target or spine file, not print pagination.
 - OCR-derived Norman chapter titles are provisional until checked against the scanned page image.
 - A detected or transcribed heading is a locator aid, not evidence that its chapter has been synthesized or reviewed.
-- Existing notes are explicitly marked as selected synthesis. No source is promoted to exhaustive review by this generator.
+- Chapter-synthesis status distinguishes drafted coverage, text-layer locator checks, unresolved scan-image checks and human review. No source is promoted to fully reviewed by this generator.
 
 ## Source-by-source register
 
 ### A_Web_for_Everyone_Sarah_Horton,_Whi_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 75,833; extracted text: `research/extracted/A_Web_for_Everyone_Sarah_Horton,_Whi_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`, `research/notes/RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md`, `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`, `research/notes/RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md`
+- Coverage state: **12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — A Web for — candidate PDF physical page 20 (verify against page image)
   - Chapter 2 — People First: — candidate PDF physical page 30 (verify against page image)
@@ -52,7 +52,7 @@ python3 scripts/audit_source_corpus.py
 ### About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 250,306; extracted text: `research/extracted/About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - CH 1 — A Design Process for Digital Products — TOC printed p. 3
   - CH 2 — Understanding the Problem: Design Research — TOC printed p. 31
@@ -79,7 +79,7 @@ python3 scripts/audit_source_corpus.py
 ### CSS_The_Definitive_Guide_Web_Layout_a_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 320,921; extracted text: `research/extracted/CSS_The_Definitive_Guide_Web_Layout_a_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md`, `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`, `research/notes/CURRENT-CSS-STANDARDS-CROSSCHECK.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — CSS Fundamentals — PDF physical page 15; chapter heading verified in extracted text
   - Chapter 2 — Selectors — PDF physical page 43; chapter heading verified in extracted text
@@ -134,7 +134,7 @@ python3 scripts/audit_source_corpus.py
 ### Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 63,161; extracted text: `research/extracted/Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md`, `research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **11/12 chapters synthesized; Chapter 6 remains provisional and its locator is unresolved**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Definition of the User Interface — PDF physical page 24; chapter heading verified in extracted text
   - Chapter 2 — The Web and Graphic User Interfaces — PDF physical page 41; chapter heading verified in extracted text
@@ -151,7 +151,7 @@ python3 scripts/audit_source_corpus.py
 ### Dont_Make_Me_Think,_Revisited_A_Commo_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 44,805; extracted text: `research/extracted/Dont_Make_Me_Think,_Revisited_A_Commo_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **13/13 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Don’t make me think! — PDF physical page 29; chapter heading verified in extracted text
   - Chapter 2 — How we really use the Web — PDF physical page 38; chapter heading verified in extracted text
@@ -235,7 +235,7 @@ python3 scripts/audit_source_corpus.py
 ### Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 77,928; extracted text: `research/extracted/Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Welcome to React — candidate PDF physical page 20 (verify against page image)
   - Chapter 2 — JavaScript for — candidate PDF physical page 30 (verify against page image)
@@ -320,7 +320,7 @@ python3 scripts/audit_source_corpus.py
 ### Refactoring_UI_Adam_Wathan,_Steve_Sc_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 18,836; extracted text: `research/extracted/Refactoring_UI_Adam_Wathan,_Steve_Sc_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/REFRACTORING-UI-CHAPTER-NOTES.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **9/9 major sections synthesized; TOC printed-page locators recorded; exact supplied revision remains unverified**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Starting from Scratch — TOC printed p. 6
   - Hierarchy is Everything — TOC printed p. 29
@@ -335,7 +335,7 @@ python3 scripts/audit_source_corpus.py
 ### Strategic Writing for UX Drive Engagement, Conversion, and Retention with Every Word (Torrey Podmajersky) (z-library.sk, 1lib.sk, z-lib.sk).pdf
 - Format: PDF; extracted words: 49,147; extracted text: `research/extracted/Strategic Writing for UX Drive Engagement, Conversion, and Retention with Every Word (Torrey Podmajersky) (z-library.sk, 1lib.sk, z-lib.sk).txt`
 - Existing synthesis: `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **9/9 chapter syntheses drafted; TOC printed-page locators recorded; selected physical-page support checked**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Why: Meet the Goals of People and the Organization — TOC printed p. 1
   - Chapter 2 — Voice: They Recognize You — TOC printed p. 15
@@ -349,8 +349,8 @@ python3 scripts/audit_source_corpus.py
 
 ### The_Design_of_Everyday_Things_Donald_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 91,403; extracted text: `research/extracted/The_Design_of_Everyday_Things_OCR.txt`
-- Existing synthesis: `research/notes/INTERACTION-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
+- Coverage state: **7/7 chapter syntheses drafted; OCR headings remain provisional pending scan-image verification**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter One — The Psychopathology of Everyday Things — OCR heading; verify against scanned page image
   - Chapter Two — The Psychology of Everyday Actions — OCR heading; verify against scanned page image
@@ -370,7 +370,7 @@ python3 scripts/audit_source_corpus.py
 ### The_Mom_Test_how_to_talk_to_customers_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 31,048; extracted text: `research/extracted/The_Mom_Test_how_to_talk_to_customers_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **8/8 chapter syntheses drafted; PDF chapter-start text locators checked; exact digital edition remains unverified**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter One — The Mom Test — PDF physical page 7; chapter heading verified
   - Chapter Two — Avoiding Bad Data — PDF physical page 23; chapter heading verified
@@ -406,7 +406,7 @@ python3 scripts/audit_source_corpus.py
 ### Web_Performance_in_Action_Building_Fa_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 127,132; extracted text: `research/extracted/Web_Performance_in_Action_Building_Fa_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`, `research/notes/CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **12/12 chapter syntheses drafted; PDF text-layer locators checked; current tool/protocol review remains separate**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Understanding web performance — TOC printed p. 1
   - Chapter 2 — Using assessment tools — TOC printed p. 22

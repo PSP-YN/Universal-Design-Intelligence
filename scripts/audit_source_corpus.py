@@ -89,8 +89,22 @@ MANUAL_TOC = {
   ('Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work','TOC printed pp. 10–32'),('Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing','TOC printed pp. 36–82'),('Text; Spacing; Linearity; Kerning; Tracking; Line Spacing; Alignment; Vertical Text; Marking Paragraphs; Hierarchy','TOC printed pp. 84–132'),('Grid; Dividing Space; Grid as Program; Return to Universals; Golden Section; Multicolumn Grid; Modular Grid; Data Tables','TOC printed pp. 148–204'),('Spaces and Punctuation; Editing; Editing Hard Copy; Editing Soft Copy; Proofreading; Free Advice','TOC printed pp. 208–218')]
 }
 
+CHAPTER_SYNTHESIS_STATE = {
+ 'About_Face': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
+ 'A_Web_for_Everyone': '12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification',
+ 'CSS_The_Definitive_Guide': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
+ 'Designing_User_Interfaces': '11/12 chapters synthesized; Chapter 6 remains provisional and its locator is unresolved',
+ 'Dont_Make_Me_Think': '13/13 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
+ 'Learning_React': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate',
+ 'Refactoring_UI': '9/9 major sections synthesized; TOC printed-page locators recorded; exact supplied revision remains unverified',
+ 'Strategic Writing': '9/9 chapter syntheses drafted; TOC printed-page locators recorded; selected physical-page support checked',
+ 'The_Design_of_Everyday': '7/7 chapter syntheses drafted; OCR headings remain provisional pending scan-image verification',
+ 'The_Mom_Test': '8/8 chapter syntheses drafted; PDF chapter-start text locators checked; exact digital edition remains unverified',
+ 'Web_Performance': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current tool/protocol review remains separate',
+}
+
 NOTE_MAP = {
- 'A_Web_for_Everyone': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md','RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md'],
+ 'A_Web_for_Everyone': ['A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md','ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md','RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md'],
  'About_Face': ['ABOUT-FACE-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'CSS_The_Definitive_Guide': ['CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md','FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-CSS-STANDARDS-CROSSCHECK.md'],
  'Content Design': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
@@ -108,7 +122,7 @@ NOTE_MAP = {
  'Observing_the_user_experience': ['USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
  'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'Strategic Writing': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
- 'The_Design_of_Everyday': ['INTERACTION-CHAPTER-NOTES.md'],
+ 'The_Design_of_Everyday': ['DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'The_Elements_of_Typographic': ['TYPE-AND-GRID-DETAIL-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'The_Mom_Test': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Thinking_with_Type': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
@@ -200,7 +214,7 @@ def main() -> int:
         for prefix,names in NOTE_MAP.items():
             if source.startswith(prefix): note_files=names; break
         present=[n for n in note_files if (ROOT/'research'/'notes'/n).exists()]
-        state='Selected source synthesis exists; chapter-level coverage is partial' if present else 'No source-specific chapter synthesis located'
+        state=CHAPTER_SYNTHESIS_STATE.get(next((prefix for prefix in CHAPTER_SYNTHESIS_STATE if source.startswith(prefix)), ''), 'Selected source synthesis exists; chapter-level coverage is partial' if present else 'No source-specific chapter synthesis located')
         section=[f'### {source}',f'- Format: {fmt}; extracted words: {words:,}; extracted text: `{text_file}`',f'- Existing synthesis: {", ".join(f"`research/notes/{n}`" for n in present) if present else "none located"}',f'- Coverage state: **{state}**']
         if chapters:
             section.append('- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):')
@@ -233,7 +247,7 @@ python3 scripts/audit_source_corpus.py
 - EPUB locators use the NCX navigation target or spine file, not print pagination.
 - OCR-derived Norman chapter titles are provisional until checked against the scanned page image.
 - A detected or transcribed heading is a locator aid, not evidence that its chapter has been synthesized or reviewed.
-- Existing notes are explicitly marked as selected synthesis. No source is promoted to exhaustive review by this generator.
+- Chapter-synthesis status distinguishes drafted coverage, text-layer locator checks, unresolved scan-image checks and human review. No source is promoted to fully reviewed by this generator.
 
 ## Source-by-source register
 
