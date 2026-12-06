@@ -183,17 +183,17 @@ python3 scripts/audit_source_corpus.py
 - Existing synthesis: `research/notes/GRID-SYSTEMS-IN-GRAPHIC-DESIGN-CHAPTER-SYNTHESIS.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
 - Coverage state: **11 major-section syntheses drafted from the supplied 1981 scan and bilingual TOC; visual example verification remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - The book; Grid and design philosophy; The typographic grid; Purpose of the grid — TOC section headings; page numbers not legible in supplied scan
-  - Sizes of paper; Typographic measuring system; Typeface alphabets; Width of column; Leading; Margin proportions; Page numbers; Body and display faces — TOC section headings; page numbers not legible in supplied scan
-  - Construction of the type area; Construction of the grid — TOC section headings; page numbers not legible in supplied scan
-  - Type and picture area with 8, 20 and 32 grid fields — TOC section headings; page numbers not legible in supplied scan
+  - 1. Foreword and the book's design philosophy — TOC printed pp. 7–13 (Foreword p. 7; The book p. 9; Grid and design philosophy p. 10; The typographic grid p. 11; purpose of the grid p. 13)
+  - 2. Grid and design philosophy; the typographic grid; purpose of the grid — TOC printed pp. 10–13
+  - 3. Sizes of paper and the typographic measuring system — TOC printed pp. 15–17
+  - 4. Typeface alphabets, column width, leading, margins, page numbers, and type roles — TOC printed pp. 19, 30, 34, 39, 42 and 45
+  - 5. Construction of the type area and construction of the grid — TOC printed pp. 49 and 57
+  - 6. Type and picture areas with 8, 20, and 32 grid fields — TOC printed pp. 72, 76 and 87
   - Photography, illustration and solid tint in the grid system — TOC printed p. 101 for solid tint; preceding entries lack legible page numbers
   - Practical examples — TOC printed p. 104
   - The grid system in corporate identity — TOC printed p. 133
-  - The grid in three-dimensional design — TOC printed p. 141
-  - Examples of exhibitions — TOC printed p. 149
-  - Systems of order in ancient and modern times — TOC printed p. 158
-  - Concluding remarks — TOC printed p. 174
+  - 10. The grid in three-dimensional design and exhibition examples — TOC printed pp. 141–149 (three-dimensional design p. 141; exhibitions p. 149)
+  - 11. Systems of order in ancient and modern times; concluding remarks — TOC printed pp. 158–174 (systems of order p. 158; concluding remarks p. 174)
 
 ### HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.epub
 - Format: EPUB; extracted words: 68,672; extracted text: `research/extracted/HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.txt`
