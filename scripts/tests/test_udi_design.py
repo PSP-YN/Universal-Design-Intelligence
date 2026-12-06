@@ -9,8 +9,10 @@ spec.loader.exec_module(udi)
 
 
 class UdiDesignTests(unittest.TestCase):
-    def test_modes_are_complete(self):
+    def test_modes_are_complete_and_artifact_neutral(self):
         self.assertTrue({"design", "audit", "implement", "critique", "research"}.issubset(udi.MODES))
+        self.assertIn("artifact", udi.MODES["audit"])
+        self.assertIn("requested artifact", udi.MODES["critique"])
 
     def test_topic_routing(self):
         self.assertIn("accessibility", udi.selected_topics("accessible mobile app UI"))

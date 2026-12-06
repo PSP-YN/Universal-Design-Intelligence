@@ -22,7 +22,7 @@ The underlying idea is useful, but the old framing as a “design library” und
 - Git checkout was clean on `main` at audit start; source books, EPUBs, extracted text, SQLite and owner preferences are not tracked.
 - 24 local source works; 2,445,549 extracted words; 11,288 indexed passages; latest `audit_source_corpus.py` run reports 271 chapter locators, no missing source files and SQLite integrity OK.
 - 311 synthesis manifest rows across 24 works. These are not equivalent to chapter locator count.
-- At audit start, source-text review had 3 `text_checked`, figure review had 2 `visually_checked`, and claim review had 0 reviewed rows. These counts must be rechecked after any new source-review commit.
+- At audit time, source-text review had 3 `text_checked`, figure review had 2 `visually_checked`, and claim review had 0 reviewed rows. The manifest is the live source of truth; recheck after every source-review commit.
 - Private corpus, SQLite and owner profile are excluded from Git. The tracked React `dist/` output and test snapshots are intentional package/CI artefacts; do not delete without checking package exports and visual test dependencies.
 - The working tree contains large ignored local dependencies/build outputs. Do not run broad cleanup or remove active build output as a supposed repository optimization.
 

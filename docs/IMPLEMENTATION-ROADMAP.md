@@ -22,7 +22,7 @@
 - Supporting reference assets include the React component package, Next.js starter, Remotion starter, design tokens, visual showcase and intro reel.
 
 ### Latest verification evidence
-- Corpus audit: 24/24 sources present; 2,445,549 words; 11,288 passages; 264 locator candidates; zero missing files; SQLite integrity OK.
+- Corpus audit: 24/24 sources present; 2,445,549 words; 11,288 passages; 271 locator candidates; zero missing files; SQLite integrity OK.
 - Python suite: 86 tests passed and 6 optional MCP tests skipped in the base environment; the separate MCP environment passed all 6 MCP tests at the earlier full-suite checkpoint.
 - React package: build/typecheck passed; 42 SSR assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed.
 - Next.js starter: TypeScript and ESLint passed locally.
