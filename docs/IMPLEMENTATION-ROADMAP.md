@@ -9,7 +9,7 @@
 - **Automated checks:** 77 Python tests passed (6 skipped); 28 semantic-token contrast checks passed; Figma token exports are current; 171 Markdown links checked with zero missing; private PDFs, EPUBs, extracted text and SQLite corpus are not tracked by Git.
 - **CI:** the latest run is tracked in GitHub Actions. Do not mark it complete until all four jobs finish successfully.
 - **Not a blocker for the library-first deliverable:** optional app-level authentication, real backend integrations, live data, deployed showcase/domain, virtualization and additional component variants. These remain deferred unless a concrete personal project requires them.
-- **External acceptance still open:** human source-page and figure review, exact supplied-file provenance for *The Mom Test* and *Refactoring UI*, real screen-reader/physical-device checks, real participant testing, a selected Figma-file round-trip, and paired trials in real AI tools. These cannot be truthfully marked complete from repository automation alone.
+- **Library-specific acceptance still open:** human source-page and figure review, plus exact supplied-file provenance for *The Mom Test* and *Refactoring UI*. These require source-owner review; they do not require a phone, a deployed app or device testing. **Optional software/reference-asset acceptance:** screen-reader and physical-device checks, real participant testing, and a selected Figma-file round-trip apply only when validating those optional interfaces or integrations. **AI benchmark acceptance:** paired trials in real AI tools require actual tool runs and human-reviewed outputs.
 
 ## Stage 0 — Knowledge corpus and research (primary)
 - [x] Locate 24 source books in the project root (19 PDFs, 5 EPUBs)
@@ -39,7 +39,7 @@
 - [x] Cross-check React 19.3, Next.js 16.5 and Core Web Vitals against current official documentation; record project-version alignment and remaining verification gaps
 - [x] Cross-check modern CSS layout, cascade, logical properties and preference media features against current MDN documentation
 - [x] Automated functional, responsive, axe and screenshot checks across Chromium, Firefox and WebKit; current CSS cross-check is included
-- [ ] Verify CSS features on physical devices and assistive technologies; automated browser coverage does not replace real-device testing
+- [ ] Optional starter validation: verify CSS features on physical devices and assistive technologies before treating the software examples as fully validated; this is not a blocker for the Markdown knowledge library.
 
 ## Stage 1 — Optional software reference assets (not the library's primary objective)
 - [x] Operating model, quality gates and agent contract
@@ -70,7 +70,7 @@
 - [x] Add a secure integration architecture guide and searchable documentation-portal entry, with Playwright content/search/320px/axe assertions and CI rendered-route audit coverage; provider-specific runnable examples and security tests remain open
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [x] Define versioned local tarball distribution, SemVer/changelog policy, packed-consumer verification and a release checklist; npm registry publication remains an explicit future decision
-- [ ] Manual keyboard-only, screen-reader and user task evaluation
+- [ ] Optional starter validation: manual keyboard-only, screen-reader and user-task evaluation; not required to use or complete the knowledge library.
 
 ## Stage 2 — Optional project templates
 - [x] Next.js SaaS/product shell starter and product brief
