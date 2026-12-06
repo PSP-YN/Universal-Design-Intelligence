@@ -93,3 +93,5 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 
 - [Designing Data-Intensive Applications — chapter synthesis](../research/notes/DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md)
 - [Nudge: The Final Edition — chapter synthesis](../research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md)
+- [Thinking with Type — major-section synthesis](../research/notes/THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md)
+- [The Elements of Typographic Style — chapter synthesis](../research/notes/ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md)

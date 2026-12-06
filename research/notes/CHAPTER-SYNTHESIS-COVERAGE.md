@@ -25,8 +25,8 @@ This index records where each source contributes to UDI's current source-specifi
 | 17 | Nudge: The Final Edition — Richard H. Thaler and Cass R. Sunstein | NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md; PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md; OPERATIONAL-DESIGN-PRINCIPLES.md | All 15 chapter syntheses from the supplied final-edition text and TOC; ethical review checklist included |
 | 18 | Grid Systems in Graphic Design — Josef Müller-Brockmann | VISUAL-CRAFT-CHAPTER-NOTES.md; TYPE-AND-GRID-DETAIL-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Grid construction, content-led alignment and compositional structure |
 | 19 | Making and Breaking the Grid — Timothy Samara | TYPE-AND-GRID-DETAIL-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Modular grids and deliberate, reasoned departures from grid structure |
-| 20 | Thinking with Type — Ellen Lupton | VISUAL-CRAFT-CHAPTER-NOTES.md; TYPE-AND-GRID-DETAIL-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Typographic hierarchy, spacing, rhythm and editorial structure |
-| 21 | The Elements of Typographic Style — Robert Bringhurst | TYPE-AND-GRID-DETAIL-NOTES.md; VISUAL-CRAFT-CHAPTER-NOTES.md | Typographic spacing, rhythm and legibility |
+| 20 | Thinking with Type — Ellen Lupton | THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md; VISUAL-CRAFT-CHAPTER-NOTES.md; TYPE-AND-GRID-DETAIL-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Three major-section syntheses covering letter, text and grid; printed-page TOC locators recorded |
+| 21 | The Elements of Typographic Style — Robert Bringhurst | ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md; TYPE-AND-GRID-DETAIL-NOTES.md; VISUAL-CRAFT-CHAPTER-NOTES.md | All 11 chapter syntheses; third-edition printed-page TOC locators recorded |
 | 22 | Inclusive Design for a Digital World — Reginé M. Gilbert | ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md; RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md | Inclusive design context, accessibility and navigability |
 | 23 | HTML & CSS QuickStart Guide — David DuRocher | FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md; ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md | Semantic HTML, forms, native validation and responsive sizing |
 | 24 | Thinking with Types: Type-Level Programming in Haskell — Sandy Maguire | PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md; OPERATIONAL-DESIGN-PRINCIPLES.md | Haskell type-level programming and correctness; explicitly not a typography source |
@@ -42,6 +42,8 @@ This index records where each source contributes to UDI's current source-specifi
 - [Refactoring UI — nine major-section syntheses](REFRACTORING-UI-CHAPTER-NOTES.md).
 - [Designing Data-Intensive Applications — all 12 chapter syntheses](DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md); first-edition 2017 concepts require current product/documentation checks.
 - [Nudge: The Final Edition — all 15 chapter syntheses](NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md); chapter-level TOC locators are recorded, and behavioral-design ethics are explicit.
+- [Thinking with Type — three major-section syntheses](THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md).
+- [The Elements of Typographic Style — all 11 chapter syntheses](ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md).
 
 ## Shared cross-source guidance
 
@@ -59,10 +61,10 @@ This index records where each source contributes to UDI's current source-specifi
 ## Coverage status
 
 - All 24 source identities are represented in the operational catalogue and at least one selected synthesis/domain note.
-- Sixteen source works have complete chapter-by-chapter or major-section syntheses: *About Face* (21), *A Web for Everyone* (12), *The Design of Everyday Things* (7), *CSS: The Definitive Guide* (21), *Don't Make Me Think, Revisited* (13), *Learning React* (12), *Web Performance in Action* (12), *Mapping Experiences* (14), *Lean UX* (19), *Content Design* (10), *Observing the User Experience* (19), *Strategic Writing for UX* (9), *The Mom Test* (8) and *Refactoring UI* (9 major sections) and *Designing Data-Intensive Applications* (12) and *Nudge: The Final Edition* (15).
+- Eighteen source works have complete chapter-by-chapter or major-section syntheses: *About Face* (21), *A Web for Everyone* (12), *The Design of Everyday Things* (7), *CSS: The Definitive Guide* (21), *Don't Make Me Think, Revisited* (13), *Learning React* (12), *Web Performance in Action* (12), *Mapping Experiences* (14), *Lean UX* (19), *Content Design* (10), *Observing the User Experience* (19), *Strategic Writing for UX* (9), *The Mom Test* (8) and *Refactoring UI* (9 major sections) and *Designing Data-Intensive Applications* (12) and *Nudge: The Final Edition* (15), *Thinking with Type* (3 major sections) and *The Elements of Typographic Style* (11).
 - Two additional sources have partial chapter coverage: *Designing User Interfaces* (11/12; Chapter 6 provisional) and *Inclusive Design for a Digital World* (8/12; Chapters 4, 6, 8 and 12 are TOC-only provisional entries).
-- Six source documents still have selected domain notes but no complete chapter-by-chapter synthesis: *Grid Systems in Graphic Design*, *Making and Breaking the Grid*, *Thinking with Type*, *The Elements of Typographic Style*, *HTML & CSS QuickStart Guide* and *Thinking with Types*.
-- There are 232 completed concise chapter or major-section syntheses across eighteen source works. Five chapter entries remain provisional. The 254-entry locator inventory is not equivalent to 250 verified chapter summaries; PDF text-layer, printed-page, EPUB and OCR locator types have different verification limits.
+- Four source documents still have selected domain notes but no complete chapter-by-chapter synthesis: *Grid Systems in Graphic Design*, *Making and Breaking the Grid*, *HTML & CSS QuickStart Guide* and *Thinking with Types*.
+- There are 246 completed concise chapter or major-section syntheses across twenty source works. Five chapter entries remain provisional. The 254-entry locator inventory is not equivalent to 254 verified chapter syntheses; PDF text-layer, printed-page, EPUB and OCR locator types have different verification limits.
 - Exact page-image verification, real participant testing, physical-device testing and assistive-technology review remain separate requirements. The exact supplied digital editions of *The Mom Test* and *Refactoring UI* remain unresolved.
 
 - This is not exhaustive coverage of all 24 source documents.
@@ -73,4 +75,4 @@ This index records where each source contributes to UDI's current source-specifi
 
 ## Current synthesis count
 
-There are 232 completed concise chapter or major-section syntheses across eighteen source works: 213 across sixteen complete source works, plus 11 completed chapters in Designing User Interfaces and eight completed chapters in Inclusive Design for a Digital World. Two sources have partial chapter coverage; six source documents still need full chapter-level synthesis. Five chapter entries remain provisional (one in Designing User Interfaces and four in Inclusive Design for a Digital World). Page-image verification and human review remain separate requirements.
+There are 246 completed concise chapter or major-section syntheses across twenty source works: 227 across eighteen complete source works, plus 11 completed chapters in Designing User Interfaces and eight completed chapters in Inclusive Design for a Digital World. Two sources have partial chapter coverage; four source documents still need full chapter-level synthesis. Five chapter entries remain provisional (one in Designing User Interfaces and four in Inclusive Design for a Digital World). Page-image verification and human review remain separate requirements.

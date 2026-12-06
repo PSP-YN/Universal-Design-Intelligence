@@ -366,8 +366,8 @@ python3 scripts/audit_source_corpus.py
 
 ### The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 128,117; extracted text: `research/extracted/The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`
+- Coverage state: **11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — The Sex of Centaurs 11 — candidate PDF physical page 35 (verify against page image)
 
@@ -387,8 +387,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Thinking_with_Type_A_Critical_Guide_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 58,842; extracted text: `research/extracted/Thinking_with_Type_A_Critical_Guide_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
+- Coverage state: **3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work — TOC printed pp. 10–32
   - Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing — TOC printed pp. 36–82
@@ -398,8 +398,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Thinking_with_Types_Type_level_Progr_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 50,615; extracted text: `research/extracted/Thinking_with_Types_Type_level_Progr_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
+- Coverage state: **3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work — TOC printed pp. 10–32
   - Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing — TOC printed pp. 36–82

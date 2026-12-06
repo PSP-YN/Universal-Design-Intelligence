@@ -107,6 +107,8 @@ CHAPTER_SYNTHESIS_STATE = {
 
  'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
  'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
+ 'Thinking_with_Type': '3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open',
+ 'The_Elements_of_Typographic': '11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open',
  'Observing_the_user_experience': '19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
 
  'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
@@ -146,9 +148,9 @@ NOTE_MAP = {
  'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'Strategic Writing': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'The_Design_of_Everyday': ['DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
- 'The_Elements_of_Typographic': ['TYPE-AND-GRID-DETAIL-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
+ 'The_Elements_of_Typographic': ['ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md','TYPE-AND-GRID-DETAIL-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'The_Mom_Test': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
- 'Thinking_with_Type': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
+ 'Thinking_with_Type': ['THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md','VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
  'Thinking_with_Types': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Web_Performance': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md'],
 }
