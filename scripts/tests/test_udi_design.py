@@ -60,9 +60,26 @@ class UdiDesignTests(unittest.TestCase):
         notes = udi.select_research_notes("audit the visual design and responsive layout", topics, "audit")
         self.assertIn("DESIGN-REVIEW-AND-QUALITY-VALIDATION.md", [name for name, _ in notes])
 
-    def test_prompt_contract_defines_udi_as_knowledge_library(self):
-        self.assertIn("knowledge library", udi.BASE.lower())
-        self.assertNotIn("design and ux operating system", udi.BASE.lower())
+    def test_prompt_contract_defines_project_intelligence_workbench(self):
+        self.assertIn("project intelligence workbench", udi.BASE.lower())
+        self.assertIn("not a saas product", udi.BASE.lower())
+
+    def test_artifact_guidance_is_specific_and_does_not_force_ui_into_media(self):
+        name, workflow = udi.artifact_guidance("Create a short-form video reel for a student startup")
+        self.assertEqual(name, "video / reel / motion / audio")
+        self.assertIn("storyboard", workflow)
+        self.assertNotIn("screen/state inventory", workflow)
+        name, workflow = udi.artifact_guidance("Design a React dashboard")
+        self.assertEqual(name, "software / interactive product")
+        self.assertIn("rendered inspection", workflow)
+
+    def test_presentation_and_brand_get_distinct_workflows(self):
+        self.assertEqual(udi.artifact_guidance("Create a pitch deck")[0], "presentation / pitch deck")
+        self.assertEqual(udi.artifact_guidance("Build a brand identity system")[0], "brand identity")
+        combined, workflow = udi.artifact_guidance("Create a short-form video reel and pitch deck")
+        self.assertIn("video / reel", combined)
+        self.assertIn("presentation / pitch deck", combined)
+        self.assertIn("speaker notes", workflow)
 
     def test_css_tasks_select_current_css_standards(self):
         topics = udi.selected_topics("CSS container queries and logical properties", "design")

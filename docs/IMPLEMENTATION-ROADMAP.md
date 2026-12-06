@@ -1,6 +1,6 @@
-# UDI Knowledge Library Roadmap
+# UDI Project Intelligence Workbench Roadmap
 
-**Scope:** UDI is a personal, knowledge-first design and creative reference library for the owner's software and creative projects. Source-backed research, retrieval quality, practical playbooks and evidence quality are the primary deliverables. The React package, Next.js starter, Remotion starter, showcase and MCP adapter are supporting reference assets—not a mandate to build a SaaS product.
+**Scope:** UDI is a private, local-first Project Design Intelligence Workbench. Its private research library is the evidence base; its primary outcome is moving the owner from a project brief through artifact-specific decisions and production to verifiable quality checks. See the [Product Charter and Architecture](PRODUCT-CHARTER-AND-ARCHITECTURE.md). Supporting packages/starters are frozen unless a real project needs them.
 
 **Single source of truth for open work:** [Canonical Remaining-Work Register](validation/REMAINING-WORK-REGISTER.md). This roadmap intentionally avoids duplicate checkbox backlogs. Historical implementation detail remains in [Build Log](BUILD-LOG.md).
 
@@ -10,7 +10,7 @@
 - 24 private source works: 19 PDFs and 5 EPUBs.
 - 2,445,549 extracted words and 11,288 indexed passages in the local SQLite FTS5 database.
 - 311 chapter/major-section synthesis drafts across all 24 works.
-- 264 chapter/section locator candidates.
+- 271 chapter/section locator candidates in the latest corpus audit (311 synthesis-manifest rows; these are different counts).
 - 34 operational design principles, cross-source patterns, source identity/edition records, research notes and reusable design playbooks.
 - Seven additional creative-domain playbooks: brand identity, graphic design, presentation/pitch decks, motion, audio/voice, illustration/iconography and social publishing.
 - Private books, extracted text, SQLite index and owner preferences remain local and excluded from Git.
@@ -23,7 +23,7 @@
 
 ### Latest verification evidence
 - Corpus audit: 24/24 sources present; 2,445,549 words; 11,288 passages; 264 locator candidates; zero missing files; SQLite integrity OK.
-- Python suite: 76 tests passed and 6 optional MCP tests skipped in the base environment; the separate MCP environment passed all 6 MCP tests.
+- Python suite: 86 tests passed and 6 optional MCP tests skipped in the base environment; the separate MCP environment passed all 6 MCP tests at the earlier full-suite checkpoint.
 - React package: build/typecheck passed; 42 SSR assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions passed.
 - Next.js starter: TypeScript and ESLint passed locally.
 - Remotion starter: TypeScript passed locally.
@@ -66,6 +66,15 @@ These optional tracks are not blockers for the personal Markdown/research librar
 - Do not turn UDI into a SaaS/backend/authentication product by default.
 - Do not add components, dashboards or integrations merely to increase feature count.
 - Do not claim exhaustive human review, formal accessibility conformance, design quality guarantees, conversion, virality or benchmark superiority without corresponding evidence.
+
+## Revised implementation direction
+
+1. Finish the evidence model and source/claim review; do not expand the corpus until quality gates improve.
+2. Make retrieval artifact-aware and evaluate relevance on representative software, brand, media and presentation briefs.
+3. Add a project decision/evaluation record so accepted/rejected recommendations and outcomes feed future retrieval.
+4. Improve the CLI/MCP handoff only where it removes repeatable owner friction; no new hosted backend or dashboard.
+5. Keep React/Next/Remotion assets stable and testable, but do not expand them as product features.
+6. Add an optional local UI only after CLI/context-pack workflows prove insufficient in repeated real projects.
 
 ## Maintenance sequence
 

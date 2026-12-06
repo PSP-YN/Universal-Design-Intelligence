@@ -1,5 +1,7 @@
 # UDI Operating Model
 
+> The [Product Charter and Architecture](PRODUCT-CHARTER-AND-ARCHITECTURE.md) is the source of truth for UDI scope, workflows and boundaries. This document supplies the shared execution and quality model.
+
 ## 1. One system, multiple production disciplines
 UDI has a shared core and specialized workflows. The shared core covers audience research, intent, information architecture, creative direction, accessibility/inclusion, production quality, distribution and measurement. Each discipline adds its own craft standards and tools.
 

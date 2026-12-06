@@ -5,12 +5,12 @@
 [30-second vertical UDI introduction](media/reels/udi-library-intro-vertical.mp4) · [Cover](media/reels/udi-library-intro-cover.png) · [On-screen transcript](media/reels/udi-library-intro-vertical-transcript.md)
 
 
-**A personal design and creative knowledge library** — researched principles, source-linked synthesis, interface patterns, standards references, decision guides, examples and practical checklists for the user's own projects.
+**A private, local-first Project Design Intelligence Workbench** — it turns a project brief into evidence-backed decisions, an artifact-specific production or implementation plan, and verifiable quality checks. The research library is its evidence base, not the final outcome.
 
-UDI is knowledge-first, not an application or SaaS product. Scripts, optional agent adapters, design tokens, component examples and project templates are supporting materials; they are not the library's purpose. Start at [`library/INDEX.md`](library/INDEX.md).
+UDI supports the owner's software and creative work: apps/websites, developer tools, AI projects, brand/graphic design, presentations, video/reels and related digital deliverables. It remains a personal workstation tool, not a SaaS product. Start with the [product charter and architecture](docs/PRODUCT-CHARTER-AND-ARCHITECTURE.md), then use the [knowledge index](library/INDEX.md).
 
 ## Vision
-Help humans and AI agents create and improve software, websites, apps, documents, presentations, graphics, video, reels and other digital experiences. Software/frontend is the first specialization. Video and short-form content are second. Other content disciplines follow.
+Help the owner move from brief → relevant evidence → explicit decisions → production/implementation → verification → reusable learning. Software and creative outputs use distinct workflows; a reel is not treated like a dashboard, and a pitch deck gets its own narrative and evidence plan.
 
 UDI does not guarantee “best design”, search rankings, virality, sales or correctness. It makes decisions explicit, uses evidence, defines measurable quality gates and iterates against real user outcomes.
 
@@ -71,6 +71,8 @@ Local agent integrations are optional conveniences. The knowledge library remain
 - [Knowledge entry template](library/KNOWLEDGE-ENTRY-TEMPLATE.md) — consistent format for new research and patterns.
 - [End-to-end design practice](docs/playbooks/END-TO-END-DESIGN-PRACTICE.md) — research through product strategy, IA, interaction, visual design, design systems, accessibility, implementation and release.
 - [Video and reels playbook](docs/playbooks/VIDEO-AND-REELS-PLAYBOOK.md) — scripting, storyboards, rights, capture, editing, audio, captions, export, publishing and measurement.
+- [Product charter and architecture](docs/PRODUCT-CHARTER-AND-ARCHITECTURE.md) — canonical scope, workflows, system architecture and success measure.
+- [Project scope and implementation audit](docs/validation/PROJECT-SCOPE-AND-IMPLEMENTATION-AUDIT-2026-12-06.md) — repository findings, revised priorities and architectural boundaries.
 - [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) — actual coverage, completed work and unresolved validation.
 - [Applied design patterns and anti-patterns](research/notes/APPLIED-DESIGN-PATTERNS-AND-ANTI-PATTERNS.md) — decision-oriented patterns with trade-offs, accessibility and validation checks.
 

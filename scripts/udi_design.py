@@ -90,13 +90,13 @@ PREFERRED_SOURCES = {
 }
 
 MODES = {
-    "design": "Create a complete UX and visual design specification before implementation.",
+    "design": "Create an end-to-end, artifact-specific production brief. Choose only the disciplines relevant to the requested output.",
     "audit": "Audit the existing interface against user tasks, usability, visual hierarchy, accessibility, responsive behavior, content, performance and trust. Prioritize defects by impact and evidence.",
     "implement": "Inspect the existing repository and implement the approved design in its existing stack. Preserve working code and make every visible interaction functional.",
     "critique": "Critique the actual rendered design. Separate objective defects, evidence-backed recommendations and subjective direction choices. Provide prioritized, actionable fixes.",
     "research": "Research this design/UX topic using the local book corpus. Synthesize across sources, retain source locators and clearly label gaps or conflicting guidance.",
 }
-BASE = """You are using the user's personal Universal Design Intelligence (UDI) knowledge library. It is a research and decision-support reference for the owner's projects, not an application, SaaS product or generic template exercise. Optional scripts retrieve relevant evidence; the library itself remains useful without them.
+BASE = """You are using the user's personal Universal Design Intelligence (UDI): a local-first project intelligence workbench backed by a private research library. Its job is to turn a real project brief into evidence-backed decisions, a usable production plan, implementation/creation support and verifiable quality checks. It is not a SaaS product, generic template generator or autonomous replacement for the project owner.
 
 NON-NEGOTIABLES
 - Read the supplied project files and inspect the current implementation before changing anything.
@@ -106,7 +106,7 @@ NON-NEGOTIABLES
 - Start from the real user, context, task and constraints. Never invent user research, analytics, personas, testimonials or product facts.
 - Distinguish evidence, assumptions, hypotheses and project decisions.
 - Produce a differentiated, coherent visual direction with explicit rationale; do not default to generic SaaS styling.
-- Cover information architecture, interaction design, visual hierarchy, typography, color, spacing, responsive behavior, content/microcopy, accessibility, performance and all important UI states. For creative deliverables, also cover brand identity, graphic composition, presentations, motion, audio, illustration/media rights and platform-aware publishing when relevant.
+- Select disciplines by requested artifact. Software needs product framing, IA, interaction, visual system, implementation, accessibility, performance and states. Media needs audience promise, narrative, script/storyboard, shot/edit plan, typography, sound, captions, rights and platform delivery. Presentations need an evidence-led argument, slide narrative, visual/data design, speaker notes and rehearsal. Brand/graphic work needs positioning, identity logic, composition, typography, asset rules, usage and rights. Do not force software UX requirements into media or vice versa.
 - Design loading, empty, error, success, disabled, permission, offline and destructive-action states when relevant.
 - Prefer semantic HTML/native controls; ensure keyboard, focus, touch and screen-reader behavior.
 - Make every visible control functional. No fake metrics, dead buttons or decorative interactions.
@@ -118,7 +118,7 @@ WORKFLOW
 Understand -> Research -> Frame -> Explore -> Direct -> Specify -> Build -> Inspect -> Validate -> Iterate.
 
 DELIVERABLE
-Return a concise but complete brief, user/task model, information architecture, visual direction, token/component plan, screen and state inventory, implementation plan, acceptance criteria, verification plan and unresolved assumptions. For an audit, include severity, impact, evidence, exact location and recommended repair.
+Return the artifact-appropriate brief, concept and rationale, production/implementation sequence, required assets, constraints, acceptance criteria, verification plan and unresolved assumptions. Include user/task models, screens, components and UI states only for interactive products. For an audit, include severity, impact, evidence, exact location and recommended repair.
 
 QUALITY PRIORITY
 Safety/privacy -> task correctness -> comprehension/accessibility -> reliability/performance -> hierarchy/consistency -> visual craft -> novelty/decor.
@@ -306,6 +306,29 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
             remaining -= len(note_content)
     return selected
 
+def artifact_guidance(task: str) -> tuple[str, str]:
+    """Return one or more artifact-specific workflows without forcing every task into UI/UX."""
+    text = task.lower()
+    groups = [
+        ("video / reel / motion / audio", ("reel", "video", "short-form", "short form", "motion graphics", "animation", "voiceover", "sound design", "podcast"),
+         "Audience promise -> concept -> hook -> script -> storyboard/shot list -> visual and audio direction -> edit/pacing -> captions/accessibility -> rights -> platform export -> publish/measure. Deliver: creative brief, script, shot list, asset list, edit notes, caption plan, export settings and QA checklist."),
+        ("presentation / pitch deck", ("pitch deck", "presentation", "slide deck", "slides"),
+         "Audience and decision -> evidence -> narrative arc -> slide outline -> visual/data system -> speaker notes -> timed rehearsal -> accessible export. Deliver: slide-by-slide thesis, evidence/visual direction, speaker notes, appendix needs and rehearsal checklist."),
+        ("brand identity", ("brand", "branding", "logo", "visual identity"),
+         "Positioning -> audience -> brand thesis -> competitive distinction -> identity concepts -> typography/color/mark system -> responsive asset rules -> usage and rights. Deliver: identity brief, concept routes, rationale, system specification, asset list and usage rules."),
+        ("graphic / illustration / static communication", ("poster", "infographic", "graphic design", "illustration", "thumbnail", "social card"),
+         "Message hierarchy -> audience/context -> composition concept -> typography/color/image direction -> data/claim verification -> production specs -> accessibility/rights -> export. Deliver: creative brief, layout specification, copy, asset requirements and export checklist."),
+        ("software / interactive product", ("app", "application", "website", "web app", "dashboard", "interface", "ui", "ux", "frontend", "front-end", "software", "product design", "product UI", "component", "design system"),
+         "User/problem -> evidence -> journeys/IA -> interaction and visual direction -> states and tokens -> implementation in existing stack -> rendered inspection -> functional/accessibility/performance checks -> iteration. Deliver: product brief, flows, screen/state inventory, design spec, implementation plan and test criteria."),
+    ]
+    def matches(term: str) -> bool:
+        return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text) is not None
+    matched = [(name, workflow) for name, terms, workflow in groups if any(matches(term) for term in terms)]
+    if not matched:
+        return "general creative / project work", "Goal and audience -> constraints/evidence -> concept options -> select direction -> production plan -> quality checks -> handoff. Deliver only the artefacts needed for the stated task; ask one question only when a critical unknown blocks progress."
+    return " + ".join(name for name, _ in matched), "\n\n".join(workflow for _, workflow in matched)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=list(MODES))
@@ -330,10 +353,12 @@ def main() -> int:
     if args.audience: lines.append(f"**Audience (user-supplied):** {args.audience}")
     if args.platform: lines.append(f"**Platform:** {args.platform}")
     lines += ["", MODES[args.mode], ""]
+    artifact_name, artifact_workflow = artifact_guidance(args.task)
+    lines += [f"## Artifact profile: {artifact_name}", "", artifact_workflow, ""]
     if OWNER_PROFILE.exists() and not args.no_profile:
         lines += ["## Owner's local design preferences", OWNER_PROFILE.read_text(encoding="utf-8").strip(), ""]
     if args.mode != "research":
-        lines += [BASE, "", "## Canonical local instructions", "Read `AGENTS.md`, `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md`, `docs/UDI-OPERATING-MODEL.md`, `docs/QUALITY-GATES.md` and `docs/playbooks/PRODUCT-UI-UX.md` before substantial product UI work.", ""]
+        lines += [BASE, "", "## Canonical local instructions", "Read `AGENTS.md` and `docs/PRODUCT-CHARTER-AND-ARCHITECTURE.md`. For interactive software, also read `docs/DESIGN-INTELLIGENCE-ENGINE.md`, `docs/UDI-OPERATING-MODEL.md`, `docs/QUALITY-GATES.md` and the relevant product/UI playbooks. For media, brand, graphics or presentations, load only the matching production playbook.", ""]
     note_topics = selected_topics(args.task, args.mode)
     research_notes = select_research_notes(args.task, note_topics, args.mode)
     if research_notes:

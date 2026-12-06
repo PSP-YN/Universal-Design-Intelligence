@@ -1,5 +1,7 @@
 # UDI Design Intelligence Engine
 
+> Scope and architecture authority: [Product Charter and Architecture](PRODUCT-CHARTER-AND-ARCHITECTURE.md). This document describes the detailed interactive-software workflow; use the matching creative playbook for non-software outputs.
+
 **Purpose:** a personal design and creative knowledge library for the owner's projects. Research, source-linked synthesis, practical patterns and decision guides are the primary deliverables. This is not an application, SaaS platform or generic template catalogue. Optional local scripts and agent adapters retrieve relevant material from the private evidence corpus; they are conveniences, not the library's purpose. Source files, extracted text and the SQLite index must remain local and untracked.
 
 ## Operating promise
