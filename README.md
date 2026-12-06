@@ -1,6 +1,8 @@
 # Universal Design Intelligence (UDI)
 
-**Universal Creative Engineering System** — a reusable knowledge base, design system, implementation toolkit, quality framework and AI-agent operating protocol.
+**A personal design and creative knowledge library** — researched principles, source-linked synthesis, interface patterns, standards references, decision guides, examples and practical checklists for the user's own projects.
+
+UDI is knowledge-first, not an application or SaaS product. Scripts, optional agent adapters, design tokens, component examples and project templates are supporting materials; they are not the library's purpose. Start at [`library/INDEX.md`](library/INDEX.md).
 
 ## Vision
 Help humans and AI agents create and improve software, websites, apps, documents, presentations, graphics, video, reels and other digital experiences. Software/frontend is the first specialization. Video and short-form content are second. Other content disciplines follow.
@@ -10,17 +12,13 @@ UDI does not guarantee “best design”, search rankings, virality, sales or co
 ## Current source corpus
 The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains 2,445,549 extracted words and 11,288 searchable passages in a local SQLite FTS5 database. PDF page indices are retained; EPUB sources now preserve section-level locators. All 24 sources are mapped to selected source/domain synthesis and operational principles; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md. This is not exhaustive chapter-by-chapter coverage. Twenty-two bibliographic records were verified from local front matter; external records were located for the remaining two, but exact local-file matching is still open.
 
-## Quick start
-1. Read `AGENTS.md` and the relevant playbook.
-2. Create a project brief from `templates/software/PROJECT-BRIEF.md`.
-3. Preview the design-system showcase by opening `showcase/index.html`.
-4. Use `packages/tokens/udi.css` and `packages/tokens/components.css` as a starting point, not a mandatory visual style.
-5. For the React adapter, run `cd packages/react && pnpm install && pnpm test`.
-6. For the Next.js product starter, clone the full repository and follow `templates/software-nextjs/README.md`. The starter currently imports the local `@udi/react` package, so copying only the starter folder will break that workspace-relative dependency.
-7. Run static HTML hygiene: `python3 scripts/udi_audit.py showcase/index.html`.
-8. Run SEO hygiene: `python3 scripts/udi_seo_audit.py showcase/index.html`.
-9. Search book knowledge: `python3 scripts/search_knowledge.py "affordance"`.
-10. Rebuild the local corpus/index: `python3 scripts/extract_sources.py` then `python3 scripts/build_knowledge_index.py`.
+## Quick start — use the library
+1. Open [`library/INDEX.md`](library/INDEX.md) and select the topic relevant to your project.
+2. Read the linked synthesis note and follow its source locators.
+3. Check [`RESEARCH-SOURCES.md`](RESEARCH-SOURCES.md) for current official references and version-sensitive guidance.
+4. Use [`library/KNOWLEDGE-ENTRY-TEMPLATE.md`](library/KNOWLEDGE-ENTRY-TEMPLATE.md) when adding original research or a reusable pattern.
+5. Apply templates only when useful; they are optional aids, not the product.
+6. Search the private local book corpus with `python3 scripts/search_knowledge.py "affordance"` (the corpus remains local).
 
 ## Core principles
 - Start with audience, user job, context and success metric.
@@ -32,17 +30,22 @@ The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has 
 - Optimize acquisition ethically; no dark patterns or fabricated claims.
 - Record limitations and never claim a test passed unless it ran.
 
-## Specialization order
-1. Software and frontend engineering (active)
-2. Video, reels and motion storytelling
-3. Brand, graphic design and presentations
-4. Documentation, reports and other content formats
-5. Cross-media production workflows
+## Knowledge domains
+1. Product thinking, discovery and user research
+2. Information architecture, interaction design and usability
+3. Visual design, typography, composition and design systems
+4. Accessibility, inclusive design and localization
+5. Frontend engineering, performance and quality assurance
+6. Content design, discoverability and ethical growth
+7. Video, motion, presentations and visual communication
+
+Software/frontend is a major knowledge domain, not a mandate to build another application.
 
 ## Repository map
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/`: project-level agent entry points
 - `skills/udi-creative-engineering/`: reusable agent skill
-- `research/`: source register, extracted corpus, notes and searchable index
+- `library/`: knowledge-first entry point, topic index, editorial standard and reusable knowledge-entry format
+- `research/`: source register, private-corpus workflow, evidence notes and synthesis
 - `docs/`: operating model, standards, quality gates, toolchain/resource directory and playbooks
 - `packages/tokens/`: framework-neutral tokens and CSS starter
 - `packages/react/`: reusable React primitives (buttons, fields, alerts, tabs, dialogs, tables, progress and layout)
@@ -70,7 +73,7 @@ The project is linked at `~/.config/udi`. Global Codex and Gemini instructions r
 - [Secure integration patterns](docs/SECURE-INTEGRATION-PATTERNS.md) — server-side identity, authorization, tenant isolation, validation, caching and security test gates.
 
 ## Current status
-The reusable software foundation is active. The React adapter includes 24 reusable components, a dependency-free form lifecycle/validation hook, a small async QueryClient/useAsyncQuery layer with last-observer cancellation, and a URL-synchronized table-state hook with pure parse/write helpers. It passes type-check/build, 37 server-render assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions. The Next.js starter includes a component lab, appearance controls, a hackathon landing-page template, a design-and-build resources directory, and 216 Playwright tests across Chromium, Firefox and WebKit (72 per engine). The tests cover route behavior, responsive overflow, automated axe scans across routes and modal states, 320–1440px responsive layout checks, visual screenshot baselines, keyboard navigation, theme persistence, dropdown and command-palette behavior, async query states, DataTable interactions, API parameter validation, searchable single/multi-select controls and enterprise dashboard behavior. The component lab includes a local API-backed server-table example; its static fixture is for integration learning, not production data access. TypeScript, ESLint, and the optimized production build pass. Per-engine Linux screenshot baselines cover the public landing page desktop, workspace desktop/mobile, keyboard-open mobile navigation, component theme controls in light and dark/high-contrast modes, and an open dialog. Fedora-local and Ubuntu-CI Chromium snapshot projects avoid cross-platform rendering drift. CI uses a pinned Ubuntu 24.04 Playwright 1.65.2 container with Noto Sans installed; changes require intentional snapshot review. Automated checks do not certify WCAG conformance, SEO ranking, field Core Web Vitals, physical-device compatibility or assistive-technology behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
+The knowledge corpus is the primary deliverable. Supporting software foundations, starter templates and adapters are optional reference assets and must not drive scope. The React adapter includes 24 reusable components, a dependency-free form lifecycle/validation hook, a small async QueryClient/useAsyncQuery layer with last-observer cancellation, and a URL-synchronized table-state hook with pure parse/write helpers. It passes type-check/build, 37 server-render assertions, 20 QueryClient assertions, 17 URL-state assertions and 3 form-hook SSR assertions. The Next.js starter includes a component lab, appearance controls, a hackathon landing-page template, a design-and-build resources directory, and 216 Playwright tests across Chromium, Firefox and WebKit (72 per engine). The tests cover route behavior, responsive overflow, automated axe scans across routes and modal states, 320–1440px responsive layout checks, visual screenshot baselines, keyboard navigation, theme persistence, dropdown and command-palette behavior, async query states, DataTable interactions, API parameter validation, searchable single/multi-select controls and enterprise dashboard behavior. The component lab includes a local API-backed server-table example; its static fixture is for integration learning, not production data access. TypeScript, ESLint, and the optimized production build pass. Per-engine Linux screenshot baselines cover the public landing page desktop, workspace desktop/mobile, keyboard-open mobile navigation, component theme controls in light and dark/high-contrast modes, and an open dialog. Fedora-local and Ubuntu-CI Chromium snapshot projects avoid cross-platform rendering drift. CI uses a pinned Ubuntu 24.04 Playwright 1.65.2 container with Noto Sans installed; changes require intentional snapshot review. Automated checks do not certify WCAG conformance, SEO ranking, field Core Web Vitals, physical-device compatibility or assistive-technology behavior. See `docs/IMPLEMENTATION-ROADMAP.md`.
 
 The foundation uses an explicit Noto Sans-first font stack for predictable multilingual typography and consistent visual-regression rendering across supported Linux CI/local environments. The foundation tokens now support system/light/dark themes, high-contrast overrides, and compact density. The Next.js component lab includes live controls to exercise these modes; applications own persistence and preference UX.
 
