@@ -374,14 +374,14 @@ python3 scripts/audit_source_corpus.py
 - Existing synthesis: `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
 - Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter One — The Mom Test — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Two — Avoiding Bad Data — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Three — Asking Important Questions — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Four — Keeping It Casual — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Five — Commitment and Advancement — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Six — Finding Conversations — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Seven — Choosing Your Customers — Body heading; supplied PDF has no usable title/copyright page
-  - Chapter Eight — Running the Process — Body heading; supplied PDF has no usable title/copyright page
+  - Chapter One — The Mom Test — PDF physical page 7; chapter heading verified
+  - Chapter Two — Avoiding Bad Data — PDF physical page 23; chapter heading verified
+  - Chapter Three — Asking Important Questions — PDF physical page 40; chapter heading verified
+  - Chapter Four — Keeping It Casual — PDF physical page 55; chapter heading verified
+  - Chapter Five — Commitment and Advancement — PDF physical page 62; chapter heading verified
+  - Chapter Six — Finding Conversations — PDF physical page 74; chapter heading verified
+  - Chapter Seven — Choosing Your Customers — PDF physical page 89; chapter heading verified
+  - Chapter Eight — Running the Process — PDF physical page 98; chapter heading verified
 
 ### Thinking_with_Type_A_Critical_Guide_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 58,842; extracted text: `research/extracted/Thinking_with_Type_A_Critical_Guide_z_library_sk,_1lib_sk,.txt`

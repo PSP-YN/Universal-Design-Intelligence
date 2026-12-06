@@ -2,7 +2,7 @@
 
 **Source identity:** the supplied 122-page PDF is attributable to Rob Fitzpatrick's *The Mom Test* with high confidence from its PDF metadata and recognizable eight-chapter body sequence. Its title/copyright page is missing; exact digital edition, printing and ISBN-to-file match remain unverified. See `SOURCE-IDENTITY-AND-EDITION-AUDIT.md`.
 
-**Locator convention:** locators below are PDF extraction page indices from the private local index, not printed page numbers. Verify the corresponding page image before citing a locator in a high-stakes report. This note is original synthesis, not a reproduction of the book.
+**Locator convention:** the local index records 1-based PDF physical page numbers for this file. The eight chapter-start locators were checked against the supplied PDF text layer; printed page labels can differ. This note is original synthesis, not a reproduction of the book.
 
 ## Chapter 1 — The Mom Test
 
@@ -16,7 +16,7 @@
 
 **Validation:** rewrite each interview question so a respondent can answer from a specific event rather than speculate about a proposed product. Review for leading wording and implied approval.
 
-**Evidence trail:** see the customer-conversation and question-quality passages indexed around PDF locators 54–56.
+**Verified chapter locator:** PDF physical page 7. The chapter heading and opening discussion were checked against the supplied PDF. Additional passages should be located within the chapter before use.
 
 ## Chapter 2 — Avoiding Bad Data
 
@@ -30,7 +30,7 @@
 
 **Validation:** after each interview, label statements as observed past behavior, current workaround, opinion, prediction or commitment. Do not merge these categories in the synthesis.
 
-**Evidence trail:** question-quality and customer-behavior material is indexed around PDF locators 54 and 71.
+**Verified chapter locator:** PDF physical page 23. The chapter heading was checked against the supplied PDF. Use its chapter body for concrete examples.
 
 ## Chapter 3 — Asking Important Questions
 
@@ -44,7 +44,7 @@
 
 **Validation:** each interview should produce a small set of concrete observations that can inform a product, segment or priority decision. If the notes contain only preferences, the questions were not sufficiently diagnostic.
 
-**Evidence trail:** indexed customer-question and problem-learning passages around PDF locators 54–56 and 71.
+**Verified chapter locator:** PDF physical page 40. The chapter heading was checked against the supplied PDF. Use its chapter body for concrete question-design examples.
 
 ## Chapter 4 — Keeping It Casual
 
@@ -58,7 +58,7 @@
 
 **Validation:** review recordings or notes for leading prompts, interruptions, premature explanations and places where the interviewer steered the answer.
 
-**Evidence trail:** the casual-conversation section is indexed around PDF locators 56 and 110.
+**Verified chapter locator:** PDF physical page 55. The chapter heading and opening discussion were checked against the supplied PDF; locator 110 was removed because it belongs to later material.
 
 ## Chapter 5 — Commitment and Advancement
 
@@ -72,7 +72,7 @@
 
 **Validation:** measure completed commitments and advancement, not just expressed interest. Confirm that the proposed commitment tests the assumption being investigated.
 
-**Evidence trail:** commitment/advancement and next-step passages around PDF locators 63, 105 and 109.
+**Verified chapter locator:** PDF physical page 62. Supporting passages on commitment, advancement and next steps are indexed at PDF physical pages 63, 105 and 109; page 63 is within this chapter, while pages 105 and 109 are later process material that cross-references commitment.
 
 ## Chapter 6 — Finding Conversations
 
@@ -86,7 +86,7 @@
 
 **Validation:** compare the recruited participants with the intended segment and document selection bias. Do not generalize from a convenient sample to an entire market.
 
-**Evidence trail:** Chapter Six and its recruitment discussion are indexed around PDF locators 74 and 77.
+**Verified chapter locator:** PDF physical page 74. Supporting recruitment passages are indexed at PDF physical pages 75, 77 and 78.
 
 ## Chapter 7 — Choosing Your Customers
 
@@ -100,7 +100,7 @@
 
 **Validation:** state why each participant belongs to the segment and whether their experience is recent and relevant. Keep adjacent segments separate until evidence supports combining them.
 
-**Evidence trail:** customer-selection material is indexed around PDF locator 96.
+**Verified chapter locator:** PDF physical page 89. Supporting customer-segment passages are indexed at PDF physical pages 93, 96 and 97.
 
 ## Chapter 8 — Running the Process
 
@@ -114,7 +114,7 @@
 
 **Validation:** another team member should be able to understand the evidence and its limitations without relying on the interviewer's memory. Record decisions and the evidence that changed them.
 
-**Evidence trail:** Chapter Eight and its process material are indexed around PDF locators 98 and 103.
+**Verified chapter locator:** PDF physical page 98. Supporting note-taking and shared-learning passages are indexed at PDF physical pages 103, 104, 105 and 109.
 
 ## Cross-chapter synthesis and limits
 

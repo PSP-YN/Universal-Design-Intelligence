@@ -35,3 +35,18 @@ Record date, OS, browser, device, terminal, repository revision, and whether the
 | UDI-05 | Not run | | |
 
 Do not mark owner acceptance complete until the owner executes and records the tasks. Automated repository tests are not a substitute for this session.
+
+
+## Maintainer smoke-test record (not owner/user acceptance)
+
+A local maintainer smoke test was executed against the connected workstation on 2026-12-06:
+
+| ID | Maintainer check | Result | Evidence |
+|---|---|---|---|
+| UDI-01 | README/index navigation | Pass | 59 relative Markdown links audited across 13 core files; no missing targets |
+| UDI-02 | Find keyboard/accessibility guidance | Pass | Local FTS search returned source-located keyboard and accessibility passages |
+| UDI-03 | Generate task-specific design context | Pass | CLI produced a 3,689-word context pack with six retrieved source passages |
+| UDI-04 | Verify source locators | Pass, sampled | Mom Test chapter starts and Refactoring UI image/empty-state pages checked against the local PDF text layer |
+| UDI-05 | Inspect new-entry template | Pass | Required evidence, validation, alternatives, source and uncertainty sections are present |
+
+This is a maintainer smoke test on one workstation. It is not a participant study, does not replace the owner's own acceptance session, and does not establish physical-device or assistive-technology compatibility.
