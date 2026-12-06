@@ -35,7 +35,7 @@ This index records where each source contributes to UDI's current source-specifi
 
 - [About Face — all 21 chapter syntheses](ABOUT-FACE-CHAPTER-SYNTHESIS.md). This is a concise chapter-by-chapter synthesis of chapter openings and selected supporting passages, not a full line-by-line review of every subsection.
 - [Don't Make Me Think, Revisited — all 13 chapter syntheses](DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md).
-- [Designing User Interfaces — chapter syntheses](DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md); Chapter 6 remains provisional pending locator/text recovery.
+- [Designing User Interfaces — chapter syntheses](DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md); Chapter 6 has a recovered PDF text-layer locator at physical pages 271–278; page-image verification remains open.
 - [CSS: The Definitive Guide — all 21 chapter syntheses](CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md).
 - [Strategic Writing for UX — all nine chapter syntheses](STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md).
 - [A Web for Everyone — all 12 chapter syntheses](A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md); local PDF page candidates still need image verification.
@@ -43,7 +43,7 @@ This index records where each source contributes to UDI's current source-specifi
 - [Learning React — all 12 chapter syntheses](LEARNING-REACT-CHAPTER-SYNTHESIS.md); current React 19 guidance supersedes historical API examples.
 - [Mapping Experiences, third edition — all 14 chapter syntheses](MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md).
 - [Observing the User Experience — all 19 chapter syntheses](OBSERVING-UX-CHAPTER-SYNTHESIS.md).
-- [Inclusive Design for a Digital World, second edition — eight chapter syntheses plus four TOC-only provisional entries](INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md).
+- [Inclusive Design for a Digital World, second edition — 12 chapter syntheses; physical-page locators are text-layer checked, not image-verified](INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md).
 - [Lean UX, third edition — all 19 chapter syntheses](LEAN-UX-CHAPTER-SYNTHESIS.md).
 - [Content Design — all 10 chapter syntheses](CONTENT-DESIGN-CHAPTER-SYNTHESIS.md).
 - [Web Performance in Action — all 12 chapter syntheses](WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md); current performance standards supersede historical tooling/protocol examples.
@@ -78,7 +78,7 @@ This index records where each source contributes to UDI's current source-specifi
 - All 24 sources now have chapter-by-chapter or major-section synthesis drafts. The two formerly partial works are now complete at the draft level: *Designing User Interfaces* (12/12) and *Inclusive Design for a Digital World* (12/12).
 - No source documents remain without a chapter-by-chapter or major-section synthesis draft; visual example review, source-page verification, and human review remain open.
 - There are 311 completed concise chapter or major-section synthesis drafts across all 24 source works. No chapter entries remain provisional at the text-synthesis level. The 264-entry locator inventory is not equivalent to 311 human-reviewed chapter syntheses; PDF text-layer, printed-page, EPUB and OCR locator types have different verification limits.
-- Exact page-image verification, real participant testing, physical-device testing and assistive-technology review remain separate requirements. The exact supplied digital editions of *The Mom Test* and *Refactoring UI* remain unresolved.
+- Exact page-image verification and human source review remain separate requirements. The exact supplied digital editions of *The Mom Test* and *Refactoring UI* remain unresolved. Physical-device and assistive-technology testing apply only if the optional software reading surfaces or component examples are being evaluated; they are not prerequisites for using or completing the Markdown knowledge library.
 
 - This is a concise chapter/major-section synthesis of all 24 supplied source documents, not a line-by-line review of every example, figure, exercise, footnote or appendix.
 
