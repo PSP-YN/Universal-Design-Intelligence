@@ -42,3 +42,8 @@ This index records where each source contributes to UDI's current source-specifi
 - All 24 source identities are represented in the operational catalogue and at least one selected synthesis/domain note.
 - Targeted chapter-level notes now exist for interaction, visual craft, user research, interface patterns/prototyping, frontend foundations, typography/grid, accessibility/content and product discovery.
 - This is not exhaustive chapter-by-chapter coverage. Remaining work is to expand selected notes where a task or source requires deeper evidence, and to retain current-specification checks for technical claims.
+
+
+## New cross-source applied pattern synthesis
+
+- [Interaction states, feedback and recovery patterns](INTERACTION-STATE-AND-RECOVERY-PATTERNS.md) translates selected interaction, usability, accessibility and HTML form evidence into a practical state model, form-recovery guidance, loading/empty/error distinctions, destructive-action safeguards and a validation matrix. It is a cross-source applied reference, not a new claim of exhaustive chapter coverage.
