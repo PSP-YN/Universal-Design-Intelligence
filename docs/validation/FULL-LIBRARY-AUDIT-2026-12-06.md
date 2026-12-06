@@ -166,3 +166,41 @@ This addendum supersedes older verification counts and workflow status recorded 
 - The repository cleanup audit records protected local assets, intentional duplicates and safe cleanup boundaries at docs/validation/REPOSITORY-CLEANUP-AUDIT-2026-12-06.md.
 
 The 311 review manifest now includes the evidence_span field defined by the review schema. All 311 source-text, figure and claim states remain not_started until actual review is recorded. The source review and owner acceptance gates remain open.
+
+
+## Follow-up evidence update — 2026-12-06 (latest)
+
+This section supersedes the older page-image and provenance statements in the earlier audit snapshots above.
+
+### Private corpus and source locators
+- Latest local corpus audit: 24/24 source works present, 2,445,549 extracted words, 11,288 indexed passages, 260 chapter/major-section locators, no missing source works, no missing TOC entries, SQLite integrity OK.
+- Don Norman: all seven chapter-opener images checked. The note and generated locator register now distinguish PDF physical pages 15, 48, 68, 95, 119, 155 and 201 from printed pages 1, 34, 54, 81, 105, 141 and 187. This validates headings/locators, not the summaries' claims.
+- A Web for Everyone: all 12 chapter-opener images checked at PDF physical pages 20, 30, 54, 68, 84, 106, 122, 144, 168, 192, 210 and 228. Four false positives from Appendix C reading lists were removed from the chapter locator output.
+- Grid Systems in Graphic Design: representative scan images reviewed across practical examples, catalogue/identity, three-dimensional design, exhibition structures, historical order systems and conclusion. Exact PDF physical/printed page pairs are documented in the synthesis note.
+- Making and Breaking the Grid: eight representative EPUB image assets were checked across Part I, Part II and exhibits, including manuscript-grid structure, print-to-desktop translation, row-grid comparisons, expressive typography, visual metaphor and alternative axes. The full image collection remains unreviewed.
+- Refactoring UI and The Mom Test: exact digital revisions remain unknown. Available metadata, file size/page count and private SHA-256 hashes are recorded in local/source-provenance.json (ignored by Git); the public provenance-exception report records the limitations without exposing hashes or source files.
+
+### Cleanup and repository state
+- Current tracked tree: 307 files, 133 Markdown files.
+- Repository Markdown audit: 188 local links/heading anchors across 145 Markdown files, zero errors.
+- No PDF, EPUB, SQLite database, private key or real environment file is tracked; templates/software-nextjs/.env.example is intentional.
+- Private source files, extracted text, SQLite index, local preferences, dependency stores and installed package trees remain protected.
+- Temporary image renders created for the page-image checks were removed. The running Next.js server and its .next output were deliberately preserved.
+- Latest cleanup report: docs/validation/REPOSITORY-CLEANUP-AUDIT-2026-12-06.md.
+
+### Automated verification
+- Base Python suite: 76 passed, 6 optional MCP tests skipped because the base interpreter lacks the optional SDK.
+- Separate MCP environment: all 6 MCP tests passed. Combined distinct passing tests: 82.
+- Latest completed full CI run at this update: run 47640521441 (commit e9aa5b8), all four jobs succeeded. Newer commits have their own workflows; the workflow for the current HEAD must complete before the current revision is called CI-verified.
+- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings.
+
+### Remaining acceptance gates
+1. CORE-01: all 311 synthesis entries still have not_started source-text, figure and claim review states. They need a source-backed editorial review with reviewer/date/evidence.
+2. CORE-03: grid-book visual inspection is representative only; uninspected figures and full editorial review remain.
+3. CORE-04: A Web chapter openers are verified; other flagged PDF candidate locators still require image checks.
+4. CORE-05: UDI-01 through UDI-05 remain not run by the owner.
+5. CORE-06: provenance exception documented; exact Refactoring UI and The Mom Test revisions remain unresolved.
+6. CORE-07: high-priority claim review remains incomplete.
+7. REPO-05: official-source review expanded; Storybook and browser-vendor-specific documentation remain for a future project-triggered refresh.
+
+The authoritative status is docs/validation/REMAINING-WORK-REGISTER.md. Do not label the library fully human-verified or production-complete until the open acceptance gates have evidence.
