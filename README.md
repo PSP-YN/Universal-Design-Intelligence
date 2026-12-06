@@ -49,7 +49,7 @@ The repository is organized around research and reusable design knowledge:
 - `research/notes/`: source-specific book notes, cross-source synthesis, chapter coverage and current-standards cross-checks
 - `research/ledger/`: bibliographic source register and evidence traceability
 - `RESEARCH-SOURCES.md`: living list of official standards and technical references
-- `docs/playbooks/`: deeper practice guides for content, growth and video
+- `docs/playbooks/`: end-to-end product/UI/UX, creative direction, content, growth, frontend and video/reel practice guides
 - `templates/`: optional briefs, audits, test plans and production checklists
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/`: instructions and quality automation
 - `scripts/`, `integrations/`, `benchmarks/`: optional local retrieval, agent handoff and evaluation utilities
@@ -64,11 +64,13 @@ Local agent integrations are optional conveniences. The knowledge library remain
 - [Knowledge library index](library/INDEX.md) — start here for topic navigation.
 - [Editorial quality standard](library/EDITORIAL-QUALITY-STANDARD.md) — evidence, claim quality and review rules.
 - [Knowledge entry template](library/KNOWLEDGE-ENTRY-TEMPLATE.md) — consistent format for new research and patterns.
+- [End-to-end design practice](docs/playbooks/END-TO-END-DESIGN-PRACTICE.md) — research through product strategy, IA, interaction, visual design, design systems, accessibility, implementation and release.
+- [Video and reels playbook](docs/playbooks/VIDEO-AND-REELS-PLAYBOOK.md) — scripting, storyboards, rights, capture, editing, audio, captions, export, publishing and measurement.
 - [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) — actual coverage, completed work and unresolved validation.
 
 ## Current status
 
-UDI now has a knowledge-first charter, a topic index, a 24-source coverage map, a source register, an editorial standard and applied guides for interaction states, visual hierarchy, information architecture, forms and design review. The 24-book corpus and extracted text remain private local research inputs; public notes are selected synthesis, not exhaustive reproductions or proof that every chapter has been reviewed.
+UDI now has a knowledge-first charter, a topic index, a 24-source coverage map, a source register, an editorial standard and applied guides for end-to-end product/UI/UX, visual direction, interaction states, visual hierarchy, information architecture, forms, design review and video/reel production. The 24-book corpus and extracted text remain private local research inputs; public notes are selected synthesis, not exhaustive reproductions or proof that every chapter has been reviewed.
 
 Supporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-coverage, device, assistive-technology and real-user validation work.
 

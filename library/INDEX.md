@@ -37,6 +37,7 @@ This is the entry point to the knowledge corpus. Use the topic map to locate a d
 - [Growth measurement](../docs/GROWTH-MEASUREMENT.md)
 
 ## Video, motion and visual communication
+- [Video, reels, motion and visual storytelling playbook](../docs/playbooks/VIDEO-AND-REELS-PLAYBOOK.md)
 - [Video and short-form production](../docs/playbooks/VIDEO-AND-REELS-ROADMAP.md)
 - [Video brief](../templates/video/VIDEO-BRIEF.md)
 - [Video script and storyboard](../templates/video/VIDEO-SCRIPT-AND-STORYBOARD.md)
@@ -48,6 +49,11 @@ This is the entry point to the knowledge corpus. Use the topic map to locate a d
 - [Quality gates](../docs/QUALITY-GATES.md)
 - [Research source register](../research/ledger/SOURCE-REGISTER.md)
 - [24-book coverage index](../research/notes/CHAPTER-SYNTHESIS-COVERAGE.md)
+
+## Practical creative direction and full-cycle design
+- [End-to-end product, UI/UX and interface design practice](../docs/playbooks/END-TO-END-DESIGN-PRACTICE.md)
+- [Visual direction brief](../templates/creative/VISUAL-DIRECTION-BRIEF.md)
+- [Reel production pack](../templates/video/REEL-PRODUCTION-PACK.md)
 
 ## Optional working materials
 - [Design brief](../templates/design/DESIGN-BRIEF.md)

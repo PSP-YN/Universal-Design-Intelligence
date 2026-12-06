@@ -13,6 +13,7 @@
 - [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
 - [x] Add a navigable knowledge-library charter, topic index, reusable entry template and editorial quality standard
 - [x] Add applied field guides for interaction states, visual hierarchy/layout, information architecture/navigation, form design/validation and design review/quality validation
+- [x] Add end-to-end product/UI/UX practice covering research, product framing, IA, interaction, visual direction, systems, accessibility, frontend, QA and release
 - [x] Route the applied library field guides into task-specific local design/audit context retrieval with bounded context budgets and regression tests
 - [x] Add a reproducible local 24-source corpus integrity audit and chapter/section locator register without publishing private book text
 - [x] Add explicit source identity/edition evidence boundaries and owner, assistive-technology and AI-benchmark validation protocols
@@ -80,7 +81,9 @@
 - [x] Search and AI referral measurement guide with attribution caveats
 
 ## Stage 4 — Video / reels
-- [x] Video production playbook and brief
+- [x] Video production roadmap and brief
+- [x] Full editorial-to-delivery video/reel playbook covering narrative, claims, rights, capture, editing, audio, accessibility, export, distribution and measurement
+- [x] Reusable reel production pack and visual direction brief
 - [x] Script and timecoded storyboard templates
 - [x] Configurable caption safe-zone validator with aspect-ratio, bounds, line-length and contrast checks
 - [x] FFmpeg vertical, square and landscape export starting points

@@ -44,3 +44,7 @@ Platform specifications change. Query the current official policy before export/
 - Shot/scene analysis and automated technical QA
 
 Tool selection will be validated against user workflow, licensing, hardware and current platform rules before implementation.
+
+## Full production workflow
+
+Use [VIDEO-AND-REELS-PLAYBOOK.md](VIDEO-AND-REELS-PLAYBOOK.md) for the complete editorial-to-delivery process and [REEL-PRODUCTION-PACK.md](../../templates/video/REEL-PRODUCTION-PACK.md) to manage an individual deliverable. The roadmap is a summary, not a substitute for the detailed playbook.
