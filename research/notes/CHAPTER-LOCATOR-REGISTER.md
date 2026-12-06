@@ -289,7 +289,7 @@ python3 scripts/audit_source_corpus.py
 ### Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 112,559; extracted text: `research/extracted/Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md`, `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
-- Coverage state: **15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open**
+- Coverage state: **15/15 chapter syntheses drafted from the supplied final-edition text and TOC; Chapter 8 heading checked against PDF scan image at physical page 24; other chapter locators and synthesis claims remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 8 — Econs and Humans: Why Nudges Can Help — PDF physical page 24; section/chapter heading image checked
 

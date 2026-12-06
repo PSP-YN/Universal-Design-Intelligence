@@ -187,7 +187,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'Inclusive Design for a Digital World': '12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; all 12 chapter-opening headings and physical-page locators checked against scan images; synthesis claims and examples remain for human review',
 
  'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
- 'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
+ 'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; Chapter 8 heading checked against PDF scan image at physical page 24; other chapter locators and synthesis claims remain for human review',
  'Thinking_with_Type': '3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open',
  'HTML_CSS_QuickStart': '17/17 chapter syntheses drafted from the supplied EPUB text and TOC; EPUB navigation locators are chapter-level candidates; current standards checks remain separate',
  'Grid_systems': '11 major-section syntheses drafted from the supplied 1981 scan and bilingual TOC; visual example verification remains open',
