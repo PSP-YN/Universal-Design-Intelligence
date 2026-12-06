@@ -2,7 +2,7 @@
 
 **Source:** Sarah Horton and Whitney Quesenbery, *A Web for Everyone: Designing Accessible User Experiences*, 2014, Rosenfeld Media. The supplied source register confirms the source identity and copyright/ISBN front matter. The publisher's official contents lists the 12 chapter titles; the chapter headings below match that structure.
 
-**Locator convention:** The local extraction audit has candidate 1-based PDF physical pages for the chapter starts. These are not visually verified against the scanned page images and are retained as candidates, not exact citations. Printed-page references should be checked against the supplied TOC before use.
+**Locator verification:** All 12 chapter-opening headings were compared against their supplied scan images. The verified 1-based PDF physical pages are 20, 30, 54, 68, 84, 106, 122, 144, 168, 192, 210 and 228, corresponding in order to Chapters 1–12. These are PDF physical-page locators, not printed-page numbers. The candidate hits at PDF physical pages 265, 268, 269 and 270 are appendix reading-list entries, not chapter starts, and have been excluded.
 
 ## Chapter 1 — A Web for Everyone
 **Evidence:** The chapter frames accessibility as a design equation that includes accessibility, inclusive design and a framework for accessible user experience. It connects WCAG, universal design principles and design thinking.
@@ -123,6 +123,28 @@
 ## Evidence boundaries
 
 - Chapter titles are verified against the publisher's official table of contents.
-- Local PDF physical-page candidates are not visually verified against the scanned pages; do not cite them as exact page references yet.
+- The 12 chapter-opening PDF physical pages are image-checked; this verifies headings and locators only, not every chapter claim, example or recommendation.
 - The book uses WCAG 2.0-era material. Apply current WCAG 2.2 and current platform guidance for implementation.
 - This is a concise chapter-level synthesis, not a full review of every case study, checklist or appendix.
+
+
+## Chapter-opening image verification — 2026-12-06
+
+| Chapter | PDF physical page | Image check |
+|---|---:|---|
+| 1 — A Web for Everyone | 20 | Heading and chapter number match |
+| 2 — People First: Designing for Differences | 30 | Heading and chapter number match |
+| 3 — Clear Purpose: Well-Defined Goals | 54 | Heading and chapter number match |
+| 4 — Solid Structure: Built to Standards | 68 | Heading and chapter number match |
+| 5 — Easy Interaction: Everything Works | 84 | Heading and chapter number match |
+| 6 — Helpful Wayfinding: Guides Users | 106 | Heading and chapter number match |
+| 7 — Clean Presentation: Visual Design Supports Meaning | 122 | Heading and chapter number match |
+| 8 — Plain Language: Creates a Conversation | 144 | Heading and chapter number match |
+| 9 — Accessible Media: Supports All Senses | 168 | Heading and chapter number match |
+| 10 — Universal Usability: Creates Delight | 192 | Heading and chapter number match |
+| 11 — In Practice: An Integrated Process | 210 | Heading and chapter number match |
+| 12 — The Future: Design for All | 228 | Heading and chapter number match |
+
+The extra OCR hits at PDF physical pages 265, 268, 269 and 270 were visually identified as Appendix C “More Reading” reference lists. They are not chapter-opening pages and are excluded from the canonical chapter locator list.
+
+This review does not verify the accuracy, attribution or completeness of the 12 chapter syntheses. Those remain subject to CORE-01 and CORE-07.

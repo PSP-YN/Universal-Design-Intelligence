@@ -81,6 +81,19 @@ MANUAL_TOC = {
   ('Chapter 10 — Introduction to Figma','PDF physical page 361; chapter heading verified in extracted text'),
   ('Chapter 11 — Building a Shopping Cart','PDF physical page 375; chapter heading verified in extracted text'),
   ('Chapter 12 — Farewell and Future Considerations','PDF physical page 461; chapter heading verified in extracted text')],
+ 'A_Web_for_Everyone': [
+  ('Chapter 1 — A Web for Everyone','PDF physical page 20; chapter-opener image checked'),
+  ('Chapter 2 — People First: Designing for Differences','PDF physical page 30; chapter-opener image checked'),
+  ('Chapter 3 — Clear Purpose: Well-Defined Goals','PDF physical page 54; chapter-opener image checked'),
+  ('Chapter 4 — Solid Structure: Built to Standards','PDF physical page 68; chapter-opener image checked'),
+  ('Chapter 5 — Easy Interaction: Everything Works','PDF physical page 84; chapter-opener image checked'),
+  ('Chapter 6 — Helpful Wayfinding: Guides Users','PDF physical page 106; chapter-opener image checked'),
+  ('Chapter 7 — Clean Presentation: Visual Design Supports Meaning','PDF physical page 122; chapter-opener image checked'),
+  ('Chapter 8 — Plain Language: Creates a Conversation','PDF physical page 144; chapter-opener image checked'),
+  ('Chapter 9 — Accessible Media: Supports All Senses','PDF physical page 168; chapter-opener image checked'),
+  ('Chapter 10 — Universal Usability: Creates Delight','PDF physical page 192; chapter-opener image checked'),
+  ('Chapter 11 — In Practice: An Integrated Process','PDF physical page 210; chapter-opener image checked'),
+  ('Chapter 12 — The Future: Design for All','PDF physical page 228; chapter-opener image checked')],
  'About_Face': [
   ('CH 1 — A Design Process for Digital Products','TOC printed p. 3'),('CH 2 — Understanding the Problem: Design Research','TOC printed p. 31'),('CH 3 — Modeling Users: Personas and Goals','TOC printed p. 61'),('CH 4 — Setting the Vision: Scenarios and Design Requirements','TOC printed p. 101'),('CH 5 — Designing the Product: Framework and Refinement','TOC printed p. 119'),('CH 6 — Creative Teamwork','TOC printed p. 145'),('CH 7 — A Basis for Good Product Behavior','TOC printed p. 167'),('CH 8 — Digital Etiquette','TOC printed p. 179'),('CH 9 — Platform and Posture','TOC printed p. 205'),('CH 10 — Optimizing for Intermediates','TOC printed p. 237'),('CH 11 — Orchestration and Flow','TOC printed p. 249'),('CH 12 — Reducing Work and Eliminating Excise','TOC printed p. 271'),('CH 13 — Metaphors, Idioms, and Affordances','TOC printed p. 299'),('CH 14 — Rethinking Data Entry, Storage, and Retrieval','TOC printed p. 325'),('CH 15 — Preventing Errors and Informing Decisions','TOC printed p. 357'),('CH 16 — Designing for Different Needs','TOC printed p. 379'),('CH 17 — Integrating Visual Design','TOC printed p. 405'),('CH 18 — Designing for the Desktop','TOC printed p. 435'),('CH 19 — Designing for Mobile and Other Devices','TOC printed p. 507'),('CH 20 — Designing for the Web','TOC printed p. 569'),('CH 21 — Design Details: Controls and Dialogs','TOC printed p. 589')],
  'Grid_systems': [
@@ -128,7 +141,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'Content Design': '10/10 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
 
  'About_Face': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
- 'A_Web_for_Everyone': '12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification',
+ 'A_Web_for_Everyone': '12/12 chapter syntheses drafted; all 12 chapter-opening headings and PDF physical-page locators compared with scan images; appendix reference-list false positives excluded; synthesis claims remain for human review',
  'CSS_The_Definitive_Guide': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
  'Designing_User_Interfaces': '12/12 chapter syntheses drafted from the supplied 2021 first-edition PDF text and TOC; Chapter 6 text-layer locator recovered at PDF pp. 271–278; page-image and human review remain open',
  'Dont_Make_Me_Think': '13/13 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',

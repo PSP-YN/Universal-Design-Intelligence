@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **264**
+- Chapter/section locators detected: **260**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -30,24 +30,20 @@ python3 scripts/audit_source_corpus.py
 ### A_Web_for_Everyone_Sarah_Horton,_Whi_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 75,833; extracted text: `research/extracted/A_Web_for_Everyone_Sarah_Horton,_Whi_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md`, `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`, `research/notes/RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md`
-- Coverage state: **12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification**
+- Coverage state: **12/12 chapter syntheses drafted; all 12 chapter-opening headings and PDF physical-page locators compared with scan images; appendix reference-list false positives excluded; synthesis claims remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — A Web for — candidate PDF physical page 20 (verify against page image)
-  - Chapter 2 — People First: — candidate PDF physical page 30 (verify against page image)
-  - Chapter 3 — Clear Purpose: — candidate PDF physical page 54 (verify against page image)
-  - Chapter 4 — Solid Structure: — candidate PDF physical page 68 (verify against page image)
-  - Chapter 5 — Easy Interaction: — candidate PDF physical page 84 (verify against page image)
-  - Chapter 6 — Helpful — candidate PDF physical page 106 (verify against page image)
-  - Chapter 7 — Clean — candidate PDF physical page 122 (verify against page image)
-  - Chapter 8 — Plain Language: — candidate PDF physical page 144 (verify against page image)
-  - Chapter 9 — Accessible — candidate PDF physical page 168 (verify against page image)
-  - Chapter 10 — Universal — candidate PDF physical page 192 (verify against page image)
-  - Chapter 11 — In Practice: — candidate PDF physical page 210 (verify against page image)
-  - Chapter 12 — The Future: — candidate PDF physical page 228 (verify against page image)
-  - Chapter 1 — A Web for Everyone — candidate PDF physical page 265 (verify against page image)
-  - Chapter 8 — Plain Language — candidate PDF physical page 268 (verify against page image)
-  - Chapter 10 — Universal Usability — candidate PDF physical page 269 (verify against page image)
-  - Chapter 11 — Integrated Process — candidate PDF physical page 270 (verify against page image)
+  - Chapter 1 — A Web for Everyone — PDF physical page 20; chapter-opener image checked
+  - Chapter 2 — People First: Designing for Differences — PDF physical page 30; chapter-opener image checked
+  - Chapter 3 — Clear Purpose: Well-Defined Goals — PDF physical page 54; chapter-opener image checked
+  - Chapter 4 — Solid Structure: Built to Standards — PDF physical page 68; chapter-opener image checked
+  - Chapter 5 — Easy Interaction: Everything Works — PDF physical page 84; chapter-opener image checked
+  - Chapter 6 — Helpful Wayfinding: Guides Users — PDF physical page 106; chapter-opener image checked
+  - Chapter 7 — Clean Presentation: Visual Design Supports Meaning — PDF physical page 122; chapter-opener image checked
+  - Chapter 8 — Plain Language: Creates a Conversation — PDF physical page 144; chapter-opener image checked
+  - Chapter 9 — Accessible Media: Supports All Senses — PDF physical page 168; chapter-opener image checked
+  - Chapter 10 — Universal Usability: Creates Delight — PDF physical page 192; chapter-opener image checked
+  - Chapter 11 — In Practice: An Integrated Process — PDF physical page 210; chapter-opener image checked
+  - Chapter 12 — The Future: Design for All — PDF physical page 228; chapter-opener image checked
 
 ### About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 250,306; extracted text: `research/extracted/About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.txt`
