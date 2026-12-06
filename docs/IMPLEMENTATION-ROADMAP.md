@@ -51,7 +51,7 @@
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
 - [x] Expand visual baselines to component theme controls in light and dark/high-contrast modes and an open dialog; manual screen-reader/physical-device validation remains open.
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
-- [ ] Publish versioned packages or define a stable local workspace distribution model
+- [x] Define versioned local tarball distribution, SemVer/changelog policy, packed-consumer verification and a release checklist; npm registry publication remains an explicit future decision
 - [ ] Manual keyboard-only, screen-reader and user task evaluation
 
 ## Stage 2 — Production templates

@@ -547,3 +547,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added per-engine screenshot assertions for component theme controls in light and dark/high-contrast modes and an open native dialog.
 - Expanded the Playwright suite to 72 tests per engine (216 total across Chromium, Firefox and WebKit).
 - Updated roadmap and user-facing test coverage counts; generated three per-engine screenshot baselines for each of the new component states. Human visual and assistive-technology review remains open.
+
+
+## 2026-12-06 — Stable local React package distribution
+
+- Documented the local tarball distribution contract, React peer dependency, ESM/types/CSS export guarantees and package-content boundary.
+- Added a 0.1.0 changelog and SemVer/release checklist with packed-consumer verification.
+- Marked the local distribution model complete; npm registry publication remains intentionally separate and requires an explicit registry/credential decision.
