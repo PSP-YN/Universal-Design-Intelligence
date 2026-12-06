@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "notice": "Conservative editable design heuristics, not official platform UI specifications. Recheck current placement overlays before publishing.",
+  "presets": {
+    "vertical-9x16": { "aspectRatio": 0.5625, "tolerance": 0.025, "safeRect": { "x": 8, "y": 10, "width": 84, "height": 68 } },
+    "square-1x1": { "aspectRatio": 1.0, "tolerance": 0.025, "safeRect": { "x": 8, "y": 8, "width": 84, "height": 76 } },
+    "landscape-16x9": { "aspectRatio": 1.7778, "tolerance": 0.04, "safeRect": { "x": 7, "y": 8, "width": 86, "height": 80 } }
+  }
+}

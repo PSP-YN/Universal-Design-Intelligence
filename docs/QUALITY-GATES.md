@@ -52,6 +52,7 @@ A gate is pass / fail / not applicable / blocked. Include evidence and test date
 - [ ] Main user journey succeeds end-to-end.
 - [ ] Browser tests verify navigation, keyboard entry, mobile overflow and critical success/error paths.
 - [ ] Validation and error recovery work.
+- [ ] For video work, caption layout passes the configurable safe-zone validator and exports are reviewed on a second device.
 - [ ] Authentication/authorization boundaries are tested where applicable.
 - [ ] Network failure, slow loading and duplicate submission are considered.
 - [ ] Data persistence and destructive actions behave as specified.
@@ -72,6 +73,7 @@ A gate is pass / fail / not applicable / blocked. Include evidence and test date
 - [ ] Structured data matches visible page content and current policy.
 - [ ] Content demonstrates first-hand value, clear authorship and trustworthy sourcing.
 - [ ] AEO/GEO work improves clarity and source-worthiness without promising citations or rankings.
+- [ ] Run `python3 scripts/udi_seo_audit.py <built-html-directory>` and review all warnings; this is a limited offline hygiene audit, not an indexing test.
 
 ## Gate 9 — Security and privacy
 - [ ] Secrets are not shipped to the client.
@@ -89,6 +91,7 @@ A gate is pass / fail / not applicable / blocked. Include evidence and test date
 - [ ] Feedback and support path exists.
 - [ ] Rollback/recovery procedure exists for production.
 - [ ] Known limitations and next improvements are documented.
+- [ ] Video assets use the script/storyboard, export and publishing checklists where applicable.
 
 
 ## UI/UX evaluation scorecard

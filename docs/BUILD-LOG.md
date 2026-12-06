@@ -506,3 +506,14 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added automated search, route, accessibility and 320px responsive-overflow checks.
 - Added CONTRIBUTING.md with local setup, private-data boundaries, quality commands and pull-request expectations.
 - A clean external clone on a separate machine/account remains an open validation gate.
+
+
+## 2026-12-06 — Growth measurement and video-production toolkit
+
+- Added an event taxonomy, task-funnel measurement guide, privacy guardrails and an experiment brief template.
+- Added search/AI referral measurement guidance that distinguishes known referrals from unknown attribution and avoids ranking/citation guarantees.
+- Added an SEO/AEO/GEO content-quality playbook and documented the scope of the existing offline HTML/JSON-LD hygiene audit.
+- Added a timecoded video script/storyboard template, quality/publishing checklist and FFmpeg starting presets for vertical, square and landscape exports.
+- Added configurable conservative caption safe-zone presets and a dependency-free validator for aspect ratio, normalized caption bounds, line count/length and WCAG text contrast. These presets are explicitly not official platform UI specifications.
+- Added a valid vertical-layout example and seven Python regression tests for the validator.
+- Added five tests for the offline SEO/JSON-LD audit, excluded Next.js's non-indexable global error fallback, and audited 21 built HTML pages with zero errors. The hackathon page title and two short descriptions were refined after the audit.

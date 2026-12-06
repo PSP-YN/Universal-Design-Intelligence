@@ -23,7 +23,7 @@ export default function DocsIndexPage() {
       <section className="docs-hero"><div className="udi-container">
         <p className="docs-eyebrow">UDI / DOCUMENTATION</p><h1>Build with a clear<br/><em>design rationale.</em></h1>
         <p>Guides for the UDI workflow, private research library, reusable React components, design tokens and quality gates. Start with setup, then use the guide that matches your task.</p>
-        <div className="docs-hero-meta"><span>6 practical guides</span><span>Research-led, implementation-ready</span><span>Open source toolkit</span></div>
+        <div className="docs-hero-meta"><span>8 practical guides</span><span>Research-led, implementation-ready</span><span>Open source toolkit</span></div>
       </div></section>
       <section className="docs-content udi-container">
         <div className="docs-intro"><div><p className="docs-eyebrow">START HERE</p><h2>Find the right guide.</h2><p>Search by task or browse by stage. Each guide includes concrete steps, code examples and explicit limitations.</p></div><Link href="/docs/getting-started" className="docs-primary-link">Read the setup guide <span aria-hidden="true">→</span></Link></div>

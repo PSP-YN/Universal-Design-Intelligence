@@ -66,19 +66,19 @@
 - [x] Initial offline technical SEO hygiene audit script
 - [x] Next.js metadata, canonical metadata, robots and sitemap starter routes
 - [ ] Deployed crawl/indexing and structured-data validation
-- [ ] Content quality and source checks
-- [ ] Analytics event taxonomy and funnel template
-- [ ] Experiment design and reporting template
-- [ ] Search and AI referral measurement guide
+- [x] Content quality and source checks with explicit evidence, freshness, source and limitation fields
+- [x] Privacy-aware analytics event taxonomy and task-funnel template
+- [x] Experiment design and reporting template with predeclared metrics, guardrails and stopping rules
+- [x] Search and AI referral measurement guide with attribution caveats
 
 ## Stage 4 — Video / reels
 - [x] Video production playbook and brief
-- [ ] Script and storyboard templates
-- [ ] Caption and safe-zone validator
-- [ ] FFmpeg export presets
+- [x] Script and timecoded storyboard templates
+- [x] Configurable caption safe-zone validator with aspect-ratio, bounds, line-length and contrast checks
+- [x] FFmpeg vertical, square and landscape export starting points
 - [ ] Reusable motion graphics and Remotion templates
-- [ ] Audio and visual quality checks
-- [ ] Platform-specific publishing checklist
+- [x] Audio, visual, caption, technical export and publishing quality checklist
+- [x] Platform-specific publishing checklist with explicit revalidation of changing requirements
 
 ## Stage 5 — Universal integration
 - [x] Agent instructions for Codex, Gemini, Cursor and GitHub Copilot project contexts

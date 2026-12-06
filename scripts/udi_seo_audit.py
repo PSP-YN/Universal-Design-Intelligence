@@ -44,6 +44,10 @@ class Page(HTMLParser):
         if self.current_link is not None: self.links[self.current_link]["text"]+=data.strip()
 
 def check_file(path:Path, require_social:bool):
+    # Next.js emits this framework fallback document without the application root layout.
+    # It is not an indexable content page and should not fail the public-page audit.
+    if path.name == "_global-error.html":
+        return [("PASS", "Skipped Next.js global error fallback; it is not an indexable content page.")]
     p=Page(); p.feed(path.read_text(encoding="utf-8",errors="replace"))
     out=[]
     def warn(msg): out.append(("WARN",msg))

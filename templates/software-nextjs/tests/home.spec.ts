@@ -631,6 +631,8 @@ test("documentation portal exposes searchable guides and useful navigation", asy
   await page.getByRole("searchbox", { name: "Search documentation" }).fill("Figma");
   await expect(page.getByRole("link", { name: /Design tokens and Figma workflow/ })).toBeVisible();
   await expect(page.getByText("1 guide found")).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search documentation" }).fill("caption");
+  await expect(page.getByRole("link", { name: "Video and short-form production", exact: true })).toBeVisible();
   await page.getByRole("searchbox", { name: "Search documentation" }).fill("no-such-guide");
   await expect(page.getByRole("heading", { name: "No matching guides" })).toBeVisible();
 });

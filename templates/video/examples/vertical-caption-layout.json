@@ -1,0 +1,25 @@
+{
+  "canvas": { "width": 1080, "height": 1920 },
+  "captions": [
+    {
+      "id": "hook",
+      "text": "Design for the task, not the trend.",
+      "x": 10,
+      "y": 66,
+      "width": 80,
+      "height": 10,
+      "textColor": "#ffffff",
+      "backgroundColor": "#263c33"
+    },
+    {
+      "id": "proof",
+      "text": "Show the workflow.\nVerify the result.",
+      "x": 12,
+      "y": 54,
+      "width": 76,
+      "height": 12,
+      "textColor": "#ffffff",
+      "backgroundColor": "#263c33"
+    }
+  ]
+}

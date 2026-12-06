@@ -1,0 +1,7 @@
+event_name,trigger,required_properties,owner,retention_class,notes
+account_created,Account creation confirmed,method|plan_type,Product,aggregate_only,Do not include direct identifiers
+onboarding_step_completed,Defined onboarding step completed,step_id|flow_version,Product,aggregate_only,Use stable step identifiers
+primary_task_started,Core task started,task_type|entry_point,Product,aggregate_only,Do not include task content
+primary_task_completed,Core task reaches verified success,task_type|duration_bucket|result_type,Product,aggregate_only,Define success before instrumentation
+primary_task_failed,Core task cannot complete,task_type|failure_category,Engineering,aggregate_only,Use normalized failure categories
+help_opened,User opens contextual help,topic|surface,Support,aggregate_only,Do not collect raw search text by default

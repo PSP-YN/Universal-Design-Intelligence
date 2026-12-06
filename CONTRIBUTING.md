@@ -40,6 +40,7 @@ Run the relevant checks before opening a pull request. For broad changes, run al
 python3 -m unittest discover -s scripts/tests -v
 python3 scripts/validate_design_tokens.py
 python3 scripts/figma_tokens.py check
+python3 scripts/validate_caption_layout.py templates/video/examples/vertical-caption-layout.json --preset vertical-9x16
 pnpm --dir packages/react test
 pnpm --dir packages/react typecheck
 pnpm --dir packages/react test:consumer
@@ -47,6 +48,7 @@ pnpm --dir templates/software-nextjs typecheck
 pnpm --dir templates/software-nextjs lint
 pnpm --dir templates/software-nextjs exec playwright test
 pnpm --dir templates/software-nextjs build
+python3 scripts/udi_seo_audit.py templates/software-nextjs/.next/server/app
 git diff --check
 ```
 

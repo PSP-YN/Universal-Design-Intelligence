@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Hackathon project landing page template",
+  title: "Hackathon project page template",
   description: "A responsive project page for explaining the problem, solution, live demo, architecture, impact and team.",
   alternates: { canonical: "/templates/hackathon" },
-  openGraph: { title: "Hackathon project landing page template", description: "Explain the problem, demonstrate the product and make the project easy to evaluate.", type: "website" },
+  openGraph: { title: "Hackathon project page template", description: "Explain the problem, demonstrate the product and make the project easy to evaluate.", type: "website" },
 };
 
 const pillars = [

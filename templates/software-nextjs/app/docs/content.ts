@@ -55,11 +55,33 @@ export const guides: Guide[] = [
   {
     slug: "quality-benchmarks", title: "Quality gates and AI benchmarks", category: "Verification", summary: "Run the automated checks, interpret browser and accessibility results, and compare AI-assisted work without biased claims.", readingTime: "7 min",
     sections: [
-      { title: "Local quality gates", body: "Run Python unit tests, contrast checks, token export validation, React package tests, TypeScript checks, lint, browser tests and the optimized production build before a release.", code: "python3 -m unittest discover -s scripts/tests -v\npython3 scripts/validate_design_tokens.py\npython3 scripts/figma_tokens.py check\npnpm --dir packages/react test\npnpm --dir templates/software-nextjs typecheck\npnpm --dir templates/software-nextjs lint\npnpm --dir templates/software-nextjs build" },
-      { title: "Browser coverage", body: "Playwright runs Chromium, Firefox and WebKit with route, interaction, responsive, axe and visual-regression coverage. The current suite has 66 tests per engine. Screenshot baselines must be reviewed when intentionally changed." },
+      { title: "Local quality gates", body: "Run Python unit tests, contrast checks, token export validation, React package tests, TypeScript checks, lint, browser tests and the optimized production build before a release.", code: "python3 -m unittest discover -s scripts/tests -v\npython3 scripts/validate_design_tokens.py\npython3 scripts/figma_tokens.py check\npython3 scripts/udi_seo_audit.py templates/software-nextjs/.next/server/app\npython3 scripts/validate_caption_layout.py templates/video/examples/vertical-caption-layout.json --preset vertical-9x16\npnpm --dir packages/react test\npnpm --dir templates/software-nextjs typecheck\npnpm --dir templates/software-nextjs lint\npnpm --dir templates/software-nextjs build" },
+      { title: "Browser coverage", body: "Playwright runs Chromium, Firefox and WebKit with route, interaction, responsive, axe and visual-regression coverage. The current suite has 70 tests per engine. Screenshot baselines must be reviewed when intentionally changed." },
       { title: "Accessibility boundaries", body: "Automated axe and contrast checks catch a subset of issues. They do not certify WCAG conformance. Manual keyboard-only, screen-reader, zoom/reflow, touch-target and physical-device testing remains necessary." },
       { title: "Fair AI comparisons", body: "Use identical prompts, project snapshots, acceptance tests and environments for baseline and UDI-assisted trials. Run multiple trials, preserve context fingerprints, score with evidence and have a human review results. Do not claim one AI tool is better from a single unpaired run." },
       { title: "Release discipline", body: "Review diffs, keep private assets out of Git, check CI, document known limitations and retain a rollback path. A successful build is not proof of user value, security or accessibility." }
+    ]
+  },
+  {
+    slug: "growth-measurement", title: "Product growth and measurement", category: "Growth", summary: "Define event taxonomies, meaningful funnels, privacy-aware analytics, controlled experiments and search/AI referral measurement.", readingTime: "8 min",
+    sections: [
+      { title: "Measure user outcomes", body: "Choose metrics that inform a product decision. Define the population, event, denominator, time window, owner, source and limitations before building a dashboard." },
+      { title: "Instrument a small event taxonomy", body: "Use stable verb-based events such as account_created, onboarding_step_completed, primary_task_started and primary_task_completed. Collect only the properties needed for a defined analysis. Avoid direct identifiers, raw user content, secrets and sensitive attributes." },
+      { title: "Build a task funnel", body: "Track eligible users, entry, critical progress, verified success and repeat value. Report drop-off and guardrails at each stage. Make the denominator and cohort window explicit." },
+      { title: "Design valid experiments", body: "Specify hypothesis, target population, randomization unit, primary metric, guardrails, minimum detectable effect, sample-size method, duration and stopping rules before launch. Watch for sample-ratio mismatch, novelty and interference." },
+      { title: "Measure search and AI referrals", body: "Separate search impressions/clicks, known AI referrals, direct/unknown traffic and qualified task completion. Referrers may be stripped, so missing attribution is not proof that an AI assistant was not involved. Review AI citations qualitatively and do not infer universal ranking." },
+      { title: "Templates and playbooks", body: "Use `templates/analytics/event-taxonomy.csv`, `templates/experiments/experiment-brief.md`, `docs/GROWTH-MEASUREMENT.md` and `docs/AI-SEARCH-REFERRAL-MEASUREMENT.md`. Apply the SEO/AEO/GEO quality playbook without promising rankings or citations." }
+    ]
+  },
+  {
+    slug: "video-production", title: "Video and short-form production", category: "Creative workflow", summary: "Plan scripts and storyboards, validate caption layout, export with FFmpeg and review audio, visuals, accessibility and publishing readiness.", readingTime: "7 min",
+    sections: [
+      { title: "Brief before editing", body: "Define the viewer, objective, promise, one core message, duration, aspect ratio, language, CTA, claims to verify and asset rights. Use `templates/video/VIDEO-BRIEF.md`." },
+      { title: "Script and storyboard", body: "Break the story into timecoded beats. For each beat record viewer purpose, visual, narration, on-screen text, sound, transition and source/rights. Use `templates/video/VIDEO-SCRIPT-AND-STORYBOARD.md`." },
+      { title: "Caption and safe-zone review", body: "Captions must be accurate, synchronized, readable and separated from important interface controls. Run `python3 scripts/validate_caption_layout.py templates/video/examples/vertical-caption-layout.json --preset vertical-9x16`. Presets are conservative editable design heuristics, not official platform UI guarantees." },
+      { title: "Export derivatives", body: "Keep a high-quality master and export vertical, square or landscape derivatives using the FFmpeg starting points in `templates/video/VIDEO-EXPORT-PRESETS.md`. Check the actual file with ffprobe and play it on another device." },
+      { title: "Quality and publishing", body: "Review speech intelligibility, music rights, loudness, contrast, caption timing, flashing, safe zones, crop, frame rate, black frames and audio sync. Use `templates/video/VIDEO-QUALITY-AND-PUBLISHING-CHECKLIST.md` and recheck current platform requirements on publish day." },
+      { title: "Limits", body: "The validator checks normalized caption boxes, text length, line count and foreground/background contrast. It does not inspect video pixels, detect UI overlays automatically, validate a platform upload or replace human editorial review." }
     ]
   }
 ];
