@@ -11,6 +11,7 @@ This is the entry point to the knowledge corpus. Use the topic map to locate a d
 ## Interaction design and usability
 - [Interaction and usability](../research/notes/INTERACTION-AND-USABILITY.md)
 - [Interaction chapter notes](../research/notes/INTERACTION-CHAPTER-NOTES.md)
+- [Interaction states, feedback and recovery patterns](../research/notes/INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
 - [Interface patterns and prototyping](../research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md)
 
 ## Visual design and design systems
