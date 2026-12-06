@@ -92,6 +92,21 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [Observing the User Experience — 19-chapter synthesis](../research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md)
 - [The Mom Test — eight-chapter synthesis](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md)
 - [Refactoring UI — nine-section synthesis](../research/notes/REFRACTORING-UI-CHAPTER-NOTES.md)
+## Expanded creative disciplines
+- [Brand and visual identity systems](../docs/playbooks/BRAND-IDENTITY-SYSTEMS.md)
+- [Graphic design and static assets](../docs/playbooks/GRAPHIC-DESIGN-AND-STATIC-ASSETS.md)
+- [Presentation and pitch deck design](../docs/playbooks/PRESENTATION-AND-PITCH-DECK-DESIGN.md)
+- [Motion design and animation](../docs/playbooks/MOTION-DESIGN-AND-ANIMATION.md)
+- [Audio, voice and sound design](../docs/playbooks/AUDIO-VOICE-AND-SOUND-DESIGN.md)
+- [Illustration, iconography and image direction](../docs/playbooks/ILLUSTRATION-ICONOGRAPHY-AND-IMAGE-DIRECTION.md)
+- [Social publishing and measurement](../docs/playbooks/SOCIAL-PUBLISHING-AND-MEASUREMENT.md)
+
+## Research quality and completion tracking
+- [Research review metadata schema](../docs/validation/RESEARCH-REVIEW-METADATA-SCHEMA.md)
+- [Canonical remaining-work register](../docs/validation/REMAINING-WORK-REGISTER.md)
+- [Owner acceptance test](../docs/validation/OWNER-ACCEPTANCE-TEST.md)
+- [Full library audit](../docs/validation/FULL-LIBRARY-AUDIT-2026-12-06.md)
+
 ## Video and motion assets
 - [UDI library introduction reel (MP4)](../media/reels/udi-library-intro-vertical.mp4)
 - [Reel transcript](../media/reels/udi-library-intro-vertical-transcript.md)
