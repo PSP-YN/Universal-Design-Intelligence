@@ -178,7 +178,10 @@ def build_rows() -> list[dict[str, str]]:
                 "section_heading": heading,
                 "locator_type": locator_type,
                 "locator": locator,
-                "evidence_span": evidence_span,
+                # Preserve reviewer-authored evidence notes once a source check begins.
+                # Generated locator provenance is only the default for untouched rows.
+                "evidence_span": (old.get("evidence_span") or evidence_span)
+                    if old.get("source_text_review", "not_started") != "not_started" else evidence_span,
                 "source_text_review": old.get("source_text_review", "not_started"),
                 "figure_review": old.get("figure_review", "not_started"),
                 "claim_review": old.get("claim_review", "not_started"),
