@@ -562,3 +562,6 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added a security test matrix covering authentication, cross-tenant access, authorization, validation, caching, abuse controls, safe errors, idempotency and uploads.
 - Added a searchable documentation-portal guide and linked the security contract from the repository README.
 - Kept provider-specific runnable integrations and security tests open; the static projects API remains a local fixture and was not represented as production-ready.
+
+- Added Playwright coverage for the secure-integration guide's portal search, core authorization/tenant-isolation content, narrow-screen layout and automated axe checks; included the documentation index and security guide in the production rendered-route audit.
+- The new assertions are committed but await a hosted CI run on the updated commits; the prior green workflow run predates these documentation/test changes.
