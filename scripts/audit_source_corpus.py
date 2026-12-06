@@ -31,6 +31,8 @@ MANUAL_TOC = {
   ('Chapter 10 — Batch Processing','TOC printed p. 389'),
   ('Chapter 11 — Stream Processing','TOC printed p. 439'),
   ('Chapter 12 — The Future of Data Systems','TOC printed p. 489')],
+ 'Thinking_with_Types': [
+  ('Chapter 1 — The Algebra Behind Types','TOC printed p. 7'),('Chapter 2 — Terms, Types and Kinds','TOC printed p. 19'),('Chapter 3 — Variance','TOC printed p. 35'),('Chapter 4 — Working with Types','TOC printed p. 43'),('Chapter 5 — Constraints and GADTs','TOC printed p. 51'),('Chapter 6 — Rank-N Types','TOC printed p. 61'),('Chapter 7 — Existential Types','TOC printed p. 71'),('Chapter 8 — Roles','TOC printed p. 85'),('Chapter 9 — Associated Type Families','TOC printed p. 97'),('Chapter 10 — First Class Families','TOC printed p. 107'),('Chapter 11 — Extensible Data','TOC printed p. 119'),('Chapter 12 — Custom Type Errors','TOC printed p. 133'),('Chapter 13 — Generics','TOC printed p. 141'),('Chapter 14 — Indexed Monads','TOC printed p. 169'),('Chapter 15 — Dependent Types','TOC printed p. 181')],
  'CSS_The_Definitive_Guide': [
   ('Chapter 1 — CSS Fundamentals','PDF physical page 15; chapter heading verified in extracted text'),
   ('Chapter 2 — Selectors','PDF physical page 43; chapter heading verified in extracted text'),
@@ -108,6 +110,8 @@ CHAPTER_SYNTHESIS_STATE = {
  'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
  'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
  'Thinking_with_Type': '3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open',
+ 'HTML_CSS_QuickStart': '17/17 chapter syntheses drafted from the supplied EPUB text and TOC; EPUB navigation locators are chapter-level candidates; current standards checks remain separate',
+ 'Thinking_with_Types': '15/15 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current GHC/package checks remain separate',
  'The_Elements_of_Typographic': '11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open',
  'Observing_the_user_experience': '19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
 
@@ -137,7 +141,7 @@ NOTE_MAP = {
  'Designing_User_Interfaces': ['DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md','INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md'],
  'Dont_Make_Me_Think': ['DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'Grid_systems': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
- 'HTML_CSS_QuickStart': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
+ 'HTML_CSS_QuickStart': ['HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md','FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
  'Inclusive Design': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md'],
  'Lean_UX': ['LEAN-UX-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Learning_React': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
@@ -151,7 +155,7 @@ NOTE_MAP = {
  'The_Elements_of_Typographic': ['ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md','TYPE-AND-GRID-DETAIL-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'The_Mom_Test': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Thinking_with_Type': ['THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md','VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
- 'Thinking_with_Types': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Thinking_with_Types': ['THINKING-WITH-TYPES-CHAPTER-SYNTHESIS.md','PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Web_Performance': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md'],
 }
 

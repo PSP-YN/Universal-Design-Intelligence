@@ -95,3 +95,5 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [Nudge: The Final Edition — chapter synthesis](../research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md)
 - [Thinking with Type — major-section synthesis](../research/notes/THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md)
 - [The Elements of Typographic Style — chapter synthesis](../research/notes/ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md)
+- [HTML & CSS QuickStart Guide — chapter synthesis](../research/notes/HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md)
+- [Thinking with Types — chapter synthesis](../research/notes/THINKING-WITH-TYPES-CHAPTER-SYNTHESIS.md)

@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **254**
+- Chapter/section locators detected: **264**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -190,8 +190,8 @@ python3 scripts/audit_source_corpus.py
 
 ### HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.epub
 - Format: EPUB; extracted words: 68,672; extracted text: `research/extracted/HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md`, `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`
+- Coverage state: **17/17 chapter syntheses drafted from the supplied EPUB text and TOC; EPUB navigation locators are chapter-level candidates; current standards checks remain separate**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - HTML & CSS - QuickStart Guide — EPUB section text00001.html#toc0_HTML___CSS_-_QuickStart_Guide
   - Introduction — EPUB section text00002.html#page_7
@@ -401,11 +401,21 @@ python3 scripts/audit_source_corpus.py
 - Existing synthesis: `research/notes/THINKING-WITH-TYPE-CHAPTER-SYNTHESIS.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`
 - Coverage state: **3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work — TOC printed pp. 10–32
-  - Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing — TOC printed pp. 36–82
-  - Text; Spacing; Linearity; Kerning; Tracking; Line Spacing; Alignment; Vertical Text; Marking Paragraphs; Hierarchy — TOC printed pp. 84–132
-  - Grid; Dividing Space; Grid as Program; Return to Universals; Golden Section; Multicolumn Grid; Modular Grid; Data Tables — TOC printed pp. 148–204
-  - Spaces and Punctuation; Editing; Editing Hard Copy; Editing Soft Copy; Proofreading; Free Advice — TOC printed pp. 208–218
+  - Chapter 1 — The Algebra Behind Types — TOC printed p. 7
+  - Chapter 2 — Terms, Types and Kinds — TOC printed p. 19
+  - Chapter 3 — Variance — TOC printed p. 35
+  - Chapter 4 — Working with Types — TOC printed p. 43
+  - Chapter 5 — Constraints and GADTs — TOC printed p. 51
+  - Chapter 6 — Rank-N Types — TOC printed p. 61
+  - Chapter 7 — Existential Types — TOC printed p. 71
+  - Chapter 8 — Roles — TOC printed p. 85
+  - Chapter 9 — Associated Type Families — TOC printed p. 97
+  - Chapter 10 — First Class Families — TOC printed p. 107
+  - Chapter 11 — Extensible Data — TOC printed p. 119
+  - Chapter 12 — Custom Type Errors — TOC printed p. 133
+  - Chapter 13 — Generics — TOC printed p. 141
+  - Chapter 14 — Indexed Monads — TOC printed p. 169
+  - Chapter 15 — Dependent Types — TOC printed p. 181
 
 ### Web_Performance_in_Action_Building_Fa_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 127,132; extracted text: `research/extracted/Web_Performance_in_Action_Building_Fa_z_library_sk,_1lib_sk,.txt`
