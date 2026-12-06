@@ -354,15 +354,15 @@ python3 scripts/audit_source_corpus.py
 ### The_Design_of_Everyday_Things_Donald_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 91,403; extracted text: `research/extracted/The_Design_of_Everyday_Things_OCR.txt`
 - Existing synthesis: `research/notes/DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md`, `research/notes/INTERACTION-CHAPTER-NOTES.md`
-- Coverage state: **7/7 chapter syntheses drafted; OCR headings remain provisional pending scan-image verification**
+- Coverage state: **7/7 chapter syntheses drafted; all seven OCR-derived chapter headings and PDF physical/printed page mappings compared with chapter-opener images; synthesis claims and examples remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter One — The Psychopathology of Everyday Things — OCR heading; verify against scanned page image
-  - Chapter Two — The Psychology of Everyday Actions — OCR heading; verify against scanned page image
-  - Chapter Three — Knowledge in the Head and in the World — OCR heading; verify against scanned page image
-  - Chapter Four — Knowing What to Do — OCR heading; verify against scanned page image
-  - Chapter Five — To Err Is Human — OCR heading; verify against scanned page image
-  - Chapter Six — The Design Challenge — OCR heading; verify against scanned page image
-  - Chapter Seven — User-Centered Design — OCR heading; verify against scanned page image
+  - Chapter One — The Psychopathology of Everyday Things — PDF physical p. 15; printed p. 1; chapter opener image checked
+  - Chapter Two — The Psychology of Everyday Actions — PDF physical p. 48; printed p. 34; chapter opener image checked
+  - Chapter Three — Knowledge in the Head and in the World — PDF physical p. 68; printed p. 54; chapter opener image checked
+  - Chapter Four — Knowing What to Do — PDF physical p. 95; printed p. 81; chapter opener image checked
+  - Chapter Five — To Err Is Human — PDF physical p. 119; printed p. 105; chapter opener image checked
+  - Chapter Six — The Design Challenge — PDF physical p. 155; printed p. 141; chapter opener image checked
+  - Chapter Seven — User-Centered Design — PDF physical p. 201; printed p. 187; chapter opener image checked
 
 ### The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 128,117; extracted text: `research/extracted/The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.txt`

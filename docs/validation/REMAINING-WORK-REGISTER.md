@@ -9,7 +9,7 @@ Last reconciled: 2026-12-06.
 | ID | Work | Evidence required | Status |
 |---|---|---|---|
 | CORE-01 | Review all 311 synthesis drafts against original source passages | Per-entry source-text review, reviewer, date, confidence and exception in the review manifest | Open — all entries currently not_started |
-| CORE-02 | Verify OCR-derived Don Norman headings and page mapping | Source page-image comparison and corrected locator evidence | Open — local image review required |
+| CORE-02 | Verify OCR-derived Don Norman headings and page mapping | Seven chapter-opener images compared; PDF physical and printed-page locators recorded in the synthesis note and generated locator register | Assistant image comparison complete — human editorial review of synthesis claims remains in CORE-01/CORE-07; no claim-level review is implied |
 | CORE-03 | Inspect image-heavy examples in Grid Systems in Graphic Design and Making and Breaking the Grid | Figure/page review records linked to affected notes | Open — local image review required |
 | CORE-04 | Verify flagged physical-page candidates in PDFs, including A Web for Everyone | Physical-page checks and locator corrections | Open — local source review required |
 | CORE-05 | Complete owner acceptance tests UDI-01 through UDI-05 | Actual test results and owner sign-off in OWNER-ACCEPTANCE-TEST.md | Open — not run by owner |

@@ -93,7 +93,13 @@ MANUAL_TOC = {
  'Refactoring_UI': [
   ('Starting from Scratch','TOC printed p. 6'),('Hierarchy is Everything','TOC printed p. 29'),('Layout and Spacing','TOC printed p. 55'),('Designing Text','TOC printed p. 87'),('Working with Color','TOC printed p. 118'),('Creating Depth','TOC printed p. 149'),('Working with Images','TOC printed p. 173'),('Finishing Touches','TOC printed p. 191'),('Leveling Up','TOC printed p. 215')],
  'The_Design_of_Everyday': [
-  ('Chapter One — The Psychopathology of Everyday Things','OCR heading; verify against scanned page image'),('Chapter Two — The Psychology of Everyday Actions','OCR heading; verify against scanned page image'),('Chapter Three — Knowledge in the Head and in the World','OCR heading; verify against scanned page image'),('Chapter Four — Knowing What to Do','OCR heading; verify against scanned page image'),('Chapter Five — To Err Is Human','OCR heading; verify against scanned page image'),('Chapter Six — The Design Challenge','OCR heading; verify against scanned page image'),('Chapter Seven — User-Centered Design','OCR heading; verify against scanned page image')],
+  ('Chapter One — The Psychopathology of Everyday Things','PDF physical p. 15; printed p. 1; chapter opener image checked'),
+  ('Chapter Two — The Psychology of Everyday Actions','PDF physical p. 48; printed p. 34; chapter opener image checked'),
+  ('Chapter Three — Knowledge in the Head and in the World','PDF physical p. 68; printed p. 54; chapter opener image checked'),
+  ('Chapter Four — Knowing What to Do','PDF physical p. 95; printed p. 81; chapter opener image checked'),
+  ('Chapter Five — To Err Is Human','PDF physical p. 119; printed p. 105; chapter opener image checked'),
+  ('Chapter Six — The Design Challenge','PDF physical p. 155; printed p. 141; chapter opener image checked'),
+  ('Chapter Seven — User-Centered Design','PDF physical p. 201; printed p. 187; chapter opener image checked')],
  'The_Mom_Test': [
   ('Chapter One — The Mom Test','PDF physical page 7; chapter heading verified'),('Chapter Two — Avoiding Bad Data','PDF physical page 23; chapter heading verified'),('Chapter Three — Asking Important Questions','PDF physical page 40; chapter heading verified'),('Chapter Four — Keeping It Casual','PDF physical page 55; chapter heading verified'),('Chapter Five — Commitment and Advancement','PDF physical page 62; chapter heading verified'),('Chapter Six — Finding Conversations','PDF physical page 74; chapter heading verified'),('Chapter Seven — Choosing Your Customers','PDF physical page 89; chapter heading verified'),('Chapter Eight — Running the Process','PDF physical page 98; chapter heading verified')],
  'Strategic Writing': [
@@ -129,7 +135,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'Learning_React': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate',
  'Refactoring_UI': '9/9 major sections synthesized; TOC printed-page locators recorded; exact supplied revision remains unverified',
  'Strategic Writing': '9/9 chapter syntheses drafted; TOC printed-page locators recorded; selected physical-page support checked',
- 'The_Design_of_Everyday': '7/7 chapter syntheses drafted; OCR headings remain provisional pending scan-image verification',
+ 'The_Design_of_Everyday': '7/7 chapter syntheses drafted; all seven OCR-derived chapter headings and PDF physical/printed page mappings compared with chapter-opener images; synthesis claims and examples remain for human review',
  'The_Mom_Test': '8/8 chapter syntheses drafted; PDF chapter-start text locators checked; exact digital edition remains unverified',
  'Web_Performance': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current tool/protocol review remains separate',
 }

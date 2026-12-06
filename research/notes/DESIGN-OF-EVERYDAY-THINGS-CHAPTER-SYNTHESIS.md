@@ -2,7 +2,7 @@
 
 **Source:** Donald A. Norman, *The Design of Everyday Things*, supplied 1990 scanned edition. The source register identifies this as the older edition and records OCR extraction. Do not silently substitute the 2013 revised edition: chapter order and content differ.
 
-**Locator convention:** The chapter headings below come from OCR-derived text. The supplied scan's chapter-start page images have not been checked, so no exact PDF page locator is claimed. Verify the scan image before using a page citation.
+**Locator verification:** The seven chapter headings were compared against the supplied scan's chapter-opener images. The matching PDF physical pages and printed page numbers are: Chapter One — PDF p. 15 / printed p. 1; Chapter Two — PDF p. 48 / printed p. 34; Chapter Three — PDF p. 68 / printed p. 54; Chapter Four — PDF p. 95 / printed p. 81; Chapter Five — PDF p. 119 / printed p. 105; Chapter Six — PDF p. 155 / printed p. 141; Chapter Seven — PDF p. 201 / printed p. 187. These are two distinct locator systems; do not substitute one for the other. The image check verifies chapter headings and page mapping only, not the accuracy or completeness of each synthesis claim. Verify the scan image before using a page citation.
 
 ## Chapter One — The Psychopathology of Everyday Things
 **Synthesis:** Everyday objects reveal the consequences of poor mappings, weak signifiers, invisible state and inadequate feedback. People often blame themselves when a design makes the correct action difficult to discover. A good design makes possible actions and their consequences understandable.
@@ -64,6 +64,6 @@
 ## Evidence boundaries
 
 - This note follows the seven-chapter structure of the supplied 1990 edition.
-- OCR chapter headings are provisional. No page-level citations are claimed until the scan images are manually inspected.
+- Chapter headings and page mappings were checked against the seven corresponding scan images. This is not a chapter-by-chapter claim review or a human editorial sign-off.
 - The 2013 revised edition contains updated examples and different material; do not mix its chapter or page locators into this edition's notes.
 - This is a concise original synthesis, not a full review of all examples or exercises.
