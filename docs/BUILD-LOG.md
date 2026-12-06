@@ -497,3 +497,12 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added a component-lab example, a browser test for matching/no-match/clear behavior, and shared responsive filter-control styling.
 - Kept filter controls outside the native table so they do not introduce non-data header rows or distort table semantics.
 - Virtualization remains deferred pending realistic large-data performance requirements and accessibility validation.
+
+
+## 2026-12-06 — Documentation portal and contributor onboarding
+
+- Added a searchable documentation index and six statically generated guides covering setup, design workflow, research, React components, DTCG/Figma tokens and quality/AI benchmarks.
+- Added guide side navigation, table of contents, previous/next navigation, canonical metadata and sitemap entries.
+- Added automated search, route, accessibility and 320px responsive-overflow checks.
+- Added CONTRIBUTING.md with local setup, private-data boundaries, quality commands and pull-request expectations.
+- A clean external clone on a separate machine/account remains an open validation gate.

@@ -58,7 +58,7 @@
 - [x] Next.js SaaS/product shell starter and product brief
 - [x] Hackathon landing page with problem/solution narrative, demo runbook, architecture, measurable impact and team sections (template content explicitly marked for replacement).
 - [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
-- [ ] Documentation portal
+- [x] Documentation portal with searchable guides, static guide routes, metadata, sitemap entries and responsive navigation
 - [ ] Academic mini-project
 
 ## Stage 3 — SEO, AEO, GEO and growth
@@ -288,7 +288,8 @@
 - [x] Add Playwright route, automated axe and responsive overflow coverage.
 - [ ] Publish a live UDI documentation/showcase website and configure its real canonical domain; no production deployment was performed in this phase.
 - [ ] Add manual screen-reader, keyboard-only, zoom/reflow and task-based user testing for the resource directory.
-- [ ] Add a beginner onboarding path and contributor quickstart with a clean external-clone validation.
+- [x] Add a beginner onboarding path and contributor quickstart with a documented local setup and quality-gate workflow.
+- [ ] Validate a clean external clone on a second machine/account and confirm all documented setup steps without owner-local assets.
 
 
 ### Personal UI/UX design-intelligence foundation — implemented

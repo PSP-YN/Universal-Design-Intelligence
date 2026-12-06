@@ -40,7 +40,7 @@ export default function ResourcesPage() {
     <a className="udi-skip-link" href="#resources-main">Skip to content</a>
     <header className="site-header"><div className="udi-container header-inner">
       <Link className="wordmark" href="/">UDI<span>.</span></Link>
-      <nav aria-label="Main navigation" className="site-nav"><Link href="/">Home</Link><Link href="/components">Components</Link><Link href="/workspace">Workspace</Link><Link href="/templates/hackathon">Hackathon template</Link></nav>
+      <nav aria-label="Main navigation" className="site-nav"><Link href="/">Home</Link><Link href="/components">Components</Link><Link href="/docs">Docs</Link><Link href="/workspace">Workspace</Link><Link href="/templates/hackathon">Hackathon template</Link></nav>
       <Link className="resource-header-cta" href="/contact">Get started</Link>
     </div></header>
     <div id="resources-main">

@@ -624,6 +624,43 @@ test("hackathon template has no horizontal overflow on mobile and tablet widths"
 });
 
 
+test("documentation portal exposes searchable guides and useful navigation", async ({ page }) => {
+  await page.goto("/docs");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("design rationale");
+  await expect(page.getByRole("link", { name: /Getting started with UDI/ })).toHaveAttribute("href", "/docs/getting-started");
+  await page.getByRole("searchbox", { name: "Search documentation" }).fill("Figma");
+  await expect(page.getByRole("link", { name: /Design tokens and Figma workflow/ })).toBeVisible();
+  await expect(page.getByText("1 guide found")).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search documentation" }).fill("no-such-guide");
+  await expect(page.getByRole("heading", { name: "No matching guides" })).toBeVisible();
+});
+
+test("documentation guide has a table of contents, sidebar and next-step navigation", async ({ page }) => {
+  await page.goto("/docs/getting-started");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Getting started with UDI");
+  await expect(page.getByRole("navigation", { name: "Guide navigation" }).getByRole("link", { name: "Getting started with UDI" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("link", { name: "Generate task-specific context" })).toHaveAttribute("href", "#section-4");
+  await expect(page.getByRole("link", { name: "The product design workflow", exact: true })).toBeVisible();
+});
+
+test("documentation portal and guide fit narrow mobile viewports", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const path of ["/docs", "/docs/design-workflow"]) {
+    await page.goto(path);
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
+
+test("documentation pages have no automatically detectable WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/docs");
+  const indexResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(indexResults.violations).toEqual([]);
+  await page.goto("/docs/react-library");
+  const guideResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(guideResults.violations).toEqual([]);
+});
+
 test("resources page documents AI tools, website elements and primary references", async ({ page }) => {
   await page.goto("/resources");
   await expect(page).toHaveTitle(/Design and build resources/);

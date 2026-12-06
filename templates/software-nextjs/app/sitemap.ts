@@ -7,5 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/workspace`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/templates/hackathon`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/resources`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/docs`, changeFrequency: "monthly", priority: 0.9 },
+    ...["getting-started", "design-workflow", "research-library", "react-library", "tokens-figma", "quality-benchmarks"].map((slug) => ({
+      url: `${base}/docs/${slug}`, changeFrequency: "monthly" as const, priority: 0.7,
+    })),
   ];
 }

@@ -18,6 +18,7 @@ export default function HomePage() {
             <Link href="#principles">Principles</Link>
             <Link href="#starter">Starter</Link>
             <Link href="/components">Components</Link>
+            <Link href="/docs">Docs</Link>
             <Link href="/resources">Resources</Link>
             <Link href="/workspace">Workspace</Link>
             <Link href="/contact">Contact</Link>
