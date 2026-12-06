@@ -187,8 +187,25 @@ python3 scripts/audit_source_corpus.py
 ### HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.epub
 - Format: EPUB; extracted words: 68,672; extracted text: `research/extracted/HTML_CSS_QuickStart_Guide_The_Simpli_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md`, `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`
-- Coverage state: **17/17 chapter syntheses drafted from the supplied EPUB text and TOC; EPUB navigation locators are chapter-level candidates; current standards checks remain separate**
-- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
+- Coverage state: **17/17 chapter syntheses drafted; all 17 chapter starts mapped to direct chapter anchors in the supplied EPUB contents; current standards checks and human source review remain separate**
+- Chapter/section locators (EPUB chapter anchors verified against the supplied EPUB contents; locator mapping is not source-claim review):
+  - 1. The Basics and the Bigger Picture — EPUB section text00006.html#a98C
+  - 2. HTML Deep Dive — EPUB section text00007.html#a96M
+  - 3. CSS Deep Dive — EPUB section text00008.html#a96C
+  - 4. HTML Structure — EPUB section text00010.html#a983
+  - 5. Basic HTML Elements — EPUB section text00011.html#a99P
+  - 6. CSS Structure — EPUB section text00012.html#a992
+  - 7. Using CSS to Size and Space Elements — EPUB section text00013.html#a97S
+  - 8. Text Formatting — EPUB section text00014.html#a988
+  - 9. Position and Layout — EPUB section text00015.html#a98G
+  - 10. HTML Junk Drawer — EPUB section text00017.html#a99B
+  - 11. HTML Forms — EPUB section text00018.html#a996
+  - 12. Cool Tricks — EPUB section text00019.html#a94N
+  - 13. Media Queries — EPUB section text00020.html#a949
+  - 14. Bootstrap — EPUB section text00021.html#a95T
+  - 15. Workflow — EPUB section text00023.html#a969
+  - 16. Git — EPUB section text00024.html#a99M
+  - 17. What's Next? — EPUB section text00025.html#a98Z
   - HTML & CSS - QuickStart Guide — EPUB section text00001.html#toc0_HTML___CSS_-_QuickStart_Guide
   - Introduction — EPUB section text00002.html#page_7
   - PART I - SETTING THE STAGE — EPUB section text00003.html#page_8
