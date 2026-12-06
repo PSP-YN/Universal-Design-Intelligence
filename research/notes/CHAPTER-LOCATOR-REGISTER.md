@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **263**
+- Chapter/section locators detected: **261**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -296,29 +296,27 @@ python3 scripts/audit_source_corpus.py
 ### Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 191,776; extracted text: `research/extracted/Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md`, `research/notes/USER-RESEARCH-METHODS-CHAPTER-NOTES.md`
-- Coverage state: **19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open**
+- Coverage state: **19/19 chapter syntheses drafted; all 19 chapter-opening headings and PDF physical-page locators checked against scan images; three false candidate matches removed; synthesis claims and examples remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — Introduction — candidate PDF physical page 19 (verify against page image)
-  - Chapter 1 — 1 Introduction — candidate PDF physical page 22 (verify against page image)
-  - Chapter 2 — Do a Usability Test Now! — candidate PDF physical page 27 (verify against page image)
-  - Chapter 3 — Balancing Needs through — candidate PDF physical page 37 (verify against page image)
-  - Chapter 4 — Research Planning — candidate PDF physical page 63 (verify against page image)
-  - Chapter 5 — Competitive Research — candidate PDF physical page 89 (verify against page image)
-  - Chapter 6 — Universal Tools: — candidate PDF physical page 111 (verify against page image)
-  - Chapter 7 — Focus Groups — candidate PDF physical page 157 (verify against page image)
-  - Chapter 8 — More Than Words: — candidate PDF physical page 195 (verify against page image)
-  - Chapter 9 — Field Visits: Learning from Observation — candidate PDF physical page 227 (verify against page image)
-  - Chapter 10 — Diary Studies — candidate PDF physical page 259 (verify against page image)
-  - Chapter 11 — Usability Tests — candidate PDF physical page 289 (verify against page image)
-  - Chapter 12 — Surveys — candidate PDF physical page 388 (verify against page image)
-  - Chapter 4 — 2 Surveys — candidate PDF physical page 394 (verify against page image)
-  - Chapter 13 — Global and Cross-Cultural Research — candidate PDF physical page 401 (verify against page image)
-  - Chapter 14 — Others’ Hard Work: — candidate PDF physical page 421 (verify against page image)
-  - Chapter 15 — Analyzing Qualitative Data — candidate PDF physical page 439 (verify against page image)
-  - Chapter 16 — Automatically Gathered Information: — candidate PDF physical page 469 (verify against page image)
-  - Chapter 17 — Research into Action: — candidate PDF physical page 495 (verify against page image)
-  - Chapter 18 — Reports, Presentations, and Workshops — candidate PDF physical page 547 (verify against page image)
-  - Chapter 19 — Creating a User-Centered — candidate PDF physical page 575 (verify against page image)
+  - Chapter 1 — Introduction — PDF physical page 19; chapter-opener image checked
+  - Chapter 2 — Do a Usability Test Now! — PDF physical page 27; chapter-opener image checked
+  - Chapter 3 — Balancing Needs through Iterative Development — PDF physical page 37; chapter-opener image checked
+  - Chapter 4 — Research Planning — PDF physical page 63; chapter-opener image checked
+  - Chapter 5 — Competitive Research — PDF physical page 89; chapter-opener image checked
+  - Chapter 6 — Universal Tools: Recruiting and Interviewing — PDF physical page 111; chapter-opener image checked
+  - Chapter 7 — Focus Groups — PDF physical page 157; chapter-opener image checked
+  - Chapter 8 — More Than Words: Object-Based Techniques — PDF physical page 195; chapter-opener image checked
+  - Chapter 9 — Field Visits: Learning from Observation — PDF physical page 227; chapter-opener image checked
+  - Chapter 10 — Diary Studies — PDF physical page 259; chapter-opener image checked
+  - Chapter 11 — Usability Tests — PDF physical page 289; chapter-opener image checked
+  - Chapter 12 — Surveys — PDF physical page 343; chapter-opener image checked
+  - Chapter 13 — Global and Cross-Cultural Research — PDF physical page 401; chapter-opener image checked
+  - Chapter 14 — Others’ Hard Work: Published Information and Consultants — PDF physical page 421; chapter-opener image checked
+  - Chapter 15 — Analyzing Qualitative Data — PDF physical page 439; chapter-opener image checked
+  - Chapter 16 — Automatically Gathered Information: Usage Data and Customer Feedback — PDF physical page 469; chapter-opener image checked
+  - Chapter 17 — Research into Action: Representing Insights as Deliverables — PDF physical page 495; chapter-opener image checked
+  - Chapter 18 — Reports, Presentations, and Workshops — PDF physical page 547; chapter-opener image checked
+  - Chapter 19 — Creating a User-Centered Corporate Culture — PDF physical page 575; chapter-opener image checked
 
 ### Refactoring_UI_Adam_Wathan,_Steve_Sc_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 18,836; extracted text: `research/extracted/Refactoring_UI_Adam_Wathan,_Steve_Sc_z_library_sk,_1lib_sk,.txt`

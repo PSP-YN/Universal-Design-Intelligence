@@ -18,6 +18,26 @@ WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','E
 HEAD = re.compile(r'^\s*(CHAPTER|Chapter)\s+([A-Z]+|\d+|[IVX]+)\s*[:.]?\s*(.*?)\s*$', re.I)
 
 MANUAL_TOC = {
+ 'Observing_the_user_experience': [
+  ('Chapter 1 — Introduction','PDF physical page 19; chapter-opener image checked'),
+  ('Chapter 2 — Do a Usability Test Now!','PDF physical page 27; chapter-opener image checked'),
+  ('Chapter 3 — Balancing Needs through Iterative Development','PDF physical page 37; chapter-opener image checked'),
+  ('Chapter 4 — Research Planning','PDF physical page 63; chapter-opener image checked'),
+  ('Chapter 5 — Competitive Research','PDF physical page 89; chapter-opener image checked'),
+  ('Chapter 6 — Universal Tools: Recruiting and Interviewing','PDF physical page 111; chapter-opener image checked'),
+  ('Chapter 7 — Focus Groups','PDF physical page 157; chapter-opener image checked'),
+  ('Chapter 8 — More Than Words: Object-Based Techniques','PDF physical page 195; chapter-opener image checked'),
+  ('Chapter 9 — Field Visits: Learning from Observation','PDF physical page 227; chapter-opener image checked'),
+  ('Chapter 10 — Diary Studies','PDF physical page 259; chapter-opener image checked'),
+  ('Chapter 11 — Usability Tests','PDF physical page 289; chapter-opener image checked'),
+  ('Chapter 12 — Surveys','PDF physical page 343; chapter-opener image checked'),
+  ('Chapter 13 — Global and Cross-Cultural Research','PDF physical page 401; chapter-opener image checked'),
+  ('Chapter 14 — Others’ Hard Work: Published Information and Consultants','PDF physical page 421; chapter-opener image checked'),
+  ('Chapter 15 — Analyzing Qualitative Data','PDF physical page 439; chapter-opener image checked'),
+  ('Chapter 16 — Automatically Gathered Information: Usage Data and Customer Feedback','PDF physical page 469; chapter-opener image checked'),
+  ('Chapter 17 — Research into Action: Representing Insights as Deliverables','PDF physical page 495; chapter-opener image checked'),
+  ('Chapter 18 — Reports, Presentations, and Workshops','PDF physical page 547; chapter-opener image checked'),
+  ('Chapter 19 — Creating a User-Centered Corporate Culture','PDF physical page 575; chapter-opener image checked')],
  'Learning_React': [
   ('Chapter 1 — Welcome to React','PDF physical page 20; chapter-opener image checked'),
   ('Chapter 2 — JavaScript for React','PDF physical page 30; chapter-opener image checked'),
@@ -160,7 +180,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'Making_and_Breaking': '17 major-section syntheses drafted from the supplied third-edition EPUB TOC and text; image-example review remains open',
  'Thinking_with_Types': '15/15 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current GHC/package checks remain separate',
  'The_Elements_of_Typographic': '11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open',
- 'Observing_the_user_experience': '19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
+ 'Observing_the_user_experience': '19/19 chapter syntheses drafted; all 19 chapter-opening headings and PDF physical-page locators checked against scan images; three false candidate matches removed; synthesis claims and examples remain for human review',
 
  'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
  'Lean_UX': '19/19 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',

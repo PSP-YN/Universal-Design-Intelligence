@@ -2,7 +2,7 @@
 
 **Source:** *Observing the User Experience: A Practitioner's Guide to User Research*, supplied edition as identified in the source register. The local PDF text layer exposes a 19-chapter structure.
 
-**Locator convention:** 1-based physical PDF pages in the supplied file. Chapter headings and opening passages were checked in the extracted text layer. These are not printed-page numbers and have not been visually checked against every scanned page image.
+**Locator convention:** 1-based physical PDF pages in the supplied file. All 19 chapter-opening headings and physical-page locators were checked against the supplied PDF scan images on 2026-12-06. These are not printed-page numbers.
 
 ## Chapter 1 — Introduction
 **Evidence:** PDF p. 19. User research is framed as understanding how people interpret and use products and services, using methods before, during and after design.
@@ -104,7 +104,7 @@
 **Check:** Did the participant complete the task? Where did the interface fail to communicate or support the intended action?
 
 ## Chapter 12 — Surveys
-**Evidence:** PDF p. 388. The chapter warns that statistically precise calculations cannot correct systematic measurement error or a survey that measures the wrong thing.
+**Evidence:** PDF p. 343. The chapter introduces surveys as a quantitative method for understanding a broader user population; later sections discuss sampling, question design, measurement error and interpretation.
 
 **Synthesis:** Survey quality depends on sampling, question wording, response options, nonresponse and construct validity. A large sample can still produce misleading results when the instrument is biased.
 
@@ -189,3 +189,34 @@
 - All 19 chapter-start locators were checked in the extracted PDF text layer; page images have not been visually reviewed page-by-page.
 - This is a concise original chapter synthesis, not a full review of all methods, exercises, sample instruments or case studies.
 - The source's tool examples and technology context may be dated. Validate current privacy, research ethics, accessibility and analytics requirements separately.
+
+
+## Chapter-opening image verification — 2026-12-06
+
+All 19 chapter-opening pages were checked against the supplied PDF scan images. The correct 1-based PDF physical-page sequence is:
+
+| Chapter | PDF physical page | Verified heading |
+|---:|---:|---|
+| 1 | 19 | Introduction |
+| 2 | 27 | Do a Usability Test Now! |
+| 3 | 37 | Balancing Needs through Iterative Development |
+| 4 | 63 | Research Planning |
+| 5 | 89 | Competitive Research |
+| 6 | 111 | Universal Tools: Recruiting and Interviewing |
+| 7 | 157 | Focus Groups |
+| 8 | 195 | More Than Words: Object-Based Techniques |
+| 9 | 227 | Field Visits: Learning from Observation |
+| 10 | 259 | Diary Studies |
+| 11 | 289 | Usability Tests |
+| 12 | 343 | Surveys |
+| 13 | 401 | Global and Cross-Cultural Research |
+| 14 | 421 | Others’ Hard Work: Published Information and Consultants |
+| 15 | 439 | Analyzing Qualitative Data |
+| 16 | 469 | Automatically Gathered Information: Usage Data and Customer Feedback |
+| 17 | 495 | Research into Action: Representing Insights as Deliverables |
+| 18 | 547 | Reports, Presentations, and Workshops |
+| 19 | 575 | Creating a User-Centered Corporate Culture |
+
+Three false candidates were removed: PDF page 22 is a running-header/interior page in Chapter 1; page 388 is an interior page in Chapter 12; page 394 contains an OCR/layout artefact, not a chapter opener. Chapter 12 begins on physical page 343 (printed page 327).
+
+This validates chapter heading identity and page locations only. It does not validate the accuracy, completeness, attribution, applicability or currentness of the 19 chapter syntheses.
