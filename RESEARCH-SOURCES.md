@@ -1,6 +1,6 @@
 # Living Research Sources
 
-**Research review date:** 2026-12-05. Recheck official documentation before each major release; standards and platform policies change.
+**Research review date:** 2026-12-06 (targeted W3C accessibility review; other entries retain their prior review state). Recheck official documentation before each major release; standards and platform policies change.
 
 ## Accessibility
 - WCAG 2.2 Recommendation: https://www.w3.org/TR/WCAG22/
@@ -41,6 +41,26 @@
 - YouTube Shorts upload guidance: https://support.google.com/youtube/answer/12779649
 - YouTube three-minute Shorts policy: https://support.google.com/youtube/answer/15424877
 - Current YouTube guidance permits square or vertical Shorts up to three minutes. Shorts over one minute with an active third-party Content ID claim can be blocked globally. Check current rules and music rights before each release; platform policies can change.
+
+## Creative production and rights
+- W3C Images Tutorial: https://www.w3.org/WAI/tutorials/images/
+- W3C Media Accessibility: https://www.w3.org/WAI/media/av/
+- W3C Internationalization: https://www.w3.org/International/
+- MDN prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- Creative Commons license chooser and license explanations: https://creativecommons.org/choose/ and https://creativecommons.org/licenses/
+- U.S. Copyright Office AI initiative (US-specific policy context; not legal advice for other jurisdictions): https://www.copyright.gov/ai/
+- EBU R 128 loudness recommendation: https://tech.ebu.ch/publications/r128
+
+## Targeted standards review — 2026-12-06
+- W3C's current WCAG overview continues to recommend using WCAG 2.2 as the latest published WCAG 2 standard. WCAG 2.2 remains a W3C Recommendation; the WCAG 3.0 material is a Working Draft and must not be treated as a conformance standard. Re-check the W3C status page before each policy or product release.
+- WCAG 2.2 includes requirements relevant to text alternatives, captions, audio description, adaptable structure, motion and interaction. Use the normative Recommendation and its understanding documents; automated scans alone do not establish conformance.
+- This review verified the W3C accessibility status pages on 2026-12-06. It did not constitute a full refresh of every framework, platform, privacy or media policy link elsewhere in this register.
+
+Primary status references:
+- WCAG 2 overview and version status: https://www.w3.org/WAI/standards-guidelines/wcag/
+- WCAG 2.2 Recommendation: https://www.w3.org/TR/WCAG22/
+- WCAG 2.2 Understanding documents: https://www.w3.org/WAI/WCAG22/Understanding/
+- W3C WAI news and WCAG 3 Working Draft status: https://www.w3.org/WAI/
 
 ## Evidence policy
 For every important rule, record:
