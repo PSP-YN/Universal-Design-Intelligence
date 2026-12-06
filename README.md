@@ -72,7 +72,7 @@ UDI now has a knowledge-first charter, a topic index, a 24-source coverage map, 
 
 Supporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-coverage, device, assistive-technology and real-user validation work.
 
-## Personal design intelligence
+## Optional agent-assisted retrieval
 
 UDI is a personal design and creative knowledge library for the owner's projects. It is not an application, SaaS platform or generic public-sector product. Its research, source-linked synthesis and practical guides are the primary deliverable. Optional scripts and agent adapters can retrieve relevant knowledge for a project, but are not required to use the library.
 
