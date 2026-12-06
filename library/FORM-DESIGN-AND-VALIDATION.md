@@ -119,7 +119,7 @@ A timeout does not always mean the server did nothing. For consequential operati
 
 ## 10. Source trail
 
-- [Interaction states, feedback and recovery](INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
+- [Interaction states, feedback and recovery](../research/notes/INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
 - [Interaction chapter notes](../research/notes/INTERACTION-CHAPTER-NOTES.md)
 - [Accessibility and frontend engineering](../research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md)
 - [Research and content notes](../research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md)
