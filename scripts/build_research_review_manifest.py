@@ -86,7 +86,7 @@ def select(headings: list[tuple[int, str]], mode: str) -> list[str]:
 
 
 def slug(value: str) -> str:
-    value = re.sub(r"^(?:chapter|ch)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s*[—–:-]\s*", "", value, flags=re.I)
+    value = re.sub(r"^(?:chapter|ch)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)(?:\s*[.):-]\s*|\s*[—–:-]\s*)", "", value, flags=re.I)
     value = re.sub(r"^\d+[.)]\s*", "", value)
     value = re.sub(r"\s*[—–-]\s*(?:printed p\.|printed pp\.|pdf physical page|pdf physical p\.).*$", "", value, flags=re.I)
     return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-")

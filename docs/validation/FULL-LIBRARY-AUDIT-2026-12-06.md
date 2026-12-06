@@ -192,7 +192,7 @@ This section supersedes the older page-image and provenance statements in the ea
 - Base Python suite: 76 passed, 6 optional MCP tests skipped because the base interpreter lacks the optional SDK.
 - Separate MCP environment: all 6 MCP tests passed. Combined distinct passing tests: 82.
 - Latest completed full CI run at this update: run 47640521441 (commit e9aa5b8), all four jobs succeeded. Newer commits have their own workflows; the workflow for the current HEAD must complete before the current revision is called CI-verified.
-- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 203/311 entries (126 PDF physical-page, 75 printed-page and 2 section-level locators without page numbers); 108 entries still need a locator or a deliberate no-locator disposition. All 311 source-text, figure and claim review states remain not_started.
+- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 217/311 entries (126 PDF physical-page, 75 printed-page and 14 EPUB section locators); 94 entries still need a locator or a deliberate no-locator disposition. A normalization bug for numbered chapter headings was corrected, which recovered 14 exact Mapping Experiences EPUB section locators. All 311 source-text, figure and claim review states remain not_started.
 
 ### Remaining acceptance gates
 1. CORE-01: all 311 synthesis entries still have not_started source-text, figure and claim review states. They need a source-backed editorial review with reviewer/date/evidence.

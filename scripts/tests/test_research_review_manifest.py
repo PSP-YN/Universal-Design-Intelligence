@@ -14,6 +14,7 @@ class ResearchReviewManifestTests(unittest.TestCase):
         self.assertEqual(manifest.slug("CH 1 — The Grand Design"), "the-grand-design")
         self.assertEqual(manifest.slug("1. The Grand Design — printed p. 17"), "the-grand-design")
         self.assertEqual(manifest.slug("Chapter 8 — Econs and Humans"), "econs-and-humans")
+        self.assertEqual(manifest.slug("CHAPTER 1. Visualizing Value: Aligning from the Outside In"), "visualizing-value-aligning-from-the-outside-in")
 
     def test_locator_types_are_classified_without_claiming_source_review(self):
         kind, locator, evidence = manifest.locator_for(
