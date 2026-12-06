@@ -633,8 +633,18 @@ test("documentation portal exposes searchable guides and useful navigation", asy
   await expect(page.getByText("1 guide found")).toBeVisible();
   await page.getByRole("searchbox", { name: "Search documentation" }).fill("caption");
   await expect(page.getByRole("link", { name: "Video and short-form production", exact: true })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search documentation" }).fill("tenant isolation");
+  await expect(page.getByRole("link", { name: "Secure application integrations", exact: true })).toBeVisible();
   await page.getByRole("searchbox", { name: "Search documentation" }).fill("no-such-guide");
   await expect(page.getByRole("heading", { name: "No matching guides" })).toBeVisible();
+});
+
+test("secure integration guide documents server-side authorization and tenant isolation", async ({ page }) => {
+  await page.goto("/docs/secure-integrations");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Secure application integrations");
+  await expect(page.getByRole("heading", { name: "Authorize every resource operation" })).toBeVisible();
+  await expect(page.getByText(/changing an object ID must not expose another tenant/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Test denied paths, not just success" })).toBeVisible();
 });
 
 test("documentation guide has a table of contents, sidebar and next-step navigation", async ({ page }) => {
@@ -647,7 +657,7 @@ test("documentation guide has a table of contents, sidebar and next-step navigat
 
 test("documentation portal and guide fit narrow mobile viewports", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
-  for (const path of ["/docs", "/docs/design-workflow"]) {
+  for (const path of ["/docs", "/docs/design-workflow", "/docs/secure-integrations"]) {
     await page.goto(path);
     const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
@@ -661,6 +671,9 @@ test("documentation pages have no automatically detectable WCAG A/AA violations"
   await page.goto("/docs/react-library");
   const guideResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(guideResults.violations).toEqual([]);
+  await page.goto("/docs/secure-integrations");
+  const securityGuideResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(securityGuideResults.violations).toEqual([]);
 });
 
 test("resources page documents AI tools, website elements and primary references", async ({ page }) => {
