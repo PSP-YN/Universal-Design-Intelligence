@@ -533,3 +533,10 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Exposed source-located private-corpus search, bounded UDI context-pack generation, topic listing and a privacy-safe status resource.
 - Owner profile content is excluded by default and only included when explicitly requested. The adapter has no write, arbitrary filesystem, shell or network tools.
 - Added in-memory MCP client tests and a host configuration guide.
+
+
+## 2026-12-06 — Academic mini-project starter
+
+- Added framework-neutral project brief, report outline, validation/ethics checklist, demo runbook, presentation outline and claim/source register.
+- Added a responsive `/templates/academic` route with clear navigation, deliverables, workflow and academic-integrity boundaries.
+- Added sitemap coverage and a cross-browser route test for key sections and 320–1440px layout behavior.

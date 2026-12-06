@@ -59,7 +59,7 @@
 - [x] Hackathon landing page with problem/solution narrative, demo runbook, architecture, measurable impact and team sections (template content explicitly marked for replacement).
 - [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
 - [x] Documentation portal with searchable guides, static guide routes, metadata, sitemap entries and responsive navigation
-- [ ] Academic mini-project
+- [x] Academic mini-project brief, report outline, validation/ethics, demo runbook, presentation and claim-register templates plus a responsive starter route
 
 ## Stage 3 — SEO, AEO, GEO and growth
 - [x] Initial evidence-based discoverability playbook

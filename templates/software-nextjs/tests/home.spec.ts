@@ -689,3 +689,19 @@ test("resources page has no horizontal overflow on phone, tablet and desktop wid
     expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
+
+
+test("academic mini-project template explains deliverables, workflow and integrity boundaries", async ({ page }) => {
+  await page.goto("/templates/academic", { waitUntil: "networkidle" });
+  await expect(page).toHaveTitle(/Academic mini-project starter/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Build the project");
+  for (const section of ["deliverables", "workflow", "integrity"]) await expect(page.locator(`#${section}`)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open all academic templates" })).toHaveAttribute("href", /templates\/academic-mini-project$/);
+  const sitemap = await page.request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("/templates/academic");
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(dimensions.content, `overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
