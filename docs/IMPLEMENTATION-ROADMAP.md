@@ -1,6 +1,15 @@
 # UDI Knowledge Library Roadmap
 
-**Scope correction:** UDI is a personal knowledge library, not an application or SaaS product. Library research, source synthesis, topic coverage, evidence quality and practical decision guidance take priority. Software components, dashboards, starter applications and integrations are optional reference assets; do not expand them as a default roadmap. Do not claim exhaustive book coverage until each source has been reviewed with locators.
+**Scope correction:** UDI is a personal knowledge library, not an application or SaaS product. Library research, source synthesis, topic coverage, evidence quality and practical decision guidance take priority. Software components, dashboards, starter applications and integrations are optional reference assets; do not expand them as a default roadmap. All 24 supplied sources now have concise chapter/major-section synthesis drafts (311 entries). Do not claim human-reviewed or exhaustive source coverage until the drafts, source pages and relevant figures have been independently checked.
+
+
+## Current completion boundary — 2026-12-06
+
+- **Primary library deliverable:** all 24 supplied sources have chapter/major-section synthesis drafts; source identity, local locator inventory, operational principles, topic navigation, cross-source patterns, design playbooks, local retrieval and the vertical intro reel are present.
+- **Automated checks:** 77 Python tests passed (6 skipped); 28 semantic-token contrast checks passed; Figma token exports are current; 171 Markdown links checked with zero missing; private PDFs, EPUBs, extracted text and SQLite corpus are not tracked by Git.
+- **CI:** the latest run is tracked in GitHub Actions. Do not mark it complete until all four jobs finish successfully.
+- **Not a blocker for the library-first deliverable:** optional app-level authentication, real backend integrations, live data, deployed showcase/domain, virtualization and additional component variants. These remain deferred unless a concrete personal project requires them.
+- **External acceptance still open:** human source-page and figure review, exact supplied-file provenance for *The Mom Test* and *Refactoring UI*, real screen-reader/physical-device checks, real participant testing, a selected Figma-file round-trip, and paired trials in real AI tools. These cannot be truthfully marked complete from repository automation alone.
 
 ## Stage 0 — Knowledge corpus and research (primary)
 - [x] Locate 24 source books in the project root (19 PDFs, 5 EPUBs)
