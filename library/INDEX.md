@@ -76,7 +76,7 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [AI benchmark status](../docs/validation/AI-BENCHMARK-STATUS.md) — what is tested and what is still required for a human-reviewed comparison.
 
 ## Source-specific chapter syntheses
-- [A Web for Everyone — 12-chapter synthesis](../research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md) — inclusive design and accessible UX; scan-page locators remain candidates.
+- [A Web for Everyone — 12-chapter synthesis](../research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md)\n- [Inclusive Design for a Digital World — eight chapter syntheses](../research/notes/INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md) — inclusive design and accessible UX; scan-page locators remain candidates.
 - [The Design of Everyday Things — seven-chapter synthesis](../research/notes/DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md) — Norman's supplied 1990 edition; OCR locators remain provisional.
 - [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)\n- [Mapping Experiences — 14-chapter synthesis](../research/notes/MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md)\n- [Lean UX — 19-chapter synthesis](../research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md)\n- [Content Design — 10-chapter synthesis](../research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md)
 - [CSS: The Definitive Guide — 21-chapter synthesis](../research/notes/CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md)
@@ -85,7 +85,7 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [Learning React — 12-chapter synthesis](../research/notes/LEARNING-REACT-CHAPTER-SYNTHESIS.md)
 - [Web Performance in Action — 12-chapter synthesis](../research/notes/WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md)
 - [Strategic Writing for UX — nine-chapter synthesis](../research/notes/STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md)
-- [The Mom Test — eight-chapter synthesis](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md)
+- [Observing the User Experience — 19-chapter synthesis](../research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md)\n- [The Mom Test — eight-chapter synthesis](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md)
 - [Refactoring UI — nine-section synthesis](../research/notes/REFRACTORING-UI-CHAPTER-NOTES.md)
 ## Video and motion assets
 - [UDI library introduction reel (MP4)](../media/reels/udi-library-intro-vertical.mp4)

@@ -215,7 +215,7 @@ python3 scripts/audit_source_corpus.py
 ### Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).pdf
 - Format: PDF; extracted words: 125,631; extracted text: `research/extracted/Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).txt`
 - Existing synthesis: `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Coverage state: **8/12 chapter syntheses grounded in local text; Chapters 4, 6, 8 and 12 remain TOC-only provisional entries**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 3 — Accessible ≠ Inclusive: The Compliance Trap — candidate PDF physical page 19 (verify against page image)
   - Chapter 4 — Assistive Technologies and Inclusive Experiences — candidate PDF physical page 20 (verify against page image)
@@ -292,8 +292,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 191,776; extracted text: `research/extracted/Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/USER-RESEARCH-METHODS-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md`, `research/notes/USER-RESEARCH-METHODS-CHAPTER-NOTES.md`
+- Coverage state: **19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Introduction — candidate PDF physical page 19 (verify against page image)
   - Chapter 1 — 1 Introduction — candidate PDF physical page 22 (verify against page image)

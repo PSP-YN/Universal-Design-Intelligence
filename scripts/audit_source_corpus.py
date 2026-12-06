@@ -90,6 +90,10 @@ MANUAL_TOC = {
 }
 
 CHAPTER_SYNTHESIS_STATE = {
+ 'Inclusive Design for a Digital World': '8/12 chapter syntheses grounded in local text; Chapters 4, 6, 8 and 12 remain TOC-only provisional entries',
+
+ 'Observing_the_user_experience': '19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
+
  'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
  'Lean_UX': '19/19 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
  'Content Design': '10/10 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
@@ -123,7 +127,7 @@ NOTE_MAP = {
  'Making_and_Breaking': ['TYPE-AND-GRID-DETAIL-NOTES.md'],
  'Mapping Experiences': ['MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Nudge_': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
- 'Observing_the_user_experience': ['USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
+ 'Observing_the_user_experience': ['OBSERVING-UX-CHAPTER-SYNTHESIS.md','USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
  'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'Strategic Writing': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'The_Design_of_Everyday': ['DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
