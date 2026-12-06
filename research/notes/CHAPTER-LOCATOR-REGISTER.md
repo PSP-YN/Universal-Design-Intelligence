@@ -102,8 +102,8 @@ python3 scripts/audit_source_corpus.py
 ### Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).epub
 - Format: EPUB; extracted words: 22,473; extracted text: `research/extracted/Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).txt`
 - Existing synthesis: `research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md`, `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **10/10 chapter syntheses drafted; exact EPUB section locators verified; human review remains open**
-- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
+- Coverage state: **10/10 chapter syntheses drafted; supplied EPUB navigation exposes chapter starts for Chapters 1–3 and 6–10 only; Chapters 4–5 have no corresponding navigation targets in this supplied EPUB; human review remains open**
+- Chapter/section locators (EPUB navigation targets; absence from this EPUB is not evidence that the source chapters do not exist):
   - Chapter 1 — EPUB section index_split_002.html
   - Chapter 2 — EPUB section index_split_003.html
   - Chapter 3 — EPUB section index_split_004.html
@@ -233,9 +233,27 @@ python3 scripts/audit_source_corpus.py
 ### Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.epub
 - Format: EPUB; extracted words: 79,488; extracted text: `research/extracted/Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.txt`
 - Existing synthesis: `research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md`, `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **19/19 chapter syntheses drafted; exact EPUB section locators verified; human review remains open**
-- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Forewords — EPUB section foreword01.xhtml#lean_ux_foreword_to_the_threerd_edition
+- Coverage state: **19/19 chapter syntheses drafted; all 19 chapter starts mapped to exact EPUB navigation targets; human source-text and claim review remains open**
+- Chapter/section locators (EPUB navigation targets; these identify section anchors, not reviewed evidence):
+  - Chapter 1 — More Important Now than Ever Before — EPUB section ch01.xhtml#more_important_now_than_ever_before
+  - Chapter 2 — Principles — EPUB section ch02.xhtml#principles
+  - Chapter 3 — Outcomes — EPUB section ch03.xhtml#outcomes
+  - Chapter 4 — The Lean UX Canvas — EPUB section ch04.xhtml#the_lean_ux_canvas
+  - Chapter 5 — Box 1: Business Problem — EPUB section ch05.xhtml#box_one_business_problem
+  - Chapter 6 — Box 2: Business Outcomes — EPUB section ch06.xhtml#box_two_business_outcomes
+  - Chapter 7 — Box 3: Users — EPUB section ch07.xhtml#box_three_users
+  - Chapter 8 — Box 4: User Outcomes and Benefits — EPUB section ch08.xhtml#box_four_user_outcomes_and_benefits
+  - Chapter 9 — Box 5: Solutions — EPUB section ch09.xhtml#box_five_solutions
+  - Chapter 10 — Box 6: Hypotheses — EPUB section ch10.xhtml#box_six_hypotheses
+  - Chapter 11 — Box 7: What’s the Most Important Thing We Need to Learn First? — EPUB section ch11.xhtml#box_seven_whatapostrophes_the_most_impo
+  - Chapter 12 — Box 8: MVPs and Experiments — EPUB section ch12.xhtml#box_eight_mvps_and_experiments
+  - Chapter 13 — Bringing It All Together — EPUB section ch13.xhtml#bringing_it_all_together
+  - Chapter 14 — Collaborative Design — EPUB section ch14.xhtml#collaborative_desig
+  - Chapter 15 — Feedback and Research — EPUB section ch15.xhtml#feedback_and_research
+  - Chapter 16 — Integrating Lean UX and Agile — EPUB section ch16.xhtml#integrating_lean_ux_and_agile
+  - Chapter 17 — Making Organizational Shifts — EPUB section ch17.xhtml#making_organizational_shifts
+  - Chapter 18 — Lean UX in an Agency — EPUB section ch18.xhtml#lean_ux_in_an_agency
+  - Chapter 19 — A Last Word — EPUB section ch19.xhtml#a_last_word
 
 ### Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 77,928; extracted text: `research/extracted/Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.txt`
@@ -398,9 +416,12 @@ python3 scripts/audit_source_corpus.py
 - Coverage state: **3/3 major-section syntheses drafted from the supplied second-edition text and TOC; printed-page section locators transcribed; visual-example and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work — TOC printed pp. 10–32
+  - 1. Letter — TOC printed p. 10; chapter-section start locator from supplied TOC
   - Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing — TOC printed pp. 36–82
   - Text; Spacing; Linearity; Kerning; Tracking; Line Spacing; Alignment; Vertical Text; Marking Paragraphs; Hierarchy — TOC printed pp. 84–132
+  - 2. Text — TOC printed p. 84; chapter-section start locator from supplied TOC
   - Grid; Dividing Space; Grid as Program; Return to Universals; Golden Section; Multicolumn Grid; Modular Grid; Data Tables — TOC printed pp. 148–204
+  - 3. Grid — TOC printed p. 148; chapter-section start locator from supplied TOC
   - Spaces and Punctuation; Editing; Editing Hard Copy; Editing Soft Copy; Proofreading; Free Advice — TOC printed pp. 208–218
 
 ### Thinking_with_Types_Type_level_Progr_z_library_sk,_1lib_sk,.pdf

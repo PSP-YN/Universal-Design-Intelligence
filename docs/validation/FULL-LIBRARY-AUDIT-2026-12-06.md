@@ -192,7 +192,7 @@ This section supersedes the older page-image and provenance statements in the ea
 - Base Python suite: 76 passed, 6 optional MCP tests skipped because the base interpreter lacks the optional SDK.
 - Separate MCP environment: all 6 MCP tests passed. Combined distinct passing tests: 82.
 - Latest completed full CI run at this update: run 47640521441 (commit e9aa5b8), all four jobs succeeded. Newer commits have their own workflows; the workflow for the current HEAD must complete before the current revision is called CI-verified.
-- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 217/311 entries (126 PDF physical-page, 75 printed-page and 14 EPUB section locators); 94 entries still need a locator or a deliberate no-locator disposition. A normalization bug for numbered chapter headings was corrected, which recovered 14 exact Mapping Experiences EPUB section locators. All 311 source-text, figure and claim review states remain not_started.
+- Latest manifest consistency check: 311 rows across 24 source works; manifest matches current synthesis headings. Locator metadata is now populated from the chapter register for 237/311 entries (126 PDF physical-page, 78 printed-page and 33 EPUB section locators); 74 entries still need a locator or a deliberate no-locator disposition. The latest register pass mapped all 19 Lean UX chapter starts to exact EPUB navigation targets and added three Thinking with Type section-start locators. The supplied Content Design EPUB navigation exposes only Chapters 1–3 and 6–10; Chapters 4–5 remain unresolved rather than receiving guessed locations. All 311 source-text, figure and claim review states remain not_started.
 
 ### Remaining acceptance gates
 1. CORE-01: all 311 synthesis entries still have not_started source-text, figure and claim review states. They need a source-backed editorial review with reviewer/date/evidence.
@@ -204,3 +204,13 @@ This section supersedes the older page-image and provenance statements in the ea
 7. REPO-05: official-source review expanded; Storybook and browser-vendor-specific documentation remain for a future project-triggered refresh.
 
 The authoritative status is docs/validation/REMAINING-WORK-REGISTER.md. Do not label the library fully human-verified or production-complete until the open acceptance gates have evidence.
+
+
+### Locator coverage update — 2026-12-06 (after EPUB navigation audit)
+
+- Re-parsed the supplied EPUB package metadata and navigation XML for Lean UX, Content Design, HTML & CSS QuickStart Guide and Making and Breaking the Grid. Exact navigation anchors were recorded only where the source package exposed a direct target.
+- Lean UX: all 19 chapter headings now map to their own EPUB chapter file and anchor. The previous register had only a foreword locator, so this recovers 18 additional chapter locators without changing source-review states.
+- Thinking with Type: added exact TOC section-start locators for Letter (printed p. 10), Text (p. 84) and Grid (p. 148).
+- Content Design: the supplied EPUB spine/navigation contains Chapter 1–3 and 6–10; it does not expose chapter-start targets for Chapters 4–5. Those two chapter headings remain unresolved.
+- Current manifest locator coverage: 237/311 (76.2%): 126 PDF physical-page, 78 printed-page and 33 EPUB section locators; 74 entries remain unknown. All 311 source-text, figure and claim review states remain not_started.
+- This is locator metadata recovery only. It does not constitute reading or validating the source passages, figures or synthesis claims.
