@@ -136,7 +136,7 @@ A review can be closed when:
 ## 8. Source trail
 
 - [Editorial quality standard](EDITORIAL-QUALITY-STANDARD.md)
-- [Interaction states and recovery](INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
+- [Interaction states and recovery](../research/notes/INTERACTION-STATE-AND-RECOVERY-PATTERNS.md)
 - [Visual hierarchy and layout](VISUAL-HIERARCHY-AND-LAYOUT.md)
 - [Information architecture and navigation](INFORMATION-ARCHITECTURE-AND-NAVIGATION.md)
 - [Form design and validation](FORM-DESIGN-AND-VALIDATION.md)
