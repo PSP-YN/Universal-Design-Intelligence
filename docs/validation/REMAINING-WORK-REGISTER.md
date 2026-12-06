@@ -25,10 +25,10 @@ Last reconciled: 2026-12-06.
 | REPO-02 | Define per-entry evidence review metadata and generate the review manifest | RESEARCH-REVIEW-METADATA-SCHEMA.md; 311-row SYNTHESIS-REVIEW-MANIFEST.csv; manifest consistency check | Complete as tooling; source review itself remains CORE-01 |
 | REPO-03 | Consolidate duplicate roadmap checklists into this canonical register | IMPLEMENTATION-ROADMAP.md links here and no longer repeats a checkbox backlog | Complete |
 | REPO-04 | Validate repository-relative Markdown links and source-register references | audit_markdown_links.py; audit_library_references.py; both run in CI | Complete |
-| REPO-05 | Refresh official-source register | Targeted W3C/WCAG status review recorded 2026-12-06; broader volatile browser/framework/platform/privacy source review still requires a separate pass | Partially complete |
+| REPO-05 | Refresh official-source register | Expanded 2026-12-06 review covers React, Next.js, Playwright, axe-core, MDN, Schema.org, YouTube Shorts and MeitY DPDP commencement notifications in RESEARCH-SOURCES.md; residual sources explicitly listed there remain due for review | Partially complete — reviewed subset recorded; Google Search, Core Web Vitals, Storybook, Creative Commons, U.S. Copyright Office, EBU and browser-vendor subpages not revalidated |
 | REPO-06 | CI-check review manifest coverage | build_research_review_manifest.py --check in CI | Complete |
 | REPO-07 | Perform repository cleanup and classify local generated data | REPOSITORY-CLEANUP-AUDIT-2026-12-06.md; safe caches removed, protected local data retained | Complete |
-| REPO-08 | Verify latest full quality workflow | GitHub Actions run 47638481373, all four jobs successful | Complete |
+| REPO-08 | Verify latest full quality workflow | GitHub Actions run 47638481373, all four jobs successful; newer run 47640129134 is pending its Next.js Playwright and route-audit steps | Complete on prior run; latest run pending |
 
 ## Optional tracks — deferred until justified by a concrete project
 
