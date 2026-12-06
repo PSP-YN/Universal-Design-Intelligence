@@ -525,3 +525,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added reusable animated title, speaker lower-third, metric reveal and quote-card components with shared motion/brand tokens.
 - Added 1080×1920 vertical and 1920×1080 landscape showcase compositions and Studio/render commands.
 - Documented sample-content replacement, evidence requirements for metrics, accessibility review and the current Remotion Free License eligibility boundary. UDI does not bundle or sublicense Remotion.
+
+
+## 2026-12-06 — Local MCP knowledge adapter
+
+- Added an optional, read-only stdio MCP server using the official Python SDK 2.3.0 (MIT), isolated from UDI's base dependencies.
+- Exposed source-located private-corpus search, bounded UDI context-pack generation, topic listing and a privacy-safe status resource.
+- Owner profile content is excluded by default and only included when explicitly requested. The adapter has no write, arbitrary filesystem, shell or network tools.
+- Added in-memory MCP client tests and a host configuration guide.

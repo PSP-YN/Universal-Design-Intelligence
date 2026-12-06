@@ -39,3 +39,6 @@ benchmarks/runs/
 
 # Rendered video outputs
 **/out/
+
+# Optional isolated environment for the local MCP adapter
+.venv-udi-mcp/

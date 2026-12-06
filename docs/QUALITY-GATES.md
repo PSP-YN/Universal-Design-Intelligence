@@ -54,6 +54,7 @@ A gate is pass / fail / not applicable / blocked. Include evidence and test date
 - [ ] Validation and error recovery work.
 - [ ] For video work, caption layout passes the configurable safe-zone validator and exports are reviewed on a second device.
 - [ ] Remotion starter typechecks, lists both compositions and renders a preview frame in CI.
+- [ ] Optional UDI MCP adapter passes in-memory protocol tests with the pinned official SDK.
 - [ ] Authentication/authorization boundaries are tested where applicable.
 - [ ] Network failure, slow loading and duplicate submission are considered.
 - [ ] Data persistence and destructive actions behave as specified.

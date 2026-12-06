@@ -84,7 +84,7 @@
 - [x] Agent instructions for Codex, Gemini, Cursor and GitHub Copilot project contexts
 - [x] Global UDI skill entry points for supported local agent systems
 - [ ] JARVIS integration (deferred to protect its existing uncommitted changes)
-- [ ] Knowledge retrieval API/MCP adapter
+- [x] Local read-only MCP adapter for source-located search, bounded context packs, topic listing and status resource
 - [x] Versioned cross-model benchmark cases, fairness protocol, evidence-backed scorecards, weighted scoring and blocker override CLI
 - [ ] Run paired baseline/UDI trials on at least two models; collect human-reviewed results before making comparative claims
 
