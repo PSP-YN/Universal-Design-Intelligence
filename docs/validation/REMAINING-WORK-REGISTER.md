@@ -22,7 +22,7 @@ Scope: personal, knowledge-first design and creative library. This replaces dupl
 | REPO-01 | Add seven dedicated creative-domain playbooks | Implemented in this change; CI pending |
 | REPO-02 | Define per-entry evidence review metadata | Implemented in this change; CI pending |
 | REPO-03 | Consolidate duplicated tasks into this register | Implemented in this change; CI pending |
-| REPO-04 | Add static source-register/synthesis link validator | Existing repository checks should be extended; not yet verified |
+| REPO-04 | Add static source-register/synthesis link validator | scripts/audit_library_references.py; local execution and CI wiring still need confirmation | Implemented; execution pending
 | REPO-05 | Refresh official-source register with current checks | Pending |
 
 ## Optional tracks
