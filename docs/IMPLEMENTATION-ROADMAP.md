@@ -1,6 +1,8 @@
-# UDI Implementation Roadmap
+# UDI Knowledge Library Roadmap
 
-## Stage 0 — Source ingestion
+**Scope correction:** UDI is a personal knowledge library, not an application or SaaS product. Library research, source synthesis, topic coverage, evidence quality and practical decision guidance take priority. Software components, dashboards, starter applications and integrations are optional reference assets; do not expand them as a default roadmap. Do not claim exhaustive book coverage until each source has been reviewed with locators.
+
+## Stage 0 — Knowledge corpus and research (primary)
 - [x] Locate 24 source books in the project root (19 PDFs, 5 EPUBs)
 - [x] Extract searchable text from all 24 documents
 - [x] OCR the scanned Don Norman PDF (261 pages)
@@ -12,7 +14,7 @@
 - [x] Verify title, author and publication year for all 24 books; 22 editions verified from local front matter/EPUB metadata, with two externally cross-checked
 - [x] Independently verify Refactoring UI (2019) and The Mom Test (2013) publication metadata against bibliographic/author sources
 - [ ] Resolve the exact revision/printing of the supplied Refactoring UI and The Mom Test digital files; their extracted front matter does not identify it, so do not infer an edition
-- [ ] Review remaining books chapter by chapter and add page-specific notes; the operational principles catalog is a first synthesis, not exhaustive chapter coverage
+- [ ] Continue source-by-source, chapter-level synthesis with exact page/section locators; prioritize gaps by relevance to actual projects and do not label selected coverage exhaustive
 - [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design, including targeted chapter-level evidence for Refactoring UI
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
 - [x] Add selected accessibility/frontend notes for A Web for Everyone, Inclusive Design for a Digital World, CSS: The Definitive Guide, Web Performance in Action, Learning React and HTML & CSS QuickStart Guide
@@ -24,7 +26,7 @@
 - [x] Automated functional, responsive, axe and screenshot checks across Chromium, Firefox and WebKit; current CSS cross-check is included
 - [ ] Verify CSS features on physical devices and assistive technologies; automated browser coverage does not replace real-device testing
 
-## Stage 1 — Software/frontend foundation (active)
+## Stage 1 — Optional software reference assets (not the library's primary objective)
 - [x] Operating model, quality gates and agent contract
 - [x] Software frontend, content/growth and video roadmap playbooks
 - [x] Framework-neutral design tokens and CSS primitives
@@ -55,7 +57,7 @@
 - [x] Define versioned local tarball distribution, SemVer/changelog policy, packed-consumer verification and a release checklist; npm registry publication remains an explicit future decision
 - [ ] Manual keyboard-only, screen-reader and user task evaluation
 
-## Stage 2 — Production templates
+## Stage 2 — Optional project templates
 - [x] Next.js SaaS/product shell starter and product brief
 - [x] Hackathon landing page with problem/solution narrative, demo runbook, architecture, measurable impact and team sections (template content explicitly marked for replacement).
 - [x] Enterprise dashboard pattern with responsive shell and clearly labelled sample data (no live backend)
@@ -81,7 +83,7 @@
 - [x] Audio, visual, caption, technical export and publishing quality checklist
 - [x] Platform-specific publishing checklist with explicit revalidation of changing requirements
 
-## Stage 5 — Universal integration
+## Stage 5 — Optional agent and tool interoperability
 - [x] Agent instructions for Codex, Gemini, Cursor and GitHub Copilot project contexts
 - [x] Global UDI skill entry points for supported local agent systems
 - [ ] JARVIS integration (deferred to protect its existing uncommitted changes)
@@ -336,3 +338,17 @@
 - [x] Locate external bibliographic records for Refactoring UI (2019) and The Mom Test (2013, ISBN 9781492180746).
 - [ ] Confirm whether the local extracted files match those exact records; their supplied front matter remains unavailable.
 - [ ] Continue deeper chapter-by-chapter source synthesis where a concrete task requires it; current 24-book coverage is selected, not exhaustive.
+
+
+## Library-first workstream — primary
+- [x] Establish a library-first scope charter and explicit non-application boundary.
+- [x] Add a navigable knowledge index linked to existing source synthesis, standards and practical guidance.
+- [x] Add a reusable evidence-aware knowledge-entry template.
+- [x] Add an editorial quality standard for source hierarchy, claim classification, research synthesis, examples and validation.
+- [ ] Expand the 24-book corpus with genuinely chapter-level notes, exact locators and cross-source comparison; selected synthesis is not exhaustive coverage.
+- [ ] Audit every existing note for source attribution, claim type, stale technical guidance, unsupported generalizations and practical validation criteria.
+- [ ] Add deeper, evidence-backed pattern entries for information architecture, navigation, onboarding, forms, search, dashboards, data visualization, responsive behavior, motion, localization and error recovery.
+- [ ] Build annotated pattern comparisons and anti-patterns with context, trade-offs, accessibility and test methods.
+- [ ] Expand the official-source register for current browser, framework, design-tool and platform behavior; record checked dates and superseded guidance.
+- [ ] Add curated case studies only where the source, context and evidence can be verified.
+- [ ] Keep application development, dashboards and new software features out of scope unless explicitly requested as supporting library infrastructure.
