@@ -18,6 +18,19 @@ WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','E
 HEAD = re.compile(r'^\s*(CHAPTER|Chapter)\s+([A-Z]+|\d+|[IVX]+)\s*[:.]?\s*(.*?)\s*$', re.I)
 
 MANUAL_TOC = {
+ 'Learning_React': [
+  ('Chapter 1 — Welcome to React','PDF physical page 20; chapter-opener image checked'),
+  ('Chapter 2 — JavaScript for React','PDF physical page 30; chapter-opener image checked'),
+  ('Chapter 3 — Functional Programming with JavaScript','PDF physical page 68; chapter-opener image checked'),
+  ('Chapter 4 — How React Works','PDF physical page 109; chapter-opener image checked'),
+  ('Chapter 5 — React with JSX','PDF physical page 130; chapter-opener image checked'),
+  ('Chapter 6 — React State Management','PDF physical page 171; chapter-opener image checked'),
+  ('Chapter 7 — Enhancing Components with Hooks','PDF physical page 221; chapter-opener image checked'),
+  ('Chapter 8 — Incorporating Data','PDF physical page 262; chapter-opener image checked'),
+  ('Chapter 9 — Suspense','PDF physical page 331; chapter-opener image checked'),
+  ('Chapter 10 — React Testing','PDF physical page 366; chapter-opener image checked'),
+  ('Chapter 11 — React Router','PDF physical page 415; chapter-opener image checked'),
+  ('Chapter 12 — React and the Server','PDF physical page 437; chapter-opener image checked')],
  'Designing_Data_Intensive_Applications': [
   ('Chapter 1 — Reliable, Scalable, and Maintainable Applications','TOC printed p. 3'),
   ('Chapter 2 — Data Models and Query Languages','TOC printed p. 27'),
@@ -145,7 +158,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'CSS_The_Definitive_Guide': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
  'Designing_User_Interfaces': '12/12 chapter syntheses drafted from the supplied 2021 first-edition PDF text and TOC; Chapter 6 text-layer locator recovered at PDF pp. 271–278; page-image and human review remain open',
  'Dont_Make_Me_Think': '13/13 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
- 'Learning_React': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate',
+ 'Learning_React': '12/12 chapter syntheses drafted; all 12 chapter-opening headings and PDF physical-page locators compared with scan images; false positives from code examples excluded; current React-version review remains separate',
  'Refactoring_UI': '9/9 major sections synthesized; TOC printed-page locators recorded; exact supplied revision remains unverified',
  'Strategic Writing': '9/9 chapter syntheses drafted; TOC printed-page locators recorded; selected physical-page support checked',
  'The_Design_of_Everyday': '7/7 chapter syntheses drafted; all seven OCR-derived chapter headings and PDF physical/printed page mappings compared with chapter-opener images; synthesis claims and examples remain for human review',

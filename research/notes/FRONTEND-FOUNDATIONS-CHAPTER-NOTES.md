@@ -63,3 +63,27 @@ The source contrasts fixed sizing with proportional sizing and discusses content
 ## Source limitations
 
 The React book is from 2020 and the HTML/CSS guide from 2021. Use them for durable fundamentals, not current API or compatibility guarantees. The CSS book is from 2023; verify behavior against current CSS documentation and the actual browser matrix.
+
+
+## Learning React — chapter-opening locator verification
+
+**Source:** *Learning React*, second edition, Alex Banks and Eve Porcello (2020). All chapter-opening headings below were checked against the supplied PDF scan images on 2026-12-06. Page numbers are 1-based PDF physical pages, not printed-page numbers.
+
+| Chapter | PDF physical page | Verified heading |
+|---:|---:|---|
+| 1 | 20 | Welcome to React |
+| 2 | 30 | JavaScript for React |
+| 3 | 68 | Functional Programming with JavaScript |
+| 4 | 109 | How React Works |
+| 5 | 130 | React with JSX |
+| 6 | 171 | React State Management |
+| 7 | 221 | Enhancing Components with Hooks |
+| 8 | 262 | Incorporating Data |
+| 9 | 331 | Suspense |
+| 10 | 366 | React Testing |
+| 11 | 415 | React Router |
+| 12 | 437 | React and the Server |
+
+The earlier automatic extraction also reported PDF physical pages 409 and 443. Page 409 contains a Checkbox code example referencing Chapter 7; page 443 contains a Create React App instruction referencing Chapter 5. Neither is a chapter opener. Those false positives have been removed from the canonical locator list.
+
+This verifies chapter headings and their physical-page locators only. It does not validate the chapter syntheses, examples, or whether the book's historical React guidance remains current. Use current official React documentation for implementation decisions.

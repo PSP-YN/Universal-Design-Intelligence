@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **260**
+- Chapter/section locators detected: **258**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -235,22 +235,20 @@ python3 scripts/audit_source_corpus.py
 ### Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 77,928; extracted text: `research/extracted/Learning_React_Modern_Patterns_for_De_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md`
-- Coverage state: **12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate**
+- Coverage state: **12/12 chapter syntheses drafted; all 12 chapter-opening headings and PDF physical-page locators compared with scan images; false positives from code examples excluded; current React-version review remains separate**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — Welcome to React — candidate PDF physical page 20 (verify against page image)
-  - Chapter 2 — JavaScript for — candidate PDF physical page 30 (verify against page image)
-  - Chapter 3 — Functional — candidate PDF physical page 68 (verify against page image)
-  - Chapter 4 — How React Works — candidate PDF physical page 109 (verify against page image)
-  - Chapter 5 — React with JSX — candidate PDF physical page 130 (verify against page image)
-  - Chapter 6 — React State — candidate PDF physical page 171 (verify against page image)
-  - Chapter 7 — Enhancing — candidate PDF physical page 221 (verify against page image)
-  - Chapter 8 — Incorporating Data — candidate PDF physical page 262 (verify against page image)
-  - Chapter 9 — Suspense — candidate PDF physical page 331 (verify against page image)
-  - Chapter 10 — React Testing — candidate PDF physical page 366 (verify against page image)
-  - Chapter 7 — export function Checkbox() { — candidate PDF physical page 409 (verify against page image)
-  - Chapter 11 — React Router — candidate PDF physical page 415 (verify against page image)
-  - Chapter 12 — React and the — candidate PDF physical page 437 (verify against page image)
-  - Chapter 5 — You can run Create React App and place this code over the — candidate PDF physical page 443 (verify against page image)
+  - Chapter 1 — Welcome to React — PDF physical page 20; chapter-opener image checked
+  - Chapter 2 — JavaScript for React — PDF physical page 30; chapter-opener image checked
+  - Chapter 3 — Functional Programming with JavaScript — PDF physical page 68; chapter-opener image checked
+  - Chapter 4 — How React Works — PDF physical page 109; chapter-opener image checked
+  - Chapter 5 — React with JSX — PDF physical page 130; chapter-opener image checked
+  - Chapter 6 — React State Management — PDF physical page 171; chapter-opener image checked
+  - Chapter 7 — Enhancing Components with Hooks — PDF physical page 221; chapter-opener image checked
+  - Chapter 8 — Incorporating Data — PDF physical page 262; chapter-opener image checked
+  - Chapter 9 — Suspense — PDF physical page 331; chapter-opener image checked
+  - Chapter 10 — React Testing — PDF physical page 366; chapter-opener image checked
+  - Chapter 11 — React Router — PDF physical page 415; chapter-opener image checked
+  - Chapter 12 — React and the Server — PDF physical page 437; chapter-opener image checked
 
 ### Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.epub
 - Format: EPUB; extracted words: 63,043; extracted text: `research/extracted/Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.txt`
