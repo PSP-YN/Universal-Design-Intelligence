@@ -54,3 +54,12 @@ Report counts by state and locator type, not one binary completion number. Publi
 ## Generated review manifest
 
 The generated 311-row manifest mirrors this schema, including the evidence_span field. Empty evidence spans and not_started states are intentional until a reviewer checks the underlying source. Run python3 scripts/build_research_review_manifest.py --check to confirm the manifest still matches the current synthesis headings.
+
+
+## Locator population and safe regeneration
+
+The manifest generator now joins synthesis headings to the local chapter-locator register and populates locator_type and locator when a unique heading match exists. It uses exact normalized title matches first and only accepts a unique very-close match. Unmatched headings remain unknown with an empty locator; ambiguous matches are not guessed.
+
+evidence_span describes the locator's provenance and explicitly says when passage/claim review remains open. A page-image-checked chapter opener is not treated as evidence that the chapter synthesis has been reviewed.
+
+Regeneration preserves existing per-entry review states, reviewer, date, confidence, exceptions and follow-up by stable entry_id. It must not reset completed human review work when the locator register or synthesis headings are updated.

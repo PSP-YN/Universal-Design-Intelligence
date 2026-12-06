@@ -10,6 +10,7 @@ import argparse
 import csv
 import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,9 +84,75 @@ def select(headings: list[tuple[int, str]], mode: str) -> list[str]:
         return [text for level, text in headings if level == 2 and text not in ("Synthesis and limits", "Chapter/section coverage audit")]
     raise ValueError(mode)
 
+
+def slug(value: str) -> str:
+    value = re.sub(r"^(?:chapter|ch)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s*[—–:-]\s*", "", value, flags=re.I)
+    value = re.sub(r"^\d+[.)]\s*", "", value)
+    value = re.sub(r"\s*[—–-]\s*(?:printed p\.|printed pp\.|pdf physical page|pdf physical p\.).*$", "", value, flags=re.I)
+    return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-")
+
+def load_locator_sections() -> dict[str, list[tuple[str, str]]]:
+    register = ROOT / "research" / "notes" / "CHAPTER-LOCATOR-REGISTER.md"
+    if not register.is_file():
+        return {}
+    sections: dict[str, list[tuple[str, str]]] = {}
+    current_paths: list[str] = []
+    for line in register.read_text(encoding="utf-8").splitlines():
+        if line.startswith("### "):
+            current_paths = []
+            continue
+        if line.startswith("- Existing synthesis:"):
+            tick = chr(96)
+            paths = re.findall(re.escape(tick) + r"(research/notes/[^" + tick + r"]+)" + re.escape(tick), line)
+            current_paths = paths
+            for path in paths:
+                sections[path] = []
+            continue
+        if line.startswith("  - ") and " — " in line:
+            title, locator = line[4:].rsplit(" — ", 1)
+            for path in current_paths:
+                sections.setdefault(path, []).append((title.strip(), locator.strip()))
+    return sections
+
+def locator_for(heading: str, entries: list[tuple[str, str]]) -> tuple[str, str, str]:
+    target = slug(heading)
+    exact = [(title, loc) for title, loc in entries if slug(title) == target]
+    if not exact:
+        candidates = [(SequenceMatcher(None, target, slug(title)).ratio(), title, loc) for title, loc in entries]
+        candidates = [item for item in candidates if item[0] >= 0.94]
+        if candidates:
+            candidates.sort(reverse=True)
+            if len(candidates) == 1 or candidates[0][0] > candidates[1][0]:
+                exact = [(candidates[0][1], candidates[0][2])]
+    if not exact:
+        return "unknown", "", "No matching locator in generated source register; resolve manually"
+    locator = exact[0][1]
+    low = locator.casefold()
+    if "epub section" in low or "epub nav" in low or "epub spine" in low:
+        kind = "epub_spine"
+    elif "pdf physical page" in low or "pdf physical p." in low:
+        kind = "pdf_physical_page"
+    elif "printed p." in low or "toc printed" in low or "printed pp." in low:
+        kind = "printed_page"
+    else:
+        kind = "unknown"
+    return kind, locator, "Source-register locator only; source passage and claim review remain open"
+
 def build_rows() -> list[dict[str, str]]:
     rows = []
     errors = []
+    locator_sections = load_locator_sections()
+    global_locators: dict[str, list[tuple[str, str]]] = {}
+    register = ROOT / "research" / "notes" / "CHAPTER-LOCATOR-REGISTER.md"
+    if register.is_file():
+        for line in register.read_text(encoding="utf-8").splitlines():
+            if line.startswith("  - ") and " — " in line:
+                title, locator = line[4:].rsplit(" — ", 1)
+                global_locators.setdefault(slug(title), []).append((title.strip(), locator.strip()))
+    previous = {}
+    if OUT.is_file():
+        with OUT.open(newline="", encoding="utf-8") as handle:
+            previous = {row["entry_id"]: row for row in csv.DictReader(handle)}
     for filename, source, expected, mode in SOURCES:
         path = ROOT / "research" / "notes" / filename
         if not path.is_file():
@@ -94,24 +161,32 @@ def build_rows() -> list[dict[str, str]]:
         selected = select(parse_headings(path), mode)
         if len(selected) != expected:
             errors.append(f"{filename}: expected {expected} entries, found {len(selected)}")
+        locator_entries = locator_sections.get(str(path.relative_to(ROOT)), [])
         for number, heading in enumerate(selected, 1):
-            slug = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")[:64]
+            heading_slug = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")[:64]
+            entry_id = f"{path.stem.lower()}-{number:02d}-{heading_slug}"
+            locator_type, locator, evidence_span = locator_for(heading, locator_entries)
+            if not locator:
+                global_matches = global_locators.get(slug(heading), [])
+                if len(global_matches) == 1:
+                    locator_type, locator, evidence_span = locator_for(heading, global_matches)
+            old = previous.get(entry_id, {})
             rows.append({
-                "entry_id": f"{path.stem.lower()}-{number:02d}-{slug}",
+                "entry_id": entry_id,
                 "source_id": source,
                 "synthesis_path": str(path.relative_to(ROOT)),
                 "section_heading": heading,
-                "locator_type": "unknown",
-                "locator": "",
-                "evidence_span": "",
-                "source_text_review": "not_started",
-                "figure_review": "not_started",
-                "claim_review": "not_started",
-                "reviewer": "",
-                "reviewed_on": "",
-                "confidence": "unknown",
-                "exceptions": "",
-                "follow_up": "Verify source passage and locator; inspect relevant figure; review claims and applicability",
+                "locator_type": locator_type,
+                "locator": locator,
+                "evidence_span": evidence_span,
+                "source_text_review": old.get("source_text_review", "not_started"),
+                "figure_review": old.get("figure_review", "not_started"),
+                "claim_review": old.get("claim_review", "not_started"),
+                "reviewer": old.get("reviewer", ""),
+                "reviewed_on": old.get("reviewed_on", ""),
+                "confidence": old.get("confidence", "unknown"),
+                "exceptions": old.get("exceptions", ""),
+                "follow_up": old.get("follow_up", "Verify source passage and locator; inspect relevant figure; review claims and applicability"),
             })
     if errors:
         raise ValueError("\n".join(errors))
