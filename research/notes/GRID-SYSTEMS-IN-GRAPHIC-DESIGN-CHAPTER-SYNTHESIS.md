@@ -6,7 +6,7 @@
 - **Supplied file:** `Grid_systems_in_graphic_design_a_vis_z_library_sk,_1lib_sk,.pdf`.
 - **Edition evidence:** The supplied front matter identifies the 1981 English-language publication, Verlag Arthur Niggli / Hastings House distribution, and ISBN 3 7212 0145 0 (the U.S. edition also lists ISBN 838-2711-3). The scan includes library marks and image-heavy pages.
 - **Locator convention:** Section headings and printed page numbers below are transcribed from the supplied bilingual contents page. Several early entries do not show legible page numbers in the extracted TOC. Do not treat those as PDF page indices.
-- **Synthesis basis:** Supplied PDF front matter, table of contents, and extracted text. The book's many visual examples are central evidence; they have not yet been individually inspected at page-image level. This is a text-based synthesis of the stated principles and section structure, not a substitute for visual review of the examples.
+- **Synthesis basis:** Supplied PDF front matter, table of contents, extracted text, and a representative page-image sample reviewed on 2026-12-06. This is not an exhaustive review of every visual example.
 
 ## Central thesis
 
@@ -137,3 +137,28 @@ A grid is a practical system for organizing visual information. It creates repea
 ## Currency and interpretation note
 
 This is a 1981 print-design source. Its structural principles remain useful, but its fixed paper and production assumptions do not directly specify responsive web behavior, modern accessibility requirements, or current digital typography. Translate principles into current media constraints and verify with real users and devices.
+
+## Visual sample review — 2026-12-06
+
+The following scan images were inspected. PDF physical pages and printed page numbers are distinct; both are recorded here.
+
+| PDF physical page | Printed page | Visual evidence inspected |
+|---:|---:|---|
+| 108 | 104 | “Practical examples” section introduction and its statement about the breadth and limits of grid use |
+| 110 | 106 | Roto C magazine spread and corresponding 16-field grid; text/image hierarchy, captions and modular placement |
+| 125 | 121 | Catalogue series showing continuity through shared format, type and grid while allowing content variation |
+| 133 | 129 | Rosenthal catalogue example and 60-field grid; black background, image/text balance and legibility trade-offs |
+| 137 | 133 | Corporate-identity section introduction and requirements for a flexible cross-media identity system |
+| 141 | 137 | Product-brochure family demonstrating consistent grid and format with differentiated product imagery |
+| 145 | 141 | Three-dimensional design guidance, including room/exhibition constraints and viewer sightline/reading-height considerations |
+| 149 | 145 | Diagram of a room's doors, floor, ceiling lighting, text and images organized on a common grid |
+| 153 | 149 | Exhibition-design section introduction and historical context |
+| 158 | 154 | Olivetti exhibition stand plan, structural components and grid-based lighting/assembly diagrams |
+| 162 | 158 | Historical proportion/order discussion and references to mathematical systems |
+| 178 | 174 | Concluding remarks on learning the grid as a tool rather than treating it as a fixed formula |
+
+### Findings and limits
+
+- The sampled examples support the synthesis that grids can coordinate typography, imagery, publication series, corporate identity and exhibition/spatial systems.
+- The examples also show trade-offs: dense grids can create flexibility but may increase complexity; dark/negative layouts can strengthen imagery while reducing long-text legibility; exhibition layouts must account for viewing distance, head movement and circulation.
+- The sampled pages do not establish that every figure, example or historical claim in the book has been checked. The remaining visual review is open for uninspected pages and for a human editorial pass over claims derived from the examples.

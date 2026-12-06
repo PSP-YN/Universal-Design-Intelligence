@@ -6,7 +6,7 @@
 - **Supplied file:** `Making_and_Breaking_the_Grid_A_Grap_z_library_sk,_1lib_sk,.epub`.
 - **Edition evidence:** The EPUB title page explicitly states “Third Edition — Updated and Expanded.”
 - **Locator convention:** The EPUB navigation exposes the introduction, the two major parts, and the exhibits as separate spine sections. The finer chapter/subsection titles are listed in the supplied contents but are grouped within the two part files; the locator below names the relevant part file rather than inventing per-chapter XHTML locators.
-- **Synthesis basis:** Supplied EPUB contents and extracted text from the introduction and part sections. The book relies heavily on visual design examples; image-by-image analysis has not yet been completed. This synthesis records the arguments and methods, not a full visual audit of every exhibit.
+- **Synthesis basis:** Supplied EPUB contents, extracted text from the introduction and part sections, and a representative image-asset sample reviewed on 2026-12-06. This is not an exhaustive image-by-image audit.
 
 ## Central thesis
 
@@ -197,3 +197,25 @@ A grid is one way to create order, precision, and clarity, but it is not the onl
 ## Currency and interpretation note
 
 This third edition is a print-oriented graphic-design source. Its structural and compositional principles transfer to digital work, but responsive layout, semantic order, keyboard navigation, zoom, WCAG conformance, and current browser behavior require separate implementation guidance and testing.
+
+## Visual sample review — 2026-12-06
+
+Representative EPUB image assets were extracted from the supplied third-edition EPUB, matched to their XHTML spine sections and page-break identifiers, and visually inspected.
+
+| EPUB section | EPUB page locator | Image asset | What the sample demonstrates |
+|---|---:|---|---|
+| Part I — Making the Grid | 26 | f0026-01.jpg | Manuscript-grid structure and its formal/historical character |
+| Part I — Making the Grid | 45 | f0045-01.jpg | Early layout sketches showing alternative placements within a structured spread |
+| Part I — Making the Grid | 71 | f0071-04.jpg | A print composition translated to desktop-browser format while preserving relative proportions |
+| Part I — Making the Grid / exhibits | 102 | f0102-01.jpg | Exhibit comparison for a row grid with hierarchic and modular application |
+| Part II — Breaking the Grid | 138 | f0138-01.jpg | Art Nouveau poster example with organic typography crossing geometric boundaries |
+| Part II — Breaking the Grid | 173 | f0173-01.jpg | Expressive poster composition using layered typography and visual metaphor |
+| Part II — Breaking the Grid | 213 | f0213-02.jpg | Event-poster hierarchy using scale, overlapping type and diagonal planes |
+| Part II — Breaking the Grid / exhibits | 246 | f0246-01.jpg | Exhibit comparison for a centered-axis structure with dual axes |
+
+### Findings and limits
+
+- The sample supports the book's distinction between structured grid systems and alternative architectures that remain conceptually organized.
+- The print-to-desktop sample illustrates proportional translation, but it does not establish modern responsive behavior, semantic order, keyboard access, zoom/reflow or WCAG conformance.
+- Expressive examples demonstrate that grid-breaking can be intentional and concept-led; they do not imply that all unconventional layouts remain usable.
+- The remaining images and exhibits have not been reviewed. The synthesis is not a complete visual audit of the EPUB.
