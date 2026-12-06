@@ -11,6 +11,8 @@
 - [x] Preserve EPUB spine sections and navigation headings as searchable locators; retain PDF page indices
 - [x] Add a generated EPUB section index for chapter-level retrieval
 - [x] Add 34 operational design principles with source locators, application rules, validation checks and an explicit 24-book coverage matrix
+- [x] Add a navigable knowledge-library charter, topic index, reusable entry template and editorial quality standard
+- [x] Add applied field guides for interaction states, visual hierarchy/layout, information architecture/navigation, form design/validation and design review/quality validation
 - [x] Verify title, author and publication year for all 24 books; 22 editions verified from local front matter/EPUB metadata, with two externally cross-checked
 - [x] Independently verify Refactoring UI (2019) and The Mom Test (2013) publication metadata against bibliographic/author sources
 - [ ] Resolve the exact revision/printing of the supplied Refactoring UI and The Mom Test digital files; their extracted front matter does not identify it, so do not infer an edition
