@@ -17,6 +17,8 @@ class UdiDesignTests(unittest.TestCase):
         self.assertIn("frontend", udi.selected_topics("responsive React web app"))
         self.assertIn("behavior", udi.selected_topics("ethical choice architecture"))
         self.assertIn("engineering", udi.selected_topics("TypeScript component API"))
+        self.assertEqual(udi.selected_topics("TypeScript component API")[0], "engineering")
+        self.assertEqual(udi.selected_topics("Haskell type system and generics")[0], "engineering")
         self.assertIn("architecture", udi.selected_topics("data model reliability"))
         self.assertEqual(udi.selected_topics("journey mapping"), ["journey"])
         self.assertTrue({"interaction", "visual", "accessibility", "research", "content", "frontend"}.issubset(udi.selected_topics("build a developer tool", "design")))

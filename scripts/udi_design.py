@@ -106,6 +106,10 @@ def selected_topics(task: str, mode: str = "research") -> list[str]:
         pattern = r"(?<![a-z0-9])" + re.escape(trigger.lower()) + r"(?![a-z0-9])"
         return re.search(pattern, text) is not None
     selected = [name for name, triggers in TRIGGERS.items() if any(matches(term) for term in triggers)]
+    # Explicit type-system/API work must lead retrieval; generic UI/component
+    # vocabulary can otherwise let interaction-design passages outrank code sources.
+    if any(matches(term) for term in ("typescript", "haskell", "type system", "type-level", "generics")):
+        selected = (["engineering"] if "engineering" in selected else []) + [topic for topic in selected if topic != "engineering"]
     if not selected:
         selected = ["interaction", "visual", "research", "accessibility"]
     if mode in {"design", "audit", "implement", "critique"}:
