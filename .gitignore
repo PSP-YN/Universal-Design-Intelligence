@@ -36,3 +36,6 @@ local/
 
 # Generated benchmark runs can contain private project artifacts
 benchmarks/runs/
+
+# Rendered video outputs
+**/out/

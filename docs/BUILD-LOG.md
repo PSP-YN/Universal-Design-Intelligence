@@ -517,3 +517,11 @@ The design-context generator now also includes a gitignored owner-specific desig
 - Added configurable conservative caption safe-zone presets and a dependency-free validator for aspect ratio, normalized caption bounds, line count/length and WCAG text contrast. These presets are explicitly not official platform UI specifications.
 - Added a valid vertical-layout example and seven Python regression tests for the validator.
 - Added five tests for the offline SEO/JSON-LD audit, excluded Next.js's non-indexable global error fallback, and audited 21 built HTML pages with zero errors. The hackathon page title and two short descriptions were refined after the audit.
+
+
+## 2026-12-06 — Remotion motion-graphics starter
+
+- Added a separate, isolated Remotion starter pinned to 4.0.548 with React 19.3.1; the UDI Next.js starter dependencies are not changed.
+- Added reusable animated title, speaker lower-third, metric reveal and quote-card components with shared motion/brand tokens.
+- Added 1080×1920 vertical and 1920×1080 landscape showcase compositions and Studio/render commands.
+- Documented sample-content replacement, evidence requirements for metrics, accessibility review and the current Remotion Free License eligibility boundary. UDI does not bundle or sublicense Remotion.

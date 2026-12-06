@@ -257,7 +257,7 @@ test("data table selects visible rows and performs a bulk action", async ({ page
 });
 
 test("data table supports individual selection and clearing selection", async ({ page }) => {
-  await page.goto("/components");
+  await page.goto("/components", { waitUntil: "networkidle" });
   await page.getByRole("checkbox", { name: "Select udi component implementation status row UDI-01" }).check();
   await expect(page.getByText("1 selected")).toBeVisible();
   await page.getByRole("button", { name: "Clear selection" }).click();

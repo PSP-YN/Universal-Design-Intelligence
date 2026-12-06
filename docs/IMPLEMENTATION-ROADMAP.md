@@ -76,7 +76,7 @@
 - [x] Script and timecoded storyboard templates
 - [x] Configurable caption safe-zone validator with aspect-ratio, bounds, line-length and contrast checks
 - [x] FFmpeg vertical, square and landscape export starting points
-- [ ] Reusable motion graphics and Remotion templates
+- [x] Reusable motion graphics and Remotion templates (title, lower-third, quote and metric components; vertical and landscape compositions; exact pinned dependencies)
 - [x] Audio, visual, caption, technical export and publishing quality checklist
 - [x] Platform-specific publishing checklist with explicit revalidation of changing requirements
 
