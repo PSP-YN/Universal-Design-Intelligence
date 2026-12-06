@@ -7,7 +7,7 @@
 
 - **Primary library deliverable:** all 24 supplied sources have chapter/major-section synthesis drafts; source identity, local locator inventory, operational principles, topic navigation, cross-source patterns, design playbooks, local retrieval and the vertical intro reel are present.
 - **Automated checks:** 77 Python tests passed (6 skipped); 28 semantic-token contrast checks passed; Figma token exports are current; 171 Markdown links checked with zero missing; private PDFs, EPUBs, extracted text and SQLite corpus are not tracked by Git.
-- **CI:** GitHub Actions run [47630683035](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47630683035) completed successfully across all four jobs: MCP adapter, Next.js starter (including Playwright and rendered-route viewport audit), Remotion starter and React library.
+- **CI:** GitHub Actions runs [#123](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47636543432), [#124](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47636955352) and [#125](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47637017600) completed successfully across all four jobs: MCP adapter, Next.js starter (including Playwright and rendered-route viewport audit), Remotion starter and React library. Runs #124 and #125 were polled and all four jobs reported success.
 - **Not a blocker for the library-first deliverable:** optional app-level authentication, real backend integrations, live data, deployed showcase/domain, virtualization and additional component variants. These remain deferred unless a concrete personal project requires them.
 - **Library-specific acceptance still open:** human source-page and figure review, plus exact supplied-file provenance for *The Mom Test* and *Refactoring UI*. These require source-owner review; they do not require a phone, a deployed app or device testing. **Optional software/reference-asset acceptance:** screen-reader and physical-device checks, real participant testing, and a selected Figma-file round-trip apply only when validating those optional interfaces or integrations. **AI benchmark acceptance:** paired trials in real AI tools require actual tool runs and human-reviewed outputs.
 
@@ -370,3 +370,23 @@
 - [ ] Expand the official-source register for current browser, framework, design-tool and platform behavior; record checked dates and superseded guidance.
 - [ ] Add curated case studies only where the source, context and evidence can be verified.
 - [ ] Keep application development, dashboards and new software features out of scope unless explicitly requested as supporting library infrastructure.
+
+
+## 2026-12-06 follow-up — repository work completed from the full audit
+
+- [x] Add dedicated brand identity and visual identity systems playbook.
+- [x] Add static graphic design and visual communication playbook.
+- [x] Add presentation and pitch-deck design playbook.
+- [x] Add motion design and animation playbook, including reduced-motion requirements.
+- [x] Add audio, voice, sound design and rights playbook.
+- [x] Add illustration, iconography, image direction and licensing playbook.
+- [x] Add platform-aware social publishing and measurement playbook.
+- [x] Add a per-entry research review metadata schema that distinguishes draft, text review, figure review and claim review.
+- [x] Add a canonical remaining-work register separating owner/local-corpus blockers from repository tasks, optional tracks and out-of-scope work.
+- [x] Add a standard-library source-register link audit script.
+- [x] Link the new playbooks and validation artifacts from the primary library index.
+- [x] Targeted W3C accessibility status review on 2026-12-06; WCAG 2.2 remains the current published WCAG 2 standard and WCAG 3 material remains draft-stage. The research register records the scope of this targeted review.
+
+The canonical acceptance record is [REMAINING-WORK-REGISTER.md](validation/REMAINING-WORK-REGISTER.md). Its CORE-01 through CORE-08 entries are not marked complete because they require the owner's private corpus, actual source-page/figure inspection, or the owner's own acceptance session. The full research corpus must remain local and private. These are genuine evidence/owner gates, not tasks that can be honestly completed by editing public Markdown.
+
+The library baseline does not require a phone, mobile app, backend, authentication, SaaS deployment, JARVIS integration, public launch, Figma live-file round-trip or paired AI benchmarks. Keep those optional or out of scope unless a concrete project calls for them.
