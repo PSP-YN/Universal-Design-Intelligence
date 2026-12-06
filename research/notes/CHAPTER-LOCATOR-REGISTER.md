@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **261**
+- Chapter/section locators detected: **271**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -291,7 +291,7 @@ python3 scripts/audit_source_corpus.py
 - Existing synthesis: `research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md`, `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
 - Coverage state: **15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 8 — Econs and Humans: Why Nudges Can Help — candidate PDF physical page 24 (verify against page image)
+  - Chapter 8 — Econs and Humans: Why Nudges Can Help — PDF physical page 24; section/chapter heading image checked
 
 ### Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 191,776; extracted text: `research/extracted/Observing_the_user_experience_a_prac_z_library_sk,_1lib_sk,.txt`
@@ -364,9 +364,19 @@ python3 scripts/audit_source_corpus.py
 ### The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 128,117; extracted text: `research/extracted/The_Elements_of_Typographic_Style_Th_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/ELEMENTS-OF-TYPOGRAPHIC-STYLE-CHAPTER-SYNTHESIS.md`, `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md`, `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md`
-- Coverage state: **11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open**
+- Coverage state: **11/11 chapter syntheses drafted from the supplied third-edition text and TOC; all 11 chapter-opening headings and physical/printed-page locators checked against scan images; a false interior-page candidate removed; synthesis claims and examples remain for human review**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — The Sex of Centaurs 11 — candidate PDF physical page 35 (verify against page image)
+  - Chapter 1 — The Grand Design — PDF physical page 16; printed p. 17; chapter-opener image checked
+  - Chapter 2 — Rhythm & Proportion — PDF physical page 24; printed p. 25; chapter-opener image checked
+  - Chapter 3 — Harmony & Counterpoint — PDF physical page 44; printed p. 45; chapter-opener image checked
+  - Chapter 4 — Structural Forms & Devices — PDF physical page 60; printed p. 61; chapter-opener image checked
+  - Chapter 5 — Analphabetic Symbols — PDF physical page 74; printed p. 75; chapter-opener image checked
+  - Chapter 6 — Choosing & Combining Type — PDF physical page 92; printed p. 93; chapter-opener image checked
+  - Chapter 7 — Historical Interlude — PDF physical page 118; printed p. 119; chapter-opener image checked
+  - Chapter 8 — Shaping the Page — PDF physical page 142; printed p. 143; chapter-opener image checked
+  - Chapter 9 — The State of the Art — PDF physical page 178; printed p. 179; chapter-opener image checked
+  - Chapter 10 — Grooming the Font — PDF physical page 197; printed p. 198; chapter-opener image checked
+  - Chapter 11 — Prowling the Specimen Books — PDF physical page 208; printed p. 209; chapter-opener image checked
 
 ### The_Mom_Test_how_to_talk_to_customers_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 31,048; extracted text: `research/extracted/The_Mom_Test_how_to_talk_to_customers_z_library_sk,_1lib_sk,.txt`

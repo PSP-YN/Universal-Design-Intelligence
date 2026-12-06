@@ -187,3 +187,6 @@ The final edition's preface emphasizes two additions: Smart Disclosure and sludg
 ## Application to UDI's design practice
 
 Use this source as an ethical and behavioral-design lens, not as a blanket license to persuade. For the user's own project interfaces, the most directly useful patterns are reducing unnecessary process friction, presenting clear defaults, structuring comparable choices, making disclosures searchable and understandable, and testing whether a design genuinely helps users complete their own goals. High-stakes decisions, consent, financial commitments, and sensitive data require stronger safeguards than ordinary interface choices.
+
+
+**Chapter 8 locator verification (2026-12-06):** The candidate heading “Econs and Humans: Why Nudges Can Help” was checked against the supplied PDF scan image at physical page 24. The heading is present at the start of the page and the extracted text begins with the chapter's discussion. It is retained as the Chapter 8 section/chapter-level locator. This single-page check does not verify the other chapter locators or the full synthesis.

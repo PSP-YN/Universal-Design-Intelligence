@@ -18,6 +18,20 @@ WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','E
 HEAD = re.compile(r'^\s*(CHAPTER|Chapter)\s+([A-Z]+|\d+|[IVX]+)\s*[:.]?\s*(.*?)\s*$', re.I)
 
 MANUAL_TOC = {
+ 'Nudge_Richard_H_Thaler': [
+  ('Chapter 8 — Econs and Humans: Why Nudges Can Help','PDF physical page 24; section/chapter heading image checked')],
+ 'The_Elements_of_Typographic': [
+  ('Chapter 1 — The Grand Design','PDF physical page 16; printed p. 17; chapter-opener image checked'),
+  ('Chapter 2 — Rhythm & Proportion','PDF physical page 24; printed p. 25; chapter-opener image checked'),
+  ('Chapter 3 — Harmony & Counterpoint','PDF physical page 44; printed p. 45; chapter-opener image checked'),
+  ('Chapter 4 — Structural Forms & Devices','PDF physical page 60; printed p. 61; chapter-opener image checked'),
+  ('Chapter 5 — Analphabetic Symbols','PDF physical page 74; printed p. 75; chapter-opener image checked'),
+  ('Chapter 6 — Choosing & Combining Type','PDF physical page 92; printed p. 93; chapter-opener image checked'),
+  ('Chapter 7 — Historical Interlude','PDF physical page 118; printed p. 119; chapter-opener image checked'),
+  ('Chapter 8 — Shaping the Page','PDF physical page 142; printed p. 143; chapter-opener image checked'),
+  ('Chapter 9 — The State of the Art','PDF physical page 178; printed p. 179; chapter-opener image checked'),
+  ('Chapter 10 — Grooming the Font','PDF physical page 197; printed p. 198; chapter-opener image checked'),
+  ('Chapter 11 — Prowling the Specimen Books','PDF physical page 208; printed p. 209; chapter-opener image checked')],
  'Observing_the_user_experience': [
   ('Chapter 1 — Introduction','PDF physical page 19; chapter-opener image checked'),
   ('Chapter 2 — Do a Usability Test Now!','PDF physical page 27; chapter-opener image checked'),
@@ -179,7 +193,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'Grid_systems': '11 major-section syntheses drafted from the supplied 1981 scan and bilingual TOC; visual example verification remains open',
  'Making_and_Breaking': '17 major-section syntheses drafted from the supplied third-edition EPUB TOC and text; image-example review remains open',
  'Thinking_with_Types': '15/15 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current GHC/package checks remain separate',
- 'The_Elements_of_Typographic': '11/11 chapter syntheses drafted from the supplied third-edition text and TOC; printed-page chapter starts transcribed; page-image and human review remain open',
+ 'The_Elements_of_Typographic': '11/11 chapter syntheses drafted from the supplied third-edition text and TOC; all 11 chapter-opening headings and physical/printed-page locators checked against scan images; a false interior-page candidate removed; synthesis claims and examples remain for human review',
  'Observing_the_user_experience': '19/19 chapter syntheses drafted; all 19 chapter-opening headings and PDF physical-page locators checked against scan images; three false candidate matches removed; synthesis claims and examples remain for human review',
 
  'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',

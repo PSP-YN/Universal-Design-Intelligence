@@ -148,3 +148,26 @@ Typography is a craft that combines visual form, historical knowledge, language,
 ## Currency note
 
 This is a 2004 third-edition source. Its typographic craft principles remain valuable, but digital font formats, variable-font capabilities, browser rendering, CSS typography, licensing terms, and accessibility standards must be checked against current documentation and the specific typeface license.
+
+
+## Chapter-opening image verification — 2026-12-06
+
+All 11 chapter-opening headings were checked against the supplied third-edition PDF scan images. The table of contents' printed-page numbers and corresponding 1-based PDF physical-page indices are:
+
+| Chapter | Heading | Printed page | PDF physical page |
+|---:|---|---:|---:|
+| 1 | The Grand Design | 17 | 16 |
+| 2 | Rhythm & Proportion | 25 | 24 |
+| 3 | Harmony & Counterpoint | 45 | 44 |
+| 4 | Structural Forms & Devices | 61 | 60 |
+| 5 | Analphabetic Symbols | 75 | 74 |
+| 6 | Choosing & Combining Type | 93 | 92 |
+| 7 | Historical Interlude | 119 | 118 |
+| 8 | Shaping the Page | 143 | 142 |
+| 9 | The State of the Art | 179 | 178 |
+| 10 | Grooming the Font | 198 | 197 |
+| 11 | Prowling the Specimen Books | 209 | 208 |
+
+The former candidate at PDF physical page 35 is not a chapter opener; it is an interior page discussing horizontal motion and includes a contents-style excerpt. The canonical Chapter 1 opener is physical page 16 (printed page 17), headed The Grand Design.
+
+This verifies chapter titles and locators only. It does not constitute a full visual audit of every specimen, diagram or typographic example in the book, nor a human review of every synthesis claim.
