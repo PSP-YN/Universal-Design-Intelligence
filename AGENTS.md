@@ -1,15 +1,15 @@
-# UDI — Agent Entry Point
+# UDI — Knowledge Library Entry Point
 
-Before designing or implementing any product, read:
-- `README.md`
-- `docs/DESIGN-INTELLIGENCE-ENGINE.md`
-- `docs/UDI-OPERATING-MODEL.md`
-- `docs/QUALITY-GATES.md`
-- `docs/agent-guides/AGENT-INSTRUCTIONS.md`
-- `docs/TOOLCHAIN-AND-RESOURCES.md` when selecting design, AI, research, testing or delivery tools
-- `docs/playbooks/PRODUCT-UI-UX.md` for all product/software interface work
-- `docs/design-intelligence/UI-UX-EVALUATION-RUBRIC.md` when critiquing or auditing interfaces
-- The relevant additional discipline playbook under `docs/playbooks/`
+UDI is a personal knowledge library for researching, designing, evaluating and improving the user's own software and creative projects. **Do not turn UDI into another application, SaaS product or dashboard.** Knowledge, source-backed synthesis, design reasoning, patterns, examples and practical reference material are the primary deliverables. Scripts, optional MCP/agent adapters, component packages, showcases and starter templates are secondary support assets.
+
+Before adding or changing library content, read:
+- `library/README.md`
+- `library/INDEX.md`
+- `library/EDITORIAL-QUALITY-STANDARD.md`
+- `LIBRARY-MAP.md`
+- `RESEARCH-SOURCES.md`
+- `research/notes/CHAPTER-SYNTHESIS-COVERAGE.md`
+- The relevant source-specific research note
 
 ## Knowledge retrieval
 If `local/OWNER-DESIGN-PREFERENCES.md` exists, read it for the owner’s personal design constraints; it is intentionally gitignored. The private local book corpus is searchable:
