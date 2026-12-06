@@ -105,8 +105,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).epub
 - Format: EPUB; extracted words: 22,473; extracted text: `research/extracted/Content Design (Halvorson, KristinaRichards, Sarah) (z-library.sk, 1lib.sk, z-lib.sk).txt`
-- Existing synthesis: `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md`, `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
+- Coverage state: **10/10 chapter syntheses drafted; exact EPUB section locators verified; human review remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — EPUB section index_split_002.html
   - Chapter 2 — EPUB section index_split_003.html
@@ -227,8 +227,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.epub
 - Format: EPUB; extracted words: 79,488; extracted text: `research/extracted/Lean_UX_Jeff_Gothelf,_Josh_Seiden_z_library_sk,_1lib_sk,_z_li.txt`
-- Existing synthesis: `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md`, `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
+- Coverage state: **19/19 chapter syntheses drafted; exact EPUB section locators verified; human review remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Forewords — EPUB section foreword01.xhtml#lean_ux_foreword_to_the_threerd_edition
 
@@ -261,8 +261,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Mapping Experiences (James Kalbach) (z-library.sk, 1lib.sk, z-lib.sk).epub
 - Format: EPUB; extracted words: 96,429; extracted text: `research/extracted/Mapping Experiences (James Kalbach) (z-library.sk, 1lib.sk, z-lib.sk).txt`
-- Existing synthesis: `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md`, `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md`
+- Coverage state: **14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - INTRODUCTION — EPUB section me3e_ch00.xhtml#_idParaDest-1
   - PART 1. Experience Mapping: Visualizing Value — EPUB section me3e_part1.xhtml#_idParaDest-2

@@ -78,7 +78,7 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 ## Source-specific chapter syntheses
 - [A Web for Everyone — 12-chapter synthesis](../research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md) — inclusive design and accessible UX; scan-page locators remain candidates.
 - [The Design of Everyday Things — seven-chapter synthesis](../research/notes/DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md) — Norman's supplied 1990 edition; OCR locators remain provisional.
-- [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)
+- [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)\n- [Mapping Experiences — 14-chapter synthesis](../research/notes/MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md)\n- [Lean UX — 19-chapter synthesis](../research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md)\n- [Content Design — 10-chapter synthesis](../research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md)
 - [CSS: The Definitive Guide — 21-chapter synthesis](../research/notes/CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md)
 - [Don't Make Me Think, Revisited — 13-chapter synthesis](../research/notes/DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md)
 - [Designing User Interfaces — 11 chapter syntheses](../research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md) — Chapter 6 is provisional.

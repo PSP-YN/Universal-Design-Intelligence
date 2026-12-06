@@ -90,6 +90,10 @@ MANUAL_TOC = {
 }
 
 CHAPTER_SYNTHESIS_STATE = {
+ 'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
+ 'Lean_UX': '19/19 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
+ 'Content Design': '10/10 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
+
  'About_Face': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
  'A_Web_for_Everyone': '12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification',
  'CSS_The_Definitive_Guide': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
@@ -107,17 +111,17 @@ NOTE_MAP = {
  'A_Web_for_Everyone': ['A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md','ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md','RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md'],
  'About_Face': ['ABOUT-FACE-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'CSS_The_Definitive_Guide': ['CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md','FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-CSS-STANDARDS-CROSSCHECK.md'],
- 'Content Design': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Content Design': ['CONTENT-DESIGN-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Designing_Data_Intensive_Applications': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Designing_User_Interfaces': ['DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md','INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md'],
  'Dont_Make_Me_Think': ['DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'Grid_systems': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
  'HTML_CSS_QuickStart': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
  'Inclusive Design': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md'],
- 'Lean_UX': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Lean_UX': ['LEAN-UX-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Learning_React': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
  'Making_and_Breaking': ['TYPE-AND-GRID-DETAIL-NOTES.md'],
- 'Mapping Experiences': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Mapping Experiences': ['MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Nudge_': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Observing_the_user_experience': ['USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
  'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
