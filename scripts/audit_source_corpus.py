@@ -105,7 +105,7 @@ MANUAL_TOC = {
 }
 
 CHAPTER_SYNTHESIS_STATE = {
- 'Inclusive Design for a Digital World': '8/12 chapter syntheses grounded in local text; Chapters 4, 6, 8 and 12 remain TOC-only provisional entries',
+ 'Inclusive Design for a Digital World': '12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; PDF text-layer physical-page locators recorded; page-image and human review remain open',
 
  'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
  'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
@@ -124,7 +124,7 @@ CHAPTER_SYNTHESIS_STATE = {
  'About_Face': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
  'A_Web_for_Everyone': '12/12 chapter syntheses drafted; local PDF page locators remain candidates pending scan-image verification',
  'CSS_The_Definitive_Guide': '21/21 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
- 'Designing_User_Interfaces': '11/12 chapters synthesized; Chapter 6 remains provisional and its locator is unresolved',
+ 'Designing_User_Interfaces': '12/12 chapter syntheses drafted from the supplied 2021 first-edition PDF text and TOC; Chapter 6 text-layer locator recovered at PDF pp. 271–278; page-image and human review remain open',
  'Dont_Make_Me_Think': '13/13 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
  'Learning_React': '12/12 chapter syntheses drafted; PDF text-layer locators checked; current React-version review remains separate',
  'Refactoring_UI': '9/9 major sections synthesized; TOC printed-page locators recorded; exact supplied revision remains unverified',
@@ -144,7 +144,7 @@ NOTE_MAP = {
  'Dont_Make_Me_Think': ['DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'Grid_systems': ['GRID-SYSTEMS-IN-GRAPHIC-DESIGN-CHAPTER-SYNTHESIS.md','VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
  'HTML_CSS_QuickStart': ['HTML-CSS-QUICKSTART-CHAPTER-SYNTHESIS.md','FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
- 'Inclusive Design': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md'],
+ 'Inclusive Design': ['INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md','ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md'],
  'Lean_UX': ['LEAN-UX-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
  'Learning_React': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
  'Making_and_Breaking': ['MAKING-AND-BREAKING-THE-GRID-CHAPTER-SYNTHESIS.md','TYPE-AND-GRID-DETAIL-NOTES.md'],

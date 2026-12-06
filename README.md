@@ -1,1 +1,113 @@
-# Universal Design Intelligence (UDI)\n\n## Featured reel\n\n[30-second vertical UDI introduction](media/reels/udi-library-intro-vertical.mp4) · [Cover](media/reels/udi-library-intro-cover.png) · [On-screen transcript](media/reels/udi-library-intro-vertical-transcript.md)\n\n\n**A personal design and creative knowledge library** — researched principles, source-linked synthesis, interface patterns, standards references, decision guides, examples and practical checklists for the user's own projects.\n\nUDI is knowledge-first, not an application or SaaS product. Scripts, optional agent adapters, design tokens, component examples and project templates are supporting materials; they are not the library's purpose. Start at [`library/INDEX.md`](library/INDEX.md).\n\n## Vision\nHelp humans and AI agents create and improve software, websites, apps, documents, presentations, graphics, video, reels and other digital experiences. Software/frontend is the first specialization. Video and short-form content are second. Other content disciplines follow.\n\nUDI does not guarantee “best design”, search rankings, virality, sales or correctness. It makes decisions explicit, uses evidence, defines measurable quality gates and iterates against real user outcomes.\n\n## Current source corpus\nThe project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains 2,445,549 extracted words and 11,288 searchable passages in a local SQLite FTS5 database. PDF page indices are retained; EPUB sources now preserve section-level locators. All 24 sources are mapped to selected source/domain synthesis and operational principles. There are currently 205 completed chapter/major-section syntheses across sixteen source works, including two partially covered works; eight source documents still need chapter-level synthesis; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md. This is not exhaustive coverage of all 24 books. Twenty-two bibliographic records were verified from local front matter; external records were located for the remaining two, but exact local-file matching is still open.\n\n## Quick start — use the library\n1. Open [`library/INDEX.md`](library/INDEX.md) and select the topic relevant to your project.\n2. Read the linked synthesis note and follow its source locators.\n3. Check [`RESEARCH-SOURCES.md`](RESEARCH-SOURCES.md) for current official references and version-sensitive guidance.\n4. Use [`library/KNOWLEDGE-ENTRY-TEMPLATE.md`](library/KNOWLEDGE-ENTRY-TEMPLATE.md) when adding original research or a reusable pattern.\n5. Apply templates only when useful; they are optional aids, not the product.\n6. Search the private local book corpus with `python3 scripts/search_knowledge.py "affordance"` (the corpus remains local).\n\n## Core principles\n- Start with audience, user job, context and success metric.\n- Separate standards, official guidance, research, heuristics, assumptions and experiments.\n- Choose a visual direction intentionally; avoid generic templates and decoration without purpose.\n- Design content and interaction together.\n- Accessibility, responsive behavior, privacy, security and performance are requirements.\n- Inspect rendered output and test behavior; source code alone is not proof.\n- Optimize acquisition ethically; no dark patterns or fabricated claims.\n- Record limitations and never claim a test passed unless it ran.\n\n## Knowledge domains\n1. Product thinking, discovery and user research\n2. Information architecture, interaction design and usability\n3. Visual design, typography, composition and design systems\n4. Accessibility, inclusive design and localization\n5. Frontend engineering, performance and quality assurance\n6. Content design, discoverability and ethical growth\n7. Video, motion, presentations and visual communication\n\nSoftware/frontend is a major knowledge domain, not a mandate to build another application.\n\n## Repository map\n\nThe repository is organized around research and reusable design knowledge:\n\n- `library/`: primary reading experience, topic index, applied field guides, editorial standard and entry template\n- `research/notes/`: source-specific book notes, cross-source synthesis, chapter coverage and current-standards cross-checks\n- `research/ledger/`: bibliographic source register and evidence traceability\n- `RESEARCH-SOURCES.md`: living list of official standards and technical references\n- `docs/playbooks/`: end-to-end product/UI/UX, creative direction, content, growth, frontend and video/reel practice guides\n- `templates/`: optional briefs, audits, test plans and production checklists\n- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/`: instructions and quality automation\n- `scripts/`, `integrations/`, `benchmarks/`: optional local retrieval, agent handoff and evaluation utilities\n- `packages/`, `showcase/`, `templates/software-nextjs/`: optional implementation references; not the library's purpose\n\n## Global availability\n\nLocal agent integrations are optional conveniences. The knowledge library remains readable and useful without installing an agent, running a server or using a specific framework.\n\n## Core library documents\n\n- [Knowledge library index](library/INDEX.md) — start here for topic navigation.\n- [Editorial quality standard](library/EDITORIAL-QUALITY-STANDARD.md) — evidence, claim quality and review rules.\n- [Knowledge entry template](library/KNOWLEDGE-ENTRY-TEMPLATE.md) — consistent format for new research and patterns.\n- [End-to-end design practice](docs/playbooks/END-TO-END-DESIGN-PRACTICE.md) — research through product strategy, IA, interaction, visual design, design systems, accessibility, implementation and release.\n- [Video and reels playbook](docs/playbooks/VIDEO-AND-REELS-PLAYBOOK.md) — scripting, storyboards, rights, capture, editing, audio, captions, export, publishing and measurement.\n- [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) — actual coverage, completed work and unresolved validation.\n\n## Current status\n\nUDI now has a knowledge-first charter, a topic index, a 24-source coverage map, a source register, an editorial standard and applied guides for end-to-end product/UI/UX, visual direction, interaction states, visual hierarchy, information architecture, forms, design review and video/reel production. The 24-book corpus and extracted text remain private local research inputs; public notes are selected synthesis, not exhaustive reproductions or proof that every chapter has been reviewed.\n\nSupporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-coverage, device, assistive-technology and real-user validation work.\n\n## Optional agent-assisted retrieval\n\nUDI is a personal design and creative knowledge library for the owner's projects. It is not an application, SaaS platform or generic public-sector product. Its research, source-linked synthesis and practical guides are the primary deliverable. Optional scripts and agent adapters can retrieve relevant knowledge for a project, but are not required to use the library.\n\nGenerate a task-specific context pack:\n\n```bash\npython3 scripts/udi_design.py design "Describe your product and UI/UX task" \\n  --project /path/to/project --platform web --output /tmp/udi-context.md\n```\n\nModes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieves relevant short passages from the private local book corpus, injects a bounded selection of topic-specific research syntheses, and includes the local owner design profile when present. Use `--no-profile` before sharing a pack if those preferences should not be sent to a remote AI.\n\n- `docs/DESIGN-INTELLIGENCE-ENGINE.md` — end-to-end design workflow and full UI/UX coverage.\n- `research/notes/CHAPTER-SYNTHESIS-COVERAGE.md` — source-to-note mapping for all 24 books, with evidence-scope caveats.\n- `docs/FIGMA-TOKEN-WORKFLOW.md` — DTCG token export, Tokens Studio import and read-only round-trip review.\n- `research/notes/BOOK-TO-DOMAIN-MAP.md` — how each of the 24 books contributes to design, UX, visual craft, accessibility, content or implementation.\n- `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` — original evidence-backed design rules, locators, application guidance and validation checks.\n- `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md` — selected source-specific notes with locator and coverage caveats.\n- `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md` and `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md` — selected accessibility, frontend, typography and grid notes with locator caveats.\n- `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md` — product discovery, ethical choice architecture, reliable product state and specialist-source boundaries.\n- `research/notes/INTERACTION-CHAPTER-NOTES.md` — deeper selected evidence from Norman, Krug and About Face on affordances, errors, scanning, user goals, feedback and recovery.\n- `benchmarks/` — repeatable cross-model software design cases, paired baseline/UDI protocol and evidence-backed scoring CLI (`python3 scripts/udi_benchmark.py`).\n- `docs/AI-TOOL-ADAPTERS.md` — handoff guidance for ChatGPT, Codex, Claude Code, Gemini, Cursor, Copilot, Antigravity, Figma AI/Make, v0 and Penpot.\n- `templates/design/` — product brief, UX audit, usability test and design-system specification.\n\nPrivate PDFs/EPUBs, extracted text, the SQLite index, generated EPUB section index and owner profile remain local and are excluded from Git. A remote AI only receives book excerpts when the owner deliberately supplies a generated context pack.\n\n## Design tokens and Figma handoff\n\nCanonical tokens live in packages/tokens/tokens.json. Generate and verify W3C DTCG token sets for Tokens Studio with python3 scripts/figma_tokens.py export and python3 scripts/figma_tokens.py check. See the Figma token workflow at docs/FIGMA-TOKEN-WORKFLOW.md for import, theme mapping and read-only round-trip review.\n
+# Universal Design Intelligence (UDI)
+
+## Featured reel
+
+[30-second vertical UDI introduction](media/reels/udi-library-intro-vertical.mp4) · [Cover](media/reels/udi-library-intro-cover.png) · [On-screen transcript](media/reels/udi-library-intro-vertical-transcript.md)
+
+
+**A personal design and creative knowledge library** — researched principles, source-linked synthesis, interface patterns, standards references, decision guides, examples and practical checklists for the user's own projects.
+
+UDI is knowledge-first, not an application or SaaS product. Scripts, optional agent adapters, design tokens, component examples and project templates are supporting materials; they are not the library's purpose. Start at [`library/INDEX.md`](library/INDEX.md).
+
+## Vision
+Help humans and AI agents create and improve software, websites, apps, documents, presentations, graphics, video, reels and other digital experiences. Software/frontend is the first specialization. Video and short-form content are second. Other content disciplines follow.
+
+UDI does not guarantee “best design”, search rankings, virality, sales or correctness. It makes decisions explicit, uses evidence, defines measurable quality gates and iterates against real user outcomes.
+
+## Current source corpus
+The project contains 24 source books (19 PDFs and 5 EPUBs). Searchable text has been extracted locally, including OCR for the scanned Don Norman PDF. The corpus contains 2,445,549 extracted words and 11,288 searchable passages in a local SQLite FTS5 database. PDF page indices are retained; EPUB sources now preserve section-level locators. All 24 sources are mapped to selected source/domain synthesis and operational principles. There are currently 311 concise chapter/major-section synthesis drafts across all 24 source works. Draft coverage is complete at the chapter/major-section level; source-page image verification, exact-edition checks, current standards cross-checks and human review remain separate gates. See research/notes/CHAPTER-SYNTHESIS-COVERAGE.md. Twenty-two bibliographic records were verified from local front matter; external records were located for the remaining two, but exact local-file matching is still open.
+
+## Quick start — use the library
+1. Open [`library/INDEX.md`](library/INDEX.md) and select the topic relevant to your project.
+2. Read the linked synthesis note and follow its source locators.
+3. Check [`RESEARCH-SOURCES.md`](RESEARCH-SOURCES.md) for current official references and version-sensitive guidance.
+4. Use [`library/KNOWLEDGE-ENTRY-TEMPLATE.md`](library/KNOWLEDGE-ENTRY-TEMPLATE.md) when adding original research or a reusable pattern.
+5. Apply templates only when useful; they are optional aids, not the product.
+6. Search the private local book corpus with `python3 scripts/search_knowledge.py "affordance"` (the corpus remains local).
+
+## Core principles
+- Start with audience, user job, context and success metric.
+- Separate standards, official guidance, research, heuristics, assumptions and experiments.
+- Choose a visual direction intentionally; avoid generic templates and decoration without purpose.
+- Design content and interaction together.
+- Accessibility, responsive behavior, privacy, security and performance are requirements.
+- Inspect rendered output and test behavior; source code alone is not proof.
+- Optimize acquisition ethically; no dark patterns or fabricated claims.
+- Record limitations and never claim a test passed unless it ran.
+
+## Knowledge domains
+1. Product thinking, discovery and user research
+2. Information architecture, interaction design and usability
+3. Visual design, typography, composition and design systems
+4. Accessibility, inclusive design and localization
+5. Frontend engineering, performance and quality assurance
+6. Content design, discoverability and ethical growth
+7. Video, motion, presentations and visual communication
+
+Software/frontend is a major knowledge domain, not a mandate to build another application.
+
+## Repository map
+
+The repository is organized around research and reusable design knowledge:
+
+- `library/`: primary reading experience, topic index, applied field guides, editorial standard and entry template
+- `research/notes/`: source-specific book notes, cross-source synthesis, chapter coverage and current-standards cross-checks
+- `research/ledger/`: bibliographic source register and evidence traceability
+- `RESEARCH-SOURCES.md`: living list of official standards and technical references
+- `docs/playbooks/`: end-to-end product/UI/UX, creative direction, content, growth, frontend and video/reel practice guides
+- `templates/`: optional briefs, audits, test plans and production checklists
+- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/`: instructions and quality automation
+- `scripts/`, `integrations/`, `benchmarks/`: optional local retrieval, agent handoff and evaluation utilities
+- `packages/`, `showcase/`, `templates/software-nextjs/`: optional implementation references; not the library's purpose
+
+## Global availability
+
+Local agent integrations are optional conveniences. The knowledge library remains readable and useful without installing an agent, running a server or using a specific framework.
+
+## Core library documents
+
+- [Knowledge library index](library/INDEX.md) — start here for topic navigation.
+- [Editorial quality standard](library/EDITORIAL-QUALITY-STANDARD.md) — evidence, claim quality and review rules.
+- [Knowledge entry template](library/KNOWLEDGE-ENTRY-TEMPLATE.md) — consistent format for new research and patterns.
+- [End-to-end design practice](docs/playbooks/END-TO-END-DESIGN-PRACTICE.md) — research through product strategy, IA, interaction, visual design, design systems, accessibility, implementation and release.
+- [Video and reels playbook](docs/playbooks/VIDEO-AND-REELS-PLAYBOOK.md) — scripting, storyboards, rights, capture, editing, audio, captions, export, publishing and measurement.
+- [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md) — actual coverage, completed work and unresolved validation.
+- [Applied design patterns and anti-patterns](research/notes/APPLIED-DESIGN-PATTERNS-AND-ANTI-PATTERNS.md) — decision-oriented patterns with trade-offs, accessibility and validation checks.
+
+## Current status
+
+UDI now has a knowledge-first charter, a topic index, a 24-source coverage map, a source register, an editorial standard and applied guides for end-to-end product/UI/UX, visual direction, interaction states, visual hierarchy, information architecture, forms, design review and video/reel production. The 24-book corpus and extracted text remain private local research inputs; public notes are original concise synthesis drafts, not exhaustive reproductions or proof that every source claim has been independently human-reviewed.
+
+Supporting code, design tokens, templates and agent adapters remain available as optional references. Their presence does not make UDI an application or guarantee that a design generated with it will be usable, accessible or visually effective. See the roadmap for remaining source-coverage, device, assistive-technology and real-user validation work.
+
+## Optional agent-assisted retrieval
+
+UDI is a personal design and creative knowledge library for the owner's projects. It is not an application, SaaS platform or generic public-sector product. Its research, source-linked synthesis and practical guides are the primary deliverable. Optional scripts and agent adapters can retrieve relevant knowledge for a project, but are not required to use the library.
+
+Generate a task-specific context pack:
+
+```bash
+python3 scripts/udi_design.py design "Describe your product and UI/UX task" \
+  --project /path/to/project --platform web --output /tmp/udi-context.md
+```
+
+Modes: `design`, `audit`, `implement`, `critique`, `research`. The pack retrieves relevant short passages from the private local book corpus, injects a bounded selection of topic-specific research syntheses, and includes the local owner design profile when present. Use `--no-profile` before sharing a pack if those preferences should not be sent to a remote AI.
+
+- `docs/DESIGN-INTELLIGENCE-ENGINE.md` — end-to-end design workflow and full UI/UX coverage.
+- `research/notes/CHAPTER-SYNTHESIS-COVERAGE.md` — source-to-note mapping for all 24 books, with evidence-scope caveats.
+- `docs/FIGMA-TOKEN-WORKFLOW.md` — DTCG token export, Tokens Studio import and read-only round-trip review.
+- `research/notes/BOOK-TO-DOMAIN-MAP.md` — how each of the 24 books contributes to design, UX, visual craft, accessibility, content or implementation.
+- `research/notes/OPERATIONAL-DESIGN-PRINCIPLES.md` — original evidence-backed design rules, locators, application guidance and validation checks.
+- `research/notes/VISUAL-CRAFT-CHAPTER-NOTES.md` and `research/notes/RESEARCH-AND-CONTENT-CHAPTER-NOTES.md` — selected source-specific notes with locator and coverage caveats.
+- `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md` and `research/notes/TYPE-AND-GRID-DETAIL-NOTES.md` — selected accessibility, frontend, typography and grid notes with locator caveats.
+- `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md` — product discovery, ethical choice architecture, reliable product state and specialist-source boundaries.
+- `research/notes/INTERACTION-CHAPTER-NOTES.md` — deeper selected evidence from Norman, Krug and About Face on affordances, errors, scanning, user goals, feedback and recovery.
+- `benchmarks/` — repeatable cross-model software design cases, paired baseline/UDI protocol and evidence-backed scoring CLI (`python3 scripts/udi_benchmark.py`).
+- `docs/AI-TOOL-ADAPTERS.md` — handoff guidance for ChatGPT, Codex, Claude Code, Gemini, Cursor, Copilot, Antigravity, Figma AI/Make, v0 and Penpot.
+- `templates/design/` — product brief, UX audit, usability test and design-system specification.
+
+Private PDFs/EPUBs, extracted text, the SQLite index, generated EPUB section index and owner profile remain local and are excluded from Git. A remote AI only receives book excerpts when the owner deliberately supplies a generated context pack.
+
+## Design tokens and Figma handoff
+
+Canonical tokens live in packages/tokens/tokens.json. Generate and verify W3C DTCG token sets for Tokens Studio with python3 scripts/figma_tokens.py export and python3 scripts/figma_tokens.py check. See the Figma token workflow at docs/FIGMA-TOKEN-WORKFLOW.md for import, theme mapping and read-only round-trip review.

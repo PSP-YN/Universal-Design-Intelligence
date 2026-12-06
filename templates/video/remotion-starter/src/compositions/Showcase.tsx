@@ -25,5 +25,5 @@ export const VerticalShowcase: React.FC = () => <AbsoluteFill style={{ backgroun
   <Sequence from={300} durationInFrames={150}><Scene background={theme.colors.ink}><StatReveal value="11,288" label="Searchable source passages" source="Local SQLite full-text index" /></Scene></Sequence>
   <Sequence from={450} durationInFrames={150}><Scene><AnimatedTitle kicker="From research to practice" title="Research. Design. Build. Validate." subtitle="Discovery, interaction, visual systems, accessibility, frontend and video production." /></Scene></Sequence>
   <Sequence from={600} durationInFrames={150}><Scene background={theme.colors.paper}><QuoteCard quote="A chapter locator is not a chapter review." attribution="UDI evidence standard" /></Scene></Sequence>
-  <Sequence from={750} durationInFrames={150}><Scene><AnimatedTitle kicker="UDI / personal knowledge library" title="Clarity over claims." subtitle="Selected syntheses. Visible limitations. Evidence before decisions." /></Scene></Sequence>
+  <Sequence from={750} durationInFrames={150}><Scene><AnimatedTitle kicker="UDI / personal knowledge library" title="Clarity over claims." subtitle="311 chapter synthesis drafts. Visible limitations. Evidence before decisions." /></Scene></Sequence>
 </AbsoluteFill>;

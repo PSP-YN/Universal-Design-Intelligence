@@ -49,12 +49,14 @@
 
 **Check:** What must the user notice, remember, infer or decide at each step? Which demand can the interface remove?
 
-## Chapter 6 — User Habits
-**Evidence:** The source's introductory overview describes Chapter 6 as covering user habits and their influence on interaction. The chapter-start heading and reliable PDF locator were not recovered in the current extracted text; no page number is asserted here.
+## Chapter 6 — Know Your Habits
+**Evidence:** PDF physical pp. 271–278. Chapter structure and body text are present in the supplied PDF text layer; pp. 273–277 contain the substantive discussion, with the conclusion on p. 278.
 
-**Synthesis status:** Provisional topic summary only. A complete chapter synthesis is withheld until the chapter text and start locator can be verified. Do not cite this provisional entry as chapter evidence.
+**Synthesis:** The chapter connects affordances and signifiers to repeated behavior. Affordances depend on the relationship between a person, an environment and their current capabilities; signifiers make possible actions easier to perceive. The author describes habit formation through cues, routines and rewards, emphasizing repetition and stable contexts. Existing habits can make familiar interface conventions easier to use, while abrupt changes can disrupt learned behavior. The chapter recommends improving established patterns rather than changing them for novelty, and introducing meaningful changes consistently with guidance and testing.
 
-**Research action:** Inspect the supplied PDF around the transition between the Chapter 5 and Chapter 7 sections, recover the Chapter 6 start and table of contents entry, then replace this provisional note with source-grounded evidence.
+**Apply:** Preserve familiar navigation and interaction conventions unless evidence supports a change. Make new behaviors discoverable with clear signifiers, contextual guidance and consistent placement. Introduce changes progressively across related flows, and test whether users understand and adopt them. Treat habit-formation timelines and behavioral claims as contextual research, not universal constants.
+
+**Check:** Does the interface use familiar cues? If a pattern changes, does the design explain the change and provide a stable path to learn it?
 
 ## Chapter 7 — Usability
 **Evidence:** PDF pp. 284–285. The chapter introduces usability as a core property of an interface.

@@ -138,7 +138,7 @@ python3 scripts/audit_source_corpus.py
 ### Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 63,161; extracted text: `research/extracted/Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.txt`
 - Existing synthesis: `research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md`, `research/notes/INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md`
-- Coverage state: **11/12 chapters synthesized; Chapter 6 remains provisional and its locator is unresolved**
+- Coverage state: **12/12 chapter syntheses drafted from the supplied 2021 first-edition PDF text and TOC; Chapter 6 text-layer locator recovered at PDF pp. 271–278; page-image and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 1 — Definition of the User Interface — PDF physical page 24; chapter heading verified in extracted text
   - Chapter 2 — The Web and Graphic User Interfaces — PDF physical page 41; chapter heading verified in extracted text
@@ -218,8 +218,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).pdf
 - Format: PDF; extracted words: 125,631; extracted text: `research/extracted/Inclusive Design for a Digital World Designing with Accessibility in Mind (Reginé M. Gilbert) (z-library.sk, 1lib.sk, z-lib.sk).txt`
-- Existing synthesis: `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`
-- Coverage state: **8/12 chapter syntheses grounded in local text; Chapters 4, 6, 8 and 12 remain TOC-only provisional entries**
+- Existing synthesis: `research/notes/INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md`, `research/notes/ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md`
+- Coverage state: **12/12 chapter syntheses drafted from the supplied 2025 second-edition PDF text and TOC; PDF text-layer physical-page locators recorded; page-image and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 3 — Accessible ≠ Inclusive: The Compliance Trap — candidate PDF physical page 19 (verify against page image)
   - Chapter 4 — Assistive Technologies and Inclusive Experiences — candidate PDF physical page 20 (verify against page image)

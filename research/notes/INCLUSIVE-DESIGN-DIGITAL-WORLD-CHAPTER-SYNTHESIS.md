@@ -32,15 +32,13 @@
 **Check:** What important barriers remain even if the checklist passes?
 
 ## Chapter 4 — Assistive Technologies and Inclusive Experiences
-<badge color="warning">TOC-only — provisional</badge>
+**Evidence:** Printed p. 135; supplied PDF physical pp. 144–190. The chapter body begins on PDF p. 144 and the next chapter begins on p. 191.
 
-**Evidence:** Printed p. 135. The publisher's contents describes assistive technology history, lived experience, screen readers, cognitive/learning differences, hearing, voice assistants and future directions. The local body text for this chapter was not recovered in the current extraction.
+**Synthesis:** The chapter distinguishes assistive technology—tools people use or adapt to meet functional needs—from adaptive features designed to make a product easier to use. It traces a continuum from nondigital aids to screen readers, braille displays, magnification, switch controls, voice interfaces and AI-supported tools. Personal stories show that availability is not the same as access: affordability, setup, training, device quality, network conditions and support determine whether a tool is usable. The discussion covers cognitive and learning differences, hearing and communication, vision and mobility, and warns that AI cannot replace human judgment or inclusive testing.
 
-**Provisional synthesis:** Assistive technology is an ecosystem of tools and strategies people use to interact with information and services. A product must work with that ecosystem rather than assume one default input, output or device. Assistive technology use is shaped by cost, configuration, environment and personal preference.
+**Apply:** Design for interoperability with assistive technologies and platform accessibility features. Support keyboard and switch operation, screen readers, zoom/reflow, captions and transcripts, text-to-speech, flexible timing, save-and-resume, and alternative input/output paths. Test with people who rely on these tools; do not rely only on simulations or automated audits. Consider cost, availability, training and support as part of the experience.
 
-**Apply:** Test with real screen readers, keyboards, magnification, voice input and other relevant tools. Avoid assuming that one assistive technology user represents all people with a disability.
-
-**Validation required:** Recover the chapter text and verify its local section/page locator before treating this as a completed chapter synthesis.
+**Check:** Can the person discover, afford, configure and reliably use the assistive path? Does the product preserve choice and control rather than assume one technology or disability profile?
 
 ## Chapter 5 — Inclusive Design Research
 **Evidence:** Printed p. 191; local PDF text locator 191. The chapter asks what changes when teams design with people rather than for them, and frames inclusive research as a relationship requiring humility, accountability and care.
@@ -52,15 +50,13 @@
 **Check:** Could someone be excluded by the recruitment, method, venue, technology or researcher's assumptions?
 
 ## Chapter 6 — Building Inclusion with Information Architecture and Design Systems
-<badge color="warning">TOC-only — provisional</badge>
+**Evidence:** Printed p. 233; supplied PDF physical pp. 226–255. The chapter begins on PDF p. 226; Chapter 7 begins on p. 256.
 
-**Evidence:** Printed p. 233. The publisher's contents identifies information architecture, design systems and inclusive structures as the chapter focus. The local body text for this chapter was not recovered in the current extraction.
+**Synthesis:** The chapter uses a fruit-categorization exercise to show that information architecture (IA) is the deliberate organization, labeling and structuring of information. IA must reflect how people understand categories, support multiple routes to content, and avoid making users infer hidden taxonomies. Navigation, search, headings, labels and content chunks form one connected wayfinding system. Systems thinking then connects content, design, technology, operations and constraints: accessibility failures often emerge from interactions between teams and decisions rather than a single component. Design systems translate this structure into reusable components and tokens, with documentation, governance and testing that preserve accessible behavior as products scale.
 
-**Provisional synthesis:** Inclusive information architecture makes content and navigation understandable across abilities, languages and contexts. Design systems can scale accessible patterns when semantics, focus, contrast, content and component states are built into shared foundations.
+**Apply:** Test labels and categories with representative users; make navigation and search complementary; preserve clear headings, landmarks, skip paths and predictable page structure. Build accessibility into component contracts and tokens: keyboard operation, screen-reader semantics, focus states, contrast, text resizing, alt-text guidance, form labels, error handling, timing and input alternatives. Establish contribution, review, deprecation and release rules for the design system. Automate repeatable checks but retain manual and assistive-technology testing.
 
-**Apply:** Include accessibility requirements in component contracts, content models, navigation patterns and design tokens. Document keyboard and assistive-technology behavior, not only visual variants.
-
-**Validation required:** Recover the chapter text and verify its local section/page locator before treating this as a completed chapter synthesis.
+**Check:** Can users predict where information lives and reach it through more than one sensible route? Does every shared component carry tested accessibility behavior and clear usage guidance?
 
 ## Chapter 7 — Usability Testing: Listening, Learning, and Building Trust
 **Evidence:** Printed p. 269; local PDF text locator 256. The opening uses a travel/navigation story to show how unfamiliar systems and language can create disorientation, and frames testing as listening and learning.
@@ -72,15 +68,13 @@
 **Check:** Did the session make it safe for participants to reveal barriers? Were their strategies and preferences respected?
 
 ## Chapter 8 — Building Inclusive Systems: From Planning to Implementation
-<badge color="warning">TOC-only — provisional</badge>
+**Evidence:** Printed p. 305; supplied PDF physical pp. 284–307 for the chapter body, followed by references on pp. 308–311. Chapter 9 begins on p. 312.
 
-**Evidence:** Printed p. 305. The publisher's contents identifies planning, organizational inclusion and implementation as the chapter focus. The local body text for this chapter was not recovered in the current extraction.
+**Synthesis:** The chapter frames organizational accessibility as a system that must be cultivated through planning, leadership, advocacy, investment, research and implementation. It discusses business and human outcomes, the role of disabled participants in product testing, examples of organizational programs, and the need to move from isolated champions to shared responsibility. AI and automation can assist with audits and workflows but cannot build trust, make accountable decisions or replace testing with people. Design systems provide a scalable foundation when accessible components, tests, documentation and training are maintained. Implementation requires policies, baselines, audits, a mix of automated and manual testing, defined ownership and process changes. A calendar-flow case study shows how launch pressure and missing keyboard/screen-reader support can exclude a team; pausing release and changing the definition of done turns a defect into organizational learning.
 
-**Provisional synthesis:** Inclusive systems require planning, ownership and implementation practices that persist beyond a single feature. Accessibility should be embedded in procurement, roadmaps, design systems, engineering, QA and governance.
+**Apply:** Assign accountable owners and budgets; include disabled users in discovery and validation; define accessibility acceptance criteria and remediation SLAs; incorporate checks into planning, design reviews, code review, CI, QA and release gates. Combine automated scanning with keyboard, screen-reader, zoom and human usability testing. Maintain accessible component libraries and training, measure recurring defects and adoption, and give teams authority to stop releases when critical barriers remain.
 
-**Apply:** Define accessibility ownership, acceptance criteria, budgets, review gates and remediation paths. Connect design and engineering standards to the product's actual release process.
-
-**Validation required:** Recover the chapter text and verify its local section/page locator before treating this as a completed chapter synthesis.
+**Check:** Is accessibility a named, resourced part of the delivery system, or an optional task delegated to one specialist? Can the organization detect, prioritize, fix and prevent barriers across an entire journey?
 
 ## Chapter 9 — Designing for a Connected World
 **Evidence:** Printed p. 339; local PDF text locator 312. The chapter examines mobile and connected experiences, regional perspectives, global accessibility laws and designing with dignity rather than compliance alone.
@@ -110,15 +104,13 @@
 **Check:** Can people both consume and create content, and participate in the surrounding community?
 
 ## Chapter 12 — Beyond the Web, Innovation, the Future, and You!
-<badge color="warning">TOC-only — provisional</badge>
+**Evidence:** Printed p. 473; supplied PDF physical pp. 422–455 for the chapter body, with references beginning on p. 456. The chapter covers physical/digital environments, kiosks, autonomous vehicles, voice interfaces, inclusive community infrastructure, brain-computer interfaces, extended reality, multilingual design and community testing.
 
-**Evidence:** Printed p. 473. The publisher's contents describes entertainment, global accessibility, inclusive inputs/outputs and future directions. The local body text for this chapter was not recovered in the current extraction.
+**Synthesis:** Inclusion extends beyond web pages into public infrastructure, transport, education, healthcare, entertainment and emerging interfaces. The chapter's examples show that kiosks need accessible reach, tactile/voice alternatives, audio output, contrast and recovery feedback; autonomous vehicles must account for riders who cannot use a default touchscreen; voice systems need multilingual support, flexible response and privacy controls. Community spaces such as Enabling Village illustrate inclusion as an ecosystem of architecture, services, programs and leadership. The discussion of brain-computer interfaces and XR asks teams to consider access before technologies become entrenched. Localization and community-led testing are not finishing touches: language, infrastructure and local context shape whether a system is usable. Open-source accessible design systems and user testing platforms can help, but only when guided by real community input.
 
-**Provisional synthesis:** Inclusive design applies across physical and digital environments, mixed-reality experiences, voice, media and future interaction models. Every new input or output channel creates new opportunities and barriers.
+**Apply:** Map all inputs, outputs and environmental constraints for a service, not just its screen. Provide multimodal and adjustable controls, clear feedback, accessible physical reach, privacy-preserving defaults and fallback paths. Co-design with disability communities, support localization and low-bandwidth conditions, test with disabled users early, and scrutinize emerging AI/XR/BCI claims for safety, consent, privacy and actual user benefit. Treat laws and standards as a baseline and re-check current official requirements before implementation.
 
-**Apply:** Evaluate the complete input/output system, not only a web page. Include people with disabilities when exploring emerging technologies and define accessible fallbacks before launch.
-
-**Validation required:** Recover the chapter text and verify its local section/page locator before treating this as a completed chapter synthesis.
+**Check:** Who cannot use the default interaction? Are alternatives equally effective, dignified and private? Have affected communities shaped the design before launch rather than being asked to validate it afterward?
 
 ## Cross-chapter synthesis
 
@@ -132,6 +124,6 @@
 ## Evidence boundaries
 
 - The supplied source is the second edition, 2025. The publisher lists 12 chapters and printed-page ranges; see the official edition record and contents at Springer.
-- Eight chapter openings have local extracted-text evidence and locators. Chapters 4, 6, 8 and 12 are TOC-only provisional entries because the local text extraction did not recover their chapter bodies.
+- All 12 chapter openings and bodies have local extracted-text evidence. Chapters 4, 6, 8 and 12 were recovered from the extracted PDF text and are now synthesized with physical-page locators. The locator positions are text-layer checked; page-image verification remains outstanding.
 - This is not a full review of all examples, exercises, figures or appendices.
 - Validate current legal and standards requirements independently; the book's discussion does not replace legal advice or current WCAG 2.2 conformance work.

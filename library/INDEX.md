@@ -76,16 +76,21 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [AI benchmark status](../docs/validation/AI-BENCHMARK-STATUS.md) — what is tested and what is still required for a human-reviewed comparison.
 
 ## Source-specific chapter syntheses
-- [A Web for Everyone — 12-chapter synthesis](../research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md)\n- [Inclusive Design for a Digital World — eight chapter syntheses](../research/notes/INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md) — inclusive design and accessible UX; scan-page locators remain candidates.
+- [A Web for Everyone — 12-chapter synthesis](../research/notes/A-WEB-FOR-EVERYONE-CHAPTER-SYNTHESIS.md)
+- [Inclusive Design for a Digital World — 12-chapter synthesis](../research/notes/INCLUSIVE-DESIGN-DIGITAL-WORLD-CHAPTER-SYNTHESIS.md) — all chapter bodies now synthesized; physical-page locators are text-layer checked, not image-verified.
 - [The Design of Everyday Things — seven-chapter synthesis](../research/notes/DESIGN-OF-EVERYDAY-THINGS-CHAPTER-SYNTHESIS.md) — Norman's supplied 1990 edition; OCR locators remain provisional.
-- [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)\n- [Mapping Experiences — 14-chapter synthesis](../research/notes/MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md)\n- [Lean UX — 19-chapter synthesis](../research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md)\n- [Content Design — 10-chapter synthesis](../research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md)
+- [About Face — 21-chapter synthesis](../research/notes/ABOUT-FACE-CHAPTER-SYNTHESIS.md)
+- [Mapping Experiences — 14-chapter synthesis](../research/notes/MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md)
+- [Lean UX — 19-chapter synthesis](../research/notes/LEAN-UX-CHAPTER-SYNTHESIS.md)
+- [Content Design — 10-chapter synthesis](../research/notes/CONTENT-DESIGN-CHAPTER-SYNTHESIS.md)
 - [CSS: The Definitive Guide — 21-chapter synthesis](../research/notes/CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md)
 - [Don't Make Me Think, Revisited — 13-chapter synthesis](../research/notes/DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md)
-- [Designing User Interfaces — 11 chapter syntheses](../research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md) — Chapter 6 is provisional.
+- [Designing User Interfaces — 12-chapter synthesis](../research/notes/DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md) — Chapter 6 now has a PDF text-layer locator at pp. 271–278; page-image review remains open.
 - [Learning React — 12-chapter synthesis](../research/notes/LEARNING-REACT-CHAPTER-SYNTHESIS.md)
 - [Web Performance in Action — 12-chapter synthesis](../research/notes/WEB-PERFORMANCE-IN-ACTION-CHAPTER-SYNTHESIS.md)
 - [Strategic Writing for UX — nine-chapter synthesis](../research/notes/STRATEGIC-WRITING-UX-CHAPTER-SYNTHESIS.md)
-- [Observing the User Experience — 19-chapter synthesis](../research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md)\n- [The Mom Test — eight-chapter synthesis](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md)
+- [Observing the User Experience — 19-chapter synthesis](../research/notes/OBSERVING-UX-CHAPTER-SYNTHESIS.md)
+- [The Mom Test — eight-chapter synthesis](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md)
 - [Refactoring UI — nine-section synthesis](../research/notes/REFRACTORING-UI-CHAPTER-NOTES.md)
 ## Video and motion assets
 - [UDI library introduction reel (MP4)](../media/reels/udi-library-intro-vertical.mp4)
@@ -99,3 +104,6 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 - [Thinking with Types — chapter synthesis](../research/notes/THINKING-WITH-TYPES-CHAPTER-SYNTHESIS.md)
 - [Grid Systems in Graphic Design — major-section synthesis](../research/notes/GRID-SYSTEMS-IN-GRAPHIC-DESIGN-CHAPTER-SYNTHESIS.md)
 - [Making and Breaking the Grid — chapter synthesis](../research/notes/MAKING-AND-BREAKING-THE-GRID-CHAPTER-SYNTHESIS.md)
+
+## Applied patterns and decision aids
+- [Applied design patterns and anti-patterns](../research/notes/APPLIED-DESIGN-PATTERNS-AND-ANTI-PATTERNS.md) — IA, navigation, onboarding, forms, search, dashboards, responsive behavior, motion, localization and recovery, with validation criteria.

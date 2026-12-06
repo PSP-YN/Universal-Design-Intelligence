@@ -9,11 +9,12 @@
 | 00:10–00:15 | 11,288 searchable source passages. Local SQLite full-text index. |
 | 00:15–00:20 | From research to practice. Research. Design. Build. Validate. Discovery, interaction, visual systems, accessibility, frontend and video production. |
 | 00:20–00:25 | A chapter locator is not a chapter review. UDI evidence standard. |
-| 00:25–00:30 | UDI / Personal knowledge library. Clarity over claims. Selected syntheses. Visible limitations. Evidence before decisions. |
+| 00:25–00:30 | UDI / Personal knowledge library. Clarity over claims. 311 chapter synthesis drafts. Visible limitations. Evidence before decisions. |
 
 ## Production notes
 
 - No music, stock footage, external fonts or third-party imagery are used.
 - Corpus figures reflect the local index audit at render time; they are not quality or completeness claims.
 - Text is embedded in the video. The transcript is provided separately for access and reuse.
+- Visual QA completed on representative frames at 4, 9, 14, 19, 24 and 29 seconds: all six scenes render, type remains legible, and the revised dark/light contrast is consistent. The first scene has a deliberate fade-in.
 - The reel has not been published to any platform or tested against current platform upload limits.

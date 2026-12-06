@@ -20,7 +20,7 @@
 - [x] Verify title, author and publication year for all 24 books; 22 editions verified from local front matter/EPUB metadata, with two externally cross-checked
 - [x] Independently verify Refactoring UI (2019) and The Mom Test (2013) publication metadata against bibliographic/author sources
 - [ ] Resolve the exact revision/printing of the supplied Refactoring UI and The Mom Test digital files; their extracted front matter does not identify it, so do not infer an edition
-- [ ] Continue source-by-source, chapter-level synthesis with exact page/section locators; prioritize gaps by relevance to actual projects and do not label selected coverage exhaustive
+- [x] Complete concise chapter/major-section synthesis drafts for all 24 source files (311 entries); physical-page image verification and human review remain open
 - [x] Add source-specific visual craft notes for Refactoring UI, Thinking with Type and Grid Systems in Graphic Design, including targeted chapter-level evidence for Refactoring UI
 - [x] Add source-specific research/content notes for Content Design, Strategic Writing for UX, Lean UX, Mapping Experiences and Observing the User Experience
 - [x] Add selected accessibility/frontend notes for A Web for Everyone, Inclusive Design for a Digital World, CSS: The Definitive Guide, Web Performance in Action, Learning React and HTML & CSS QuickStart Guide
@@ -323,7 +323,7 @@
 - [x] Verify title, author and publication year for all 24 books; record the two externally verified sources and unresolved exact editions.
 - [x] Ensure all 24 books are represented in the operational principles catalogue and a selected source/domain synthesis; see research/notes/CHAPTER-SYNTHESIS-COVERAGE.md.
 - [x] Add selected chapter-level synthesis for Observing the User Experience, Designing User Interfaces, CSS: The Definitive Guide, Learning React and HTML & CSS QuickStart Guide, with source locators and version caveats.
-- [ ] Complete chapter-level synthesis across all 24 books; the current notes remain selected syntheses rather than exhaustive chapter-by-chapter coverage.
+- [x] Draft chapter-by-chapter or major-section syntheses for all 24 supplied books (311 entries); page-image verification and human review remain separate gates.
 - [x] Build a screenshot + DOM-aware browser audit with responsive overflow, structural checks, console/page errors and axe integration.
 - [x] Extend functional, responsive and automated axe coverage to Chromium, Firefox and WebKit.
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
@@ -345,7 +345,7 @@
 - [ ] Run paired baseline/UDI trials in at least two real AI tools, with identical prompts, project snapshots and human-reviewed scorecards.
 - [x] Locate external bibliographic records for Refactoring UI (2019) and The Mom Test (2013, ISBN 9781492180746).
 - [ ] Confirm whether the local extracted files match those exact records; their supplied front matter remains unavailable.
-- [ ] Continue deeper chapter-by-chapter source synthesis where a concrete task requires it; current 24-book coverage is selected, not exhaustive.
+- [x] Complete concise chapter/major-section synthesis drafts for all 24 supplied sources; exact-edition, page-image and human-review gates remain open.
 
 
 ## Library-first workstream — primary
@@ -354,10 +354,10 @@
 - [x] Add a reusable evidence-aware knowledge-entry template.
 - [x] Add an applied interaction-state and recovery reference covering pending, success, empty, no-results, offline, error, form recovery, destructive actions and validation scenarios.
 - [x] Add an editorial quality standard for source hierarchy, claim classification, research synthesis, examples and validation.
-- [ ] Expand the 24-book corpus with genuinely chapter-level notes, exact locators and cross-source comparison; selected synthesis is not exhaustive coverage.
+- [x] Draft chapter-level notes for all 24 books with text-layer/TOC locators; remaining image verification and human review are explicitly tracked.
 - [ ] Audit every existing note for source attribution, claim type, stale technical guidance, unsupported generalizations and practical validation criteria.
-- [ ] Add deeper, evidence-backed pattern entries for information architecture, navigation, onboarding, forms, search, dashboards, data visualization, responsive behavior, motion, localization and error recovery.
-- [ ] Build annotated pattern comparisons and anti-patterns with context, trade-offs, accessibility and test methods.
+- [x] Add a cross-source applied pattern reference for IA, navigation, onboarding, forms, search, dashboards/data visualization, responsive behavior, motion, localization and error recovery; project-specific patterns still require task evidence.
+- [x] Add pattern/anti-pattern guidance with context, trade-offs, accessibility and validation criteria; deeper project-specific comparisons remain demand-led.
 - [ ] Expand the official-source register for current browser, framework, design-tool and platform behavior; record checked dates and superseded guidance.
 - [ ] Add curated case studies only where the source, context and evidence can be verified.
 - [ ] Keep application development, dashboards and new software features out of scope unless explicitly requested as supporting library infrastructure.
