@@ -12,7 +12,7 @@ python3 scripts/audit_source_corpus.py
 - Extracted words recorded in index: **2,445,549**
 - Searchable passages: **11,288**
 - SQLite integrity: **ok**
-- Chapter/section locators detected: **250**
+- Chapter/section locators detected: **254**
 - Sources missing a file or extraction: **0**
 - Sources requiring manual TOC transcription: **0**
 
@@ -119,17 +119,21 @@ python3 scripts/audit_source_corpus.py
 
 ### Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 227,806; extracted text: `research/extracted/Designing_Data_Intensive_Applications_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md`, `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
+- Coverage state: **12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
-  - Chapter 1 — Reliable, Scalable, and — candidate PDF physical page 25 (verify against page image)
-  - Chapter 2 — Data Models and Query Languages — candidate PDF physical page 49 (verify against page image)
-  - Chapter 3 — Storage and Retrieval — candidate PDF physical page 91 (verify against page image)
-  - Chapter 5 — Replication — candidate PDF physical page 173 (verify against page image)
-  - Chapter 7 — Transactions — candidate PDF physical page 243 (verify against page image)
-  - Chapter 8 — The Trouble with Distributed Systems — candidate PDF physical page 295 (verify against page image)
-  - Chapter 10 — Batch Processing — candidate PDF physical page 411 (verify against page image)
-  - Chapter 12 — The Future of Data Systems — candidate PDF physical page 511 (verify against page image)
+  - Chapter 1 — Reliable, Scalable, and Maintainable Applications — TOC printed p. 3
+  - Chapter 2 — Data Models and Query Languages — TOC printed p. 27
+  - Chapter 3 — Storage and Retrieval — TOC printed p. 69
+  - Chapter 4 — Encoding and Evolution — TOC printed p. 111
+  - Chapter 5 — Replication — TOC printed p. 151
+  - Chapter 6 — Partitioning — TOC printed p. 199
+  - Chapter 7 — Transactions — TOC printed p. 221
+  - Chapter 8 — The Trouble with Distributed Systems — TOC printed p. 273
+  - Chapter 9 — Consistency and Consensus — TOC printed p. 321
+  - Chapter 10 — Batch Processing — TOC printed p. 389
+  - Chapter 11 — Stream Processing — TOC printed p. 439
+  - Chapter 12 — The Future of Data Systems — TOC printed p. 489
 
 ### Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 63,161; extracted text: `research/extracted/Designing_User_Interfaces_Exploring_U_z_library_sk,_1lib_sk,.txt`
@@ -285,8 +289,8 @@ python3 scripts/audit_source_corpus.py
 
 ### Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.pdf
 - Format: PDF; extracted words: 112,559; extracted text: `research/extracted/Nudge_Richard_H_Thaler,_Cass_R_Sun_z_library_sk,_1lib_sk,.txt`
-- Existing synthesis: `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
-- Coverage state: **Selected source synthesis exists; chapter-level coverage is partial**
+- Existing synthesis: `research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md`, `research/notes/PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md`
+- Coverage state: **15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open**
 - Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):
   - Chapter 8 — Econs and Humans: Why Nudges Can Help — candidate PDF physical page 24 (verify against page image)
 

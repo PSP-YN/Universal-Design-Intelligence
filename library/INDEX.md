@@ -90,3 +90,6 @@ Templates and implementation assets are secondary. The research, reasoning, evid
 ## Video and motion assets
 - [UDI library introduction reel (MP4)](../media/reels/udi-library-intro-vertical.mp4)
 - [Reel transcript](../media/reels/udi-library-intro-vertical-transcript.md)
+
+- [Designing Data-Intensive Applications — chapter synthesis](../research/notes/DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md)
+- [Nudge: The Final Edition — chapter synthesis](../research/notes/NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md)

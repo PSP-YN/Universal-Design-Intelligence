@@ -18,6 +18,19 @@ WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','E
 HEAD = re.compile(r'^\s*(CHAPTER|Chapter)\s+([A-Z]+|\d+|[IVX]+)\s*[:.]?\s*(.*?)\s*$', re.I)
 
 MANUAL_TOC = {
+ 'Designing_Data_Intensive_Applications': [
+  ('Chapter 1 — Reliable, Scalable, and Maintainable Applications','TOC printed p. 3'),
+  ('Chapter 2 — Data Models and Query Languages','TOC printed p. 27'),
+  ('Chapter 3 — Storage and Retrieval','TOC printed p. 69'),
+  ('Chapter 4 — Encoding and Evolution','TOC printed p. 111'),
+  ('Chapter 5 — Replication','TOC printed p. 151'),
+  ('Chapter 6 — Partitioning','TOC printed p. 199'),
+  ('Chapter 7 — Transactions','TOC printed p. 221'),
+  ('Chapter 8 — The Trouble with Distributed Systems','TOC printed p. 273'),
+  ('Chapter 9 — Consistency and Consensus','TOC printed p. 321'),
+  ('Chapter 10 — Batch Processing','TOC printed p. 389'),
+  ('Chapter 11 — Stream Processing','TOC printed p. 439'),
+  ('Chapter 12 — The Future of Data Systems','TOC printed p. 489')],
  'CSS_The_Definitive_Guide': [
   ('Chapter 1 — CSS Fundamentals','PDF physical page 15; chapter heading verified in extracted text'),
   ('Chapter 2 — Selectors','PDF physical page 43; chapter heading verified in extracted text'),
@@ -92,6 +105,8 @@ MANUAL_TOC = {
 CHAPTER_SYNTHESIS_STATE = {
  'Inclusive Design for a Digital World': '8/12 chapter syntheses grounded in local text; Chapters 4, 6, 8 and 12 remain TOC-only provisional entries',
 
+ 'Designing_Data_Intensive_Applications': '12/12 chapter syntheses drafted from the supplied first-edition text and TOC; printed-page chapter starts transcribed; current implementation cross-checks and human review remain open',
+ 'Nudge_': '15/15 chapter syntheses drafted from the supplied final-edition text and TOC; chapter-level locators recorded; page-image verification and human review remain open',
  'Observing_the_user_experience': '19/19 chapter syntheses drafted; PDF text-layer locators checked; page-image verification and human review remain open',
 
  'Mapping Experiences': '14/14 chapter syntheses drafted; exact EPUB section locators verified; human review remains open',
@@ -116,7 +131,7 @@ NOTE_MAP = {
  'About_Face': ['ABOUT-FACE-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'CSS_The_Definitive_Guide': ['CSS-DEFINITIVE-GUIDE-CHAPTER-SYNTHESIS.md','FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-CSS-STANDARDS-CROSSCHECK.md'],
  'Content Design': ['CONTENT-DESIGN-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
- 'Designing_Data_Intensive_Applications': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Designing_Data_Intensive_Applications': ['DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md','PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Designing_User_Interfaces': ['DESIGNING-USER-INTERFACES-CHAPTER-SYNTHESIS.md','INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md'],
  'Dont_Make_Me_Think': ['DONT-MAKE-ME-THINK-CHAPTER-SYNTHESIS.md','INTERACTION-CHAPTER-NOTES.md'],
  'Grid_systems': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
@@ -126,7 +141,7 @@ NOTE_MAP = {
  'Learning_React': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
  'Making_and_Breaking': ['TYPE-AND-GRID-DETAIL-NOTES.md'],
  'Mapping Experiences': ['MAPPING-EXPERIENCES-CHAPTER-SYNTHESIS.md','RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
- 'Nudge_': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Nudge_': ['NUDGE-FINAL-EDITION-CHAPTER-SYNTHESIS.md','PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
  'Observing_the_user_experience': ['OBSERVING-UX-CHAPTER-SYNTHESIS.md','USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
  'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
  'Strategic Writing': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
