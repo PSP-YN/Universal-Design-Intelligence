@@ -50,6 +50,7 @@
 - [x] Make narrow-screen data tables readable and keyboard-scrollable, with a visible scroll hint.
 - [x] Add per-engine Linux screenshot baselines for the landing page, workspace desktop/mobile and keyboard-open mobile navigation in Chromium, Firefox and WebKit.
 - [x] Expand visual baselines to component theme controls in light and dark/high-contrast modes and an open dialog; manual screen-reader/physical-device validation remains open.
+- [x] Add a secure integration architecture guide and searchable documentation-portal entry; provider-specific runnable examples and security tests remain open
 - [ ] Add integration examples for forms, auth, data fetching and server actions with security tests
 - [x] Define versioned local tarball distribution, SemVer/changelog policy, packed-consumer verification and a release checklist; npm registry publication remains an explicit future decision
 - [ ] Manual keyboard-only, screen-reader and user task evaluation
