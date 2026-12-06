@@ -57,3 +57,14 @@ This is the entry point to the knowledge corpus. Use the topic map to locate a d
 - [Academic mini-project kit](../templates/academic-mini-project/README.md)
 
 Templates and implementation assets are secondary. The research, reasoning, evidence and decision guidance are the library's core.
+
+## Source-specific chapter synthesis
+- [The Mom Test — eight chapter notes](../research/notes/THE-MOM-TEST-CHAPTER-NOTES.md) — customer-discovery questions, evidence quality, commitments, recruiting and learning operations.
+- [Refactoring UI — chapter/section notes](../research/notes/REFRACTORING-UI-CHAPTER-NOTES.md) — visual craft, hierarchy, layout, typography, color, imagery and finishing detail.
+
+## Research traceability
+- [24-source chapter locator register](../research/notes/CHAPTER-LOCATOR-REGISTER.md) — source-by-source chapter/section locators and coverage status.
+- [Source identity and edition audit](../research/notes/SOURCE-IDENTITY-AND-EDITION-AUDIT.md) — separates confirmed work identity from unverified digital edition provenance.
+- [Owner acceptance test](../docs/validation/OWNER-ACCEPTANCE-TEST.md) — task-based validation of the personal knowledge library.
+- [Accessibility and device validation](../docs/validation/ACCESSIBILITY-AND-DEVICE-VALIDATION.md) — reading-surface and assistive-technology test protocol.
+- [AI benchmark status](../docs/validation/AI-BENCHMARK-STATUS.md) — what is tested and what is still required for a human-reviewed comparison.

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Audit the private UDI source corpus and build a non-copyrighted chapter locator register.
+
+The report stores bibliographic identifiers, chapter headings, file/section locators,
+coverage state and integrity checks only. It never copies book body text into Git.
+"""
+from __future__ import annotations
+import argparse, re, sqlite3, subprocess, zipfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / 'research' / 'udi-knowledge.sqlite3'
+OUT = ROOT / 'research' / 'notes' / 'CHAPTER-LOCATOR-REGISTER.md'
+OCR_DIR = ROOT / 'research' / 'extracted' / 'don-norman-ocr'
+ROMANS = {'I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'}
+WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'}
+HEAD = re.compile(r'^\s*(CHAPTER|Chapter)\s+([A-Z]+|\d+|[IVX]+)\s*[:.]?\s*(.*?)\s*$', re.I)
+
+MANUAL_TOC = {
+ 'About_Face': [
+  ('CH 1 — A Design Process for Digital Products','TOC printed p. 3'),('CH 2 — Understanding the Problem: Design Research','TOC printed p. 31'),('CH 3 — Modeling Users: Personas and Goals','TOC printed p. 61'),('CH 4 — Setting the Vision: Scenarios and Design Requirements','TOC printed p. 101'),('CH 5 — Designing the Product: Framework and Refinement','TOC printed p. 119'),('CH 6 — Creative Teamwork','TOC printed p. 145'),('CH 7 — A Basis for Good Product Behavior','TOC printed p. 167'),('CH 8 — Digital Etiquette','TOC printed p. 179'),('CH 9 — Platform and Posture','TOC printed p. 205'),('CH 10 — Optimizing for Intermediates','TOC printed p. 237'),('CH 11 — Orchestration and Flow','TOC printed p. 249'),('CH 12 — Reducing Work and Eliminating Excise','TOC printed p. 271'),('CH 13 — Metaphors, Idioms, and Affordances','TOC printed p. 299'),('CH 14 — Rethinking Data Entry, Storage, and Retrieval','TOC printed p. 325'),('CH 15 — Preventing Errors and Informing Decisions','TOC printed p. 357'),('CH 16 — Designing for Different Needs','TOC printed p. 379'),('CH 17 — Integrating Visual Design','TOC printed p. 405'),('CH 18 — Designing for the Desktop','TOC printed p. 435'),('CH 19 — Designing for Mobile and Other Devices','TOC printed p. 507'),('CH 20 — Designing for the Web','TOC printed p. 569'),('CH 21 — Design Details: Controls and Dialogs','TOC printed p. 589')],
+ 'Grid_systems': [
+  ('The book; Grid and design philosophy; The typographic grid; Purpose of the grid','TOC section headings; page numbers not legible in supplied scan'),
+  ('Sizes of paper; Typographic measuring system; Typeface alphabets; Width of column; Leading; Margin proportions; Page numbers; Body and display faces','TOC section headings; page numbers not legible in supplied scan'),
+  ('Construction of the type area; Construction of the grid','TOC section headings; page numbers not legible in supplied scan'),
+  ('Type and picture area with 8, 20 and 32 grid fields','TOC section headings; page numbers not legible in supplied scan'),
+  ('Photography, illustration and solid tint in the grid system','TOC printed p. 101 for solid tint; preceding entries lack legible page numbers'),
+  ('Practical examples','TOC printed p. 104'),('The grid system in corporate identity','TOC printed p. 133'),('The grid in three-dimensional design','TOC printed p. 141'),('Examples of exhibitions','TOC printed p. 149'),('Systems of order in ancient and modern times','TOC printed p. 158'),('Concluding remarks','TOC printed p. 174')],
+ 'Refactoring_UI': [
+  ('Starting from Scratch','TOC printed p. 6'),('Hierarchy is Everything','TOC printed p. 29'),('Layout and Spacing','TOC printed p. 55'),('Designing Text','TOC printed p. 87'),('Working with Color','TOC printed p. 118'),('Creating Depth','TOC printed p. 149'),('Working with Images','TOC printed p. 173'),('Finishing Touches','TOC printed p. 191'),('Leveling Up','TOC printed p. 215')],
+ 'The_Design_of_Everyday': [
+  ('Chapter One — The Psychopathology of Everyday Things','OCR heading; verify against scanned page image'),('Chapter Two — The Psychology of Everyday Actions','OCR heading; verify against scanned page image'),('Chapter Three — Knowledge in the Head and in the World','OCR heading; verify against scanned page image'),('Chapter Four — Knowing What to Do','OCR heading; verify against scanned page image'),('Chapter Five — To Err Is Human','OCR heading; verify against scanned page image'),('Chapter Six — The Design Challenge','OCR heading; verify against scanned page image'),('Chapter Seven — User-Centered Design','OCR heading; verify against scanned page image')],
+ 'The_Mom_Test': [
+  ('Chapter One — The Mom Test','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Two — Avoiding Bad Data','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Three — Asking Important Questions','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Four — Keeping It Casual','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Five — Commitment and Advancement','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Six — Finding Conversations','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Seven — Choosing Your Customers','Body heading; supplied PDF has no usable title/copyright page'),('Chapter Eight — Running the Process','Body heading; supplied PDF has no usable title/copyright page')],
+ 'Strategic Writing': [
+  ('Chapter 1 — Why: Meet the Goals of People and the Organization','TOC printed p. 1'),('Chapter 2 — Voice: They Recognize You','TOC printed p. 15'),('Chapter 3 — Conversation for Content-First Design','TOC printed p. 37'),('Chapter 4 — Apply UX Text Patterns','TOC printed p. 47'),('Chapter 5 — Edit, Because They Didn’t Go There to Read','TOC printed p. 93'),('Chapter 6 — Measuring UX Content Effectiveness','TOC printed p. 103'),('Chapter 7 — Tools of the UX Writing Trade','TOC printed p. 137'),('Chapter 8 — A 30/60/90-Day Plan','TOC printed p. 149'),('Chapter 9 — What to Do First','TOC printed p. 163')],
+ 'Web_Performance': [
+  ('Chapter 1 — Understanding web performance','TOC printed p. 1'),('Chapter 2 — Using assessment tools','TOC printed p. 22'),('Chapter 3 — Optimizing CSS','TOC printed p. 51'),('Chapter 4 — Understanding critical CSS','TOC printed p. 83'),('Chapter 5 — Making images responsive','TOC printed p. 102'),('Chapter 6 — Going further with images','TOC printed p. 130'),('Chapter 7 — Faster fonts','TOC printed p. 164'),('Chapter 8 — Keeping JavaScript lean and fast','TOC printed p. 196'),('Chapter 9 — Boosting performance with service workers','TOC printed p. 223'),('Chapter 10 — Fine-tuning asset delivery','TOC printed p. 242'),('Chapter 11 — Looking to the future with HTTP/2','TOC printed p. 274'),('Chapter 12 — Automating optimization with gulp','TOC printed p. 303')],
+ 'Thinking_with_Type': [
+  ('Letter; Enlightenment and Abstraction; Monster Fonts; Reform and Revolution; Type as Program; Type as Narrative; Back to Work','TOC printed pp. 10–32'),('Anatomy; Size; Scale; Type Classification; Type Families; Superfamilies; Capitals and Small Capitals; Mixing Typefaces; Numerals; Punctuation; Ornaments; Lettering; Logotypes and Branding; Typefaces on Screen; Bitmap Typefaces; Typeface Design; Modular Letterforms; Font Formats; Font Licensing','TOC printed pp. 36–82'),('Text; Spacing; Linearity; Kerning; Tracking; Line Spacing; Alignment; Vertical Text; Marking Paragraphs; Hierarchy','TOC printed pp. 84–132'),('Grid; Dividing Space; Grid as Program; Return to Universals; Golden Section; Multicolumn Grid; Modular Grid; Data Tables','TOC printed pp. 148–204'),('Spaces and Punctuation; Editing; Editing Hard Copy; Editing Soft Copy; Proofreading; Free Advice','TOC printed pp. 208–218')]
+}
+
+NOTE_MAP = {
+ 'A_Web_for_Everyone': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md','RESEARCH-ADDENDUM-ACCESSIBILITY-CONTENT-GRID-PERFORMANCE.md'],
+ 'About_Face': ['INTERACTION-CHAPTER-NOTES.md'],
+ 'CSS_The_Definitive_Guide': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-CSS-STANDARDS-CROSSCHECK.md'],
+ 'Content Design': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Designing_Data_Intensive_Applications': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Designing_User_Interfaces': ['INTERFACE-PATTERNS-AND-PROTOTYPING-CHAPTER-NOTES.md'],
+ 'Dont_Make_Me_Think': ['INTERACTION-CHAPTER-NOTES.md'],
+ 'Grid_systems': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
+ 'HTML_CSS_QuickStart': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
+ 'Inclusive Design': ['ACCESSIBILITY-AND-FRONTEND-ENGINEERING-NOTES.md'],
+ 'Lean_UX': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Learning_React': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md'],
+ 'Making_and_Breaking': ['TYPE-AND-GRID-DETAIL-NOTES.md'],
+ 'Mapping Experiences': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'Nudge_': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Observing_the_user_experience': ['USER-RESEARCH-METHODS-CHAPTER-NOTES.md'],
+ 'Refactoring_UI': ['REFRACTORING-UI-CHAPTER-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
+ 'Strategic Writing': ['RESEARCH-AND-CONTENT-CHAPTER-NOTES.md'],
+ 'The_Design_of_Everyday': ['INTERACTION-CHAPTER-NOTES.md'],
+ 'The_Elements_of_Typographic': ['TYPE-AND-GRID-DETAIL-NOTES.md','VISUAL-CRAFT-CHAPTER-NOTES.md'],
+ 'The_Mom_Test': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Thinking_with_Type': ['VISUAL-CRAFT-CHAPTER-NOTES.md','TYPE-AND-GRID-DETAIL-NOTES.md'],
+ 'Thinking_with_Types': ['PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md'],
+ 'Web_Performance': ['FRONTEND-FOUNDATIONS-CHAPTER-NOTES.md','CURRENT-FRONTEND-STANDARDS-CROSSCHECK.md'],
+}
+
+def norm(s: str) -> str:
+    return re.sub(r'\s+', ' ', s.replace('\u200b',' ').replace('\ufeff',' ')).strip()
+
+def pdf_chapters(path: Path, source_name: str) -> list[tuple[str,str]]:
+    for prefix, entries in MANUAL_TOC.items():
+        if source_name.startswith(prefix): return entries
+    pages: list[str] = []
+    if source_name.startswith('The_Design_of_Everyday') and OCR_DIR.exists():
+        files = sorted(OCR_DIR.glob('page-*.txt'))
+        pages = [p.read_text(errors='ignore') for p in files]
+    else:
+        proc = subprocess.run(['pdftotext','-layout',str(path),'-'],capture_output=True,text=True,errors='replace')
+        pages = proc.stdout.split('\f')
+    found: list[tuple[str,str]] = []
+    seen: set[str] = set()
+    for page_no, page in enumerate(pages, start=1):
+        lines = [norm(x) for x in page.splitlines() if norm(x)]
+        # Skip contents/summary pages and pages dominated by cross-references.
+        chapter_mentions = len(re.findall(r'\bchapter\s+(?:[0-9]+|[IVX]+|one|two|three|four|five|six|seven|eight|nine|ten)\b', page, re.I))
+        if chapter_mentions > 2 or re.search(r'(?i)table of contents|contents\s*$', page[:1200]): continue
+        # A chapter title is normally in the first few lines of its physical page.
+        for i, line in enumerate(lines[:10]):
+            m = HEAD.match(line)
+            if not m:
+                continue
+            number, title = m.group(2).upper(), m.group(3).strip(' :—-')
+            if number not in WORDS and not number.isdigit() and number not in ROMANS:
+                continue
+            if title and (not title[0].isupper() or title.lower().startswith(('provides ', 'covers ', 'discusses ', 'explores ', 'we ', 'it ')) or re.search(r'\bchapter\s+\d+|\bsee chapter\b', title, re.I) or title.endswith((',', '.', ';', ':')) or len(title) > 82):
+                continue
+            if not title and i + 1 < len(lines):
+                nxt = lines[i+1]
+                if len(nxt) < 120 and not HEAD.match(nxt): title = nxt
+            key = f'{number}:{title.casefold()}'
+            if key in seen: continue
+            seen.add(key)
+            label = f'Chapter {number}' + (f' — {title}' if title else '')
+            found.append((label, f'candidate PDF physical page {page_no} (verify against page image)'))
+            break
+    return found
+
+def epub_chapters(path: Path) -> list[tuple[str,str]]:
+    with zipfile.ZipFile(path) as z:
+        ncx = next((n for n in z.namelist() if n.endswith('.ncx')), None)
+        if ncx:
+            root = ET.fromstring(z.read(ncx))
+            found=[]
+            for np in root.iter():
+                if not np.tag.endswith('navPoint'): continue
+                label = next((norm(t.text or '') for t in np.iter() if t.tag.endswith('text') and (t.text or '').strip()), '')
+                src = next((c.attrib.get('src','') for c in np.iter() if c.tag.endswith('content')), '')
+                if label and (re.match(r'^(chapter|part|introduction|appendix)\b',label,re.I) or np.attrib.get('playOrder') == '1'):
+                    found.append((label, f'EPUB section {src or "NCX entry"}'))
+            # Keep only the first instance of each exact title/path pair.
+            return list(dict.fromkeys(found))
+        # EPUB3 nav document fallback.
+        nav = next((n for n in z.namelist() if n.endswith(('.xhtml','.html')) and 'nav' in n.lower()),None)
+        if nav:
+            root=ET.fromstring(z.read(nav)); return [(norm(' '.join(e.itertext())),f'EPUB nav {nav}') for e in root.iter() if e.tag.endswith('a') and norm(' '.join(e.itertext()))]
+    return []
+
+def main() -> int:
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--output',type=Path,default=OUT)
+    args=ap.parse_args()
+    if not DB.exists(): raise SystemExit(f'Missing local private index: {DB}')
+    con=sqlite3.connect(DB)
+    integrity=con.execute('PRAGMA integrity_check').fetchone()[0]
+    rows=con.execute('SELECT source, format, text_file, words FROM sources ORDER BY source').fetchall()
+    passages=con.execute('SELECT count(*) FROM passages').fetchone()[0]
+    sections=[]; missing=[]; total_words=0; total_chapters=0; no_toc=[]
+    for source,fmt,text_file,words in rows:
+        source_path=ROOT/source; extracted=ROOT/text_file
+        total_words += words or 0
+        if not source_path.exists() or not extracted.exists():
+            missing.append(source); continue
+        if fmt.upper()=='PDF': chapters=pdf_chapters(source_path,source)
+        else: chapters=epub_chapters(source_path)
+        total_chapters += len(chapters)
+        if not chapters: no_toc.append(source)
+        note_files=[]
+        for prefix,names in NOTE_MAP.items():
+            if source.startswith(prefix): note_files=names; break
+        present=[n for n in note_files if (ROOT/'research'/'notes'/n).exists()]
+        state='Selected source synthesis exists; chapter-level coverage is partial' if present else 'No source-specific chapter synthesis located'
+        section=[f'### {source}',f'- Format: {fmt}; extracted words: {words:,}; extracted text: `{text_file}`',f'- Existing synthesis: {", ".join(f"`research/notes/{n}`" for n in present) if present else "none located"}',f'- Coverage state: **{state}**']
+        if chapters:
+            section.append('- Chapter/section locators (manual TOC transcription where available; otherwise candidate heading extraction; not a claim that every entry has been read):')
+            section.extend(f'  - {title} — {loc}' for title,loc in chapters)
+        else:
+            section.append('- Chapter locator extraction: **manual TOC transcription required**; no reliable heading list was detected automatically.')
+        sections.append('\n'.join(section))
+    report='''# Private Source Corpus — Chapter Locator and Synthesis Register
+
+Generated by `scripts/audit_source_corpus.py` from the private local source files and SQLite index. The report contains chapter headings and locators only; it does not reproduce book text. Re-run after changing the local corpus:
+
+```bash
+python3 scripts/audit_source_corpus.py
+```
+
+## Audit summary
+
+- Source files indexed: **{sources}**
+- Extracted words recorded in index: **{words:,}**
+- Searchable passages: **{passages:,}**
+- SQLite integrity: **{integrity}**
+- Chapter/section locators detected: **{chapters}**
+- Sources missing a file or extraction: **{missing_count}**
+- Sources requiring manual TOC transcription: **{no_toc_count}**
+
+## Locator interpretation
+
+- PDF physical page candidates are 1-based positions in the supplied PDF; they are not printed page numbers and require a page-image check before citation.
+- `TOC printed p.` entries are printed-page locators transcribed from the supplied table of contents; they are not PDF physical page indices.
+- EPUB locators use the NCX navigation target or spine file, not print pagination.
+- OCR-derived Norman chapter titles are provisional until checked against the scanned page image.
+- A detected or transcribed heading is a locator aid, not evidence that its chapter has been synthesized or reviewed.
+- Existing notes are explicitly marked as selected synthesis. No source is promoted to exhaustive review by this generator.
+
+## Source-by-source register
+
+{sections}
+
+## Missing or incomplete inputs
+
+{missing_list}
+
+## Review standard
+
+For a chapter to count as **synthesized**, its entry must contain an original concise summary, applicable design/engineering implications, limitations or counterexamples, and at least one verified source locator. For it to count as **reviewed**, a human must verify the summary against the source page/section. TOC extraction alone does not satisfy either standard.
+'''.format(sources=len(rows),words=total_words,passages=passages,integrity=integrity,chapters=total_chapters,missing_count=len(missing),no_toc_count=len(no_toc),sections='\n\n'.join(sections),missing_list='\n'.join(f'- `{x}`' for x in (missing+no_toc)) if missing or no_toc else '- None.')
+    args.output.parent.mkdir(parents=True,exist_ok=True); args.output.write_text(report,encoding='utf-8')
+    print(f'Wrote {args.output.relative_to(ROOT) if args.output.is_relative_to(ROOT) else args.output}')
+    print(f'Sources={len(rows)} words={total_words:,} passages={passages:,} chapter_locators={total_chapters} no_toc={len(no_toc)} missing={len(missing)} sqlite={integrity}')
+    return 1 if integrity!='ok' or missing else 0
+if __name__=='__main__': raise SystemExit(main())

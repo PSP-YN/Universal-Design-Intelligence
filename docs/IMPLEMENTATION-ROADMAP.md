@@ -14,6 +14,8 @@
 - [x] Add a navigable knowledge-library charter, topic index, reusable entry template and editorial quality standard
 - [x] Add applied field guides for interaction states, visual hierarchy/layout, information architecture/navigation, form design/validation and design review/quality validation
 - [x] Route the applied library field guides into task-specific local design/audit context retrieval with bounded context budgets and regression tests
+- [x] Add a reproducible local 24-source corpus integrity audit and chapter/section locator register without publishing private book text
+- [x] Add explicit source identity/edition evidence boundaries and owner, assistive-technology and AI-benchmark validation protocols
 - [x] Verify title, author and publication year for all 24 books; 22 editions verified from local front matter/EPUB metadata, with two externally cross-checked
 - [x] Independently verify Refactoring UI (2019) and The Mom Test (2013) publication metadata against bibliographic/author sources
 - [ ] Resolve the exact revision/printing of the supplied Refactoring UI and The Mom Test digital files; their extracted front matter does not identify it, so do not infer an edition

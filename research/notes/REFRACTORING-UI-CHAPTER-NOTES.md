@@ -104,3 +104,66 @@ Review status: targeted retrieval from the supplied PDF, not an exhaustive revie
 
 ## Synthesis and limits
 Refactoring UI is most useful here as a practical visual-craft source: feature-first composition, hierarchy through restraint, systematic spacing, deliberate typography and color, and consistent surface details. Its recommendations are heuristics, not WCAG requirements or universal laws. Reconcile visual advice with accessibility standards, product context, user research, localization, actual content and browser behavior before adopting it.
+
+
+## Working with Images
+- PDF locator 174: imagery is treated as a deliberate visual asset rather than a filler element.
+- PDF locator 176: text over imagery needs reliable contrast; a fixed color choice is not sufficient when the underlying image varies.
+- PDF locator 181: image dimensions and intended display size should inform how the asset is prepared and placed.
+- PDF locator 187: user-uploaded content is unpredictable and needs defensive layout and presentation decisions.
+
+**Application**
+- Use imagery only when it adds information, recognition or emotional context; avoid decorative stock imagery that competes with the task.
+- Define aspect ratios, crop behavior and fallback states for image slots.
+- Place text on images only with a robust contrast treatment that survives the full range of image content.
+- Treat user uploads as untrusted content: constrain dimensions, preserve safe fallbacks, and prevent unexpected content from breaking layout.
+
+**Validation**
+- Test wide, tall, transparent, missing and malformed image assets.
+- Check text contrast over representative light and dark image regions.
+- Verify that the layout remains coherent when images fail to load or user content has unusual dimensions.
+
+## Finishing Touches
+- PDF locators 192–210 cover strengthening defaults, accent borders, background decoration, empty states, border restraint and deliberate departures from conventional boxes.
+- PDF locator 203 specifically treats empty states as a designed part of the experience rather than an accidental blank screen.
+
+**Application**
+- Improve the default controls, spacing and typography before adding decoration.
+- Use accent borders and background treatments to reinforce hierarchy, not to add arbitrary ornament.
+- Design empty states to explain why the space is empty and provide a useful next step when one exists.
+- Reduce borders when spacing, alignment and surface contrast already communicate grouping.
+- Do not use visual novelty at the expense of established interaction expectations.
+
+**Validation**
+- Inspect empty, loading, error and populated states together so the interface does not feel unfinished outside the happy path.
+- Remove decorative elements one at a time; retain only those that improve comprehension or brand expression.
+- Check borders and background treatments in light, dark and high-contrast contexts.
+
+## Leveling Up
+- TOC printed p. 215 identifies the concluding “Leveling Up” section. The supplied source's final section is treated here as a practice-oriented conclusion, not as a separate set of prescriptive rules.
+- The synthesis across the book is to improve a real interface in dependency order: task and content first, hierarchy and spacing next, then typography, color, depth, imagery and finishing details.
+
+**Application**
+- Work from the largest comprehension and task problems toward surface polish.
+- Make each visual change answer a specific usability or communication problem.
+- Keep a record of the before/after state and the reason for each meaningful change.
+
+**Validation**
+- Compare the final interface against its original task requirements, not only its visual appearance.
+- Recheck accessibility, content, responsive behavior and interaction states after visual refinements.
+
+## Chapter/section coverage audit
+
+| TOC section | Evidence status |
+|---|---|
+| Starting from Scratch | Selected synthesis and source locators recorded |
+| Hierarchy is Everything | Selected synthesis and source locators recorded |
+| Layout and Spacing | Selected synthesis and source locators recorded |
+| Designing Text | Selected synthesis and source locators recorded |
+| Working with Color | Selected synthesis and source locators recorded |
+| Creating Depth | Selected synthesis and source locators recorded across color/surface notes; dedicated chapter review remains partial |
+| Working with Images | Selected synthesis added; source-page image verification remains pending |
+| Finishing Touches | Selected synthesis added; source-page image verification remains pending |
+| Leveling Up | Concluding synthesis added; not represented as an exhaustive chapter review |
+
+The TOC and section locators are useful for navigation. The supplied PDF still has no usable title/copyright page, so exact edition/revision provenance remains unverified; see `SOURCE-IDENTITY-AND-EDITION-AUDIT.md`.
