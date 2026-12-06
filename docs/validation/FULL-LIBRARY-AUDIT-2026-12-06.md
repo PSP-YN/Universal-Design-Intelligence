@@ -115,3 +115,30 @@ UDI's **core library baseline** can be called complete when the owner acceptance
 UDI's **broader creative intelligence library** requires the P1 creative-domain guides selected for the owner's real use cases. Optional device, Figma, deployment, backend and paired-AI work must remain separate acceptance tracks.
 
 No claim of universal design quality, guaranteed usability, virality, ranking, or fully autonomous AI performance is supported by this repository.
+
+
+## Follow-up implementation — 2026-12-06
+
+The repository-side breadth and governance work identified by this audit has now been added:
+
+- Seven dedicated playbooks: brand identity; graphic/static design; presentations and pitch decks; motion design; audio/voice; illustration/iconography/image direction; social publishing and measurement.
+- A research-review metadata schema defining separate text, figure and claim review states, required reviewer/date fields and locator semantics.
+- A canonical remaining-work register separating owner/private-corpus acceptance from optional tracks and explicit out-of-scope work.
+- A standard-library source-register link audit script at scripts/audit_library_references.py.
+- New playbooks and validation links in library/INDEX.md.
+- A targeted W3C standards status review dated 2026-12-06 in RESEARCH-SOURCES.md. This confirms WCAG 2.2 remains the latest published WCAG 2 standard; WCAG 3 material is draft-stage, not a conformance recommendation.
+
+CI status for the earlier documentation/repair commits: runs [#124](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47636955352) and [#125](https://github.com/PSP-YN/Universal-Design-Intelligence/actions/runs/47637017600) were polled; all four jobs in each run completed successfully. These runs predate the seven new playbooks and follow-up documentation commits. Do not treat them as CI validation of the latest HEAD.
+
+## Remaining acceptance boundary
+
+The remaining work is not safely or honestly automatable from the public repository:
+
+1. The 311 synthesis drafts still need review against the private source text and relevant figures, with per-entry reviewer/date/status evidence.
+2. OCR-derived Norman locators and image-heavy grid-book examples need actual page-image checks.
+3. The exact local digital revisions of Refactoring UI and The Mom Test remain unresolved unless their supplied files contain recoverable provenance.
+4. The owner must execute UDI-01 through UDI-05 in OWNER-ACCEPTANCE-TEST.md. Maintainer smoke checks are not owner acceptance.
+5. High-priority claims need a human editorial pass for attribution, applicability, counterexamples, rights and currentness.
+6. The private corpus integrity audit must be rerun in the owner's local environment; private books and extracted text must not be uploaded to public CI.
+
+The detailed status and evidence requirements are maintained in docs/validation/REMAINING-WORK-REGISTER.md. The repository is broader and better governed after this follow-up, but the overall library must not be labelled fully human-verified or production-complete until those gates have evidence.
