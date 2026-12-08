@@ -200,22 +200,32 @@ This third edition is a print-oriented graphic-design source. Its structural and
 
 ## Visual sample review — 2026-12-06
 
-Representative EPUB image assets were extracted from the supplied third-edition EPUB, matched to their XHTML spine sections and page-break identifiers, and visually inspected.
+Representative EPUB image assets were extracted from the supplied third-edition EPUB, matched to XHTML spine sections and page-break identifiers, and visually inspected. The initial sample covered pages 26, 45, 71, 102, 138, 173, 213 and 246. A second purposive exhibit sample expanded coverage to pages 83, 92, 102, 112, 122, 130, 148, 158, 178, 218, 238 and 246. Original-resolution assets were inspected for selected pages; contact sheets were used for the wider sample.
 
 | EPUB section | EPUB page locator | Image asset | What the sample demonstrates |
 |---|---:|---|---|
 | Part I — Making the Grid | 26 | f0026-01.jpg | Manuscript-grid structure and its formal/historical character |
 | Part I — Making the Grid | 45 | f0045-01.jpg | Early layout sketches showing alternative placements within a structured spread |
 | Part I — Making the Grid | 71 | f0071-04.jpg | A print composition translated to desktop-browser format while preserving relative proportions |
-| Part I — Making the Grid / exhibits | 102 | f0102-01.jpg | Exhibit comparison for a row grid with hierarchic and modular application |
+| Part I — exhibits | 83 | f0083-01.jpg, f0083-02.jpg | Modular grid diagram and dense identity/application system |
+| Part I — exhibits | 92 | f0092-01.jpg, f0092-02.jpg | Horizontal band grid paired with fragmented display typography |
+| Part I — exhibits | 102 | f0102-01.jpg–f0102-03.jpg | Master-grid variations and environmental identity application |
+| Part I — exhibits | 112 | f0112-01.jpg, f0112-02.jpg | Vertical-column grid and web/profile/mobile compositions |
+| Part I — exhibits | 122 | f0122-01.jpg, f0122-02.jpg | Narrow multi-column grid and modular web/editorial layouts |
+| Part I — exhibits | 130 | f0130-01.jpg, f0130-02.jpg | Two-axis grid and varied interview/editorial page structures |
 | Part II — Breaking the Grid | 138 | f0138-01.jpg | Art Nouveau poster example with organic typography crossing geometric boundaries |
-| Part II — Breaking the Grid | 173 | f0173-01.jpg | Expressive poster composition using layered typography and visual metaphor |
-| Part II — Breaking the Grid | 213 | f0213-02.jpg | Event-poster hierarchy using scale, overlapping type and diagonal planes |
-| Part II — Breaking the Grid / exhibits | 246 | f0246-01.jpg | Exhibit comparison for a centered-axis structure with dual axes |
+| Part II — examples | 148 | f0148-01.jpg | Asymmetric text blocks related to overlaid rectangular grid constructions |
+| Part II — examples | 158 | f0158-01.jpg | Abstract colour-field compositions exploring proportion |
+| Part II — examples | 173 | f0173-01.jpg | Expressive poster composition using layered typography and visual metaphor |
+| Part II — examples | 178 | f0178-01.jpg | Concrete/visual-poetry spread with dispersed, curved and diagonal reading paths |
+| Part II — examples | 213 | f0213-02.jpg | Event-poster hierarchy using scale, overlapping type and diagonal planes |
+| Part II — exhibits | 218 | f0218-01.jpg, f0218-02.jpg | Diagonal/triangular grid paired with layered photographic and typographic compositions |
+| Part II — exhibits | 238 | f0238-01.jpg, f0238-02.jpg | Offset rectangular structure paired with a multi-page illustrated book system |
+| Part II — exhibits | 246 | f0246-01.jpg, f0246-02.jpg | Centered dual-axis structure and bilingual relational information layout |
 
 ### Findings and limits
 
-- The sample supports the book's distinction between structured grid systems and alternative architectures that remain conceptually organized.
-- The print-to-desktop sample illustrates proportional translation, but it does not establish modern responsive behavior, semantic order, keyboard access, zoom/reflow or WCAG conformance.
-- Expressive examples demonstrate that grid-breaking can be intentional and concept-led; they do not imply that all unconventional layouts remain usable.
-- The remaining images and exhibits have not been reviewed. The synthesis is not a complete visual audit of the EPUB.
+- The sample supports the book's distinction between structured grid systems and alternative architectures that remain conceptually organized. The expanded exhibit sample makes the relationship between abstract grid diagrams and applied project outcomes more visible.
+- Several projects show one system accommodating varied module occupancy, content density and media. These historical examples do not establish current responsive behavior or accessibility quality.
+- Expressive examples demonstrate that grid-breaking can be intentional and concept-led; they do not imply that all unconventional layouts remain usable. Fragmented type and non-linear reading paths require audience/task-specific comprehension checks.
+- The sample remains selective; most EPUB image assets and captions have not been reviewed. See `docs/validation/FIGURE-REVIEW-MAKING-AND-BREAKING-THE-GRID-EXHIBITS-2026-12-06.md` for the additional exhibit evidence and limits.

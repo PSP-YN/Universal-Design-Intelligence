@@ -11,7 +11,9 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / 'research' / 'udi-knowledge.sqlite3'
-OUT = ROOT / 'research' / 'notes' / 'CHAPTER-LOCATOR-REGISTER.md'
+# Machine-generated findings are separate from the human-curated locator register.
+DEFAULT_OUTPUT = ROOT / 'research' / 'generated' / 'SOURCE-CORPUS-AUDIT.md'
+CURATED_REGISTER = ROOT / 'research' / 'notes' / 'CHAPTER-LOCATOR-REGISTER.md'
 OCR_DIR = ROOT / 'research' / 'extracted' / 'don-norman-ocr'
 ROMANS = {'I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'}
 WORDS = {'ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'}
@@ -303,13 +305,19 @@ def epub_chapters(path: Path) -> list[tuple[str,str]]:
 
 def main() -> int:
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--output',type=Path,default=OUT)
+    ap.add_argument('--output', type=Path, default=DEFAULT_OUTPUT, help='generated audit path; defaults to research/generated/SOURCE-CORPUS-AUDIT.md')
     args=ap.parse_args()
+    output_path = args.output.resolve()
+    if output_path == CURATED_REGISTER.resolve():
+        raise SystemExit('Refusing to write generated audit output over the curated locator register; choose another path.')
     if not DB.exists(): raise SystemExit(f'Missing local private index: {DB}')
     con=sqlite3.connect(DB)
-    integrity=con.execute('PRAGMA integrity_check').fetchone()[0]
-    rows=con.execute('SELECT source, format, text_file, words FROM sources ORDER BY source').fetchall()
-    passages=con.execute('SELECT count(*) FROM passages').fetchone()[0]
+    try:
+        integrity=con.execute('PRAGMA integrity_check').fetchone()[0]
+        rows=con.execute('SELECT source, format, text_file, words FROM sources ORDER BY source').fetchall()
+        passages=con.execute('SELECT count(*) FROM passages').fetchone()[0]
+    finally:
+        con.close()
     sections=[]; missing=[]; total_words=0; total_chapters=0; no_toc=[]
     for source,fmt,text_file,words in rows:
         source_path=ROOT/source; extracted=ROOT/text_file
@@ -371,8 +379,9 @@ python3 scripts/audit_source_corpus.py
 
 For a chapter to count as **synthesized**, its entry must contain an original concise summary, applicable design/engineering implications, limitations or counterexamples, and at least one verified source locator. For it to count as **reviewed**, a human must verify the summary against the source page/section. TOC extraction alone does not satisfy either standard.
 '''.format(sources=len(rows),words=total_words,passages=passages,integrity=integrity,chapters=total_chapters,missing_count=len(missing),no_toc_count=len(no_toc),sections='\n\n'.join(sections),missing_list='\n'.join(f'- `{x}`' for x in (missing+no_toc)) if missing or no_toc else '- None.')
-    args.output.parent.mkdir(parents=True,exist_ok=True); args.output.write_text(report,encoding='utf-8')
-    print(f'Wrote {args.output.relative_to(ROOT) if args.output.is_relative_to(ROOT) else args.output}')
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(report, encoding='utf-8')
+    print(f'Wrote {output_path.relative_to(ROOT) if output_path.is_relative_to(ROOT) else output_path}')
     print(f'Sources={len(rows)} words={total_words:,} passages={passages:,} chapter_locators={total_chapters} no_toc={len(no_toc)} missing={len(missing)} sqlite={integrity}')
     return 1 if integrity!='ok' or missing else 0
 if __name__=='__main__': raise SystemExit(main())

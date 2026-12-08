@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -13,6 +14,11 @@ class UdiDesignTests(unittest.TestCase):
         self.assertTrue({"design", "audit", "implement", "critique", "research"}.issubset(udi.MODES))
         self.assertIn("artifact", udi.MODES["audit"])
         self.assertIn("requested artifact", udi.MODES["critique"])
+
+    def test_official_decision_language_does_not_trigger_behavior_design_retrieval(self):
+        topics = udi.selected_topics("Prevent preliminary screening from being read as an official government decision.", "audit")
+        self.assertNotIn("behavior", topics)
+        self.assertIn("interaction", topics)
 
     def test_topic_routing(self):
         self.assertIn("accessibility", udi.selected_topics("accessible mobile app UI"))
@@ -32,6 +38,93 @@ class UdiDesignTests(unittest.TestCase):
         self.assertTrue(all(len(row) == 3 for row in rows))
         visual_sources = [row[0] for row in udi.retrieve("typography hierarchy", 12)]
         self.assertFalse(any("Thinking_with_Types_Type_level" in source for source in visual_sources))
+
+    def test_audit_retrieval_is_strictly_limited_to_task_matched_concepts(self):
+        task = "Audit supplier evidence review status, workflow and accessibility."
+        topics = udi.selected_topics(task, "audit")
+        self.assertIn("interaction", topics)
+        self.assertIn("accessibility", topics)
+        self.assertNotIn("visual", topics)
+        self.assertNotIn("frontend", topics)
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "interaction"), ["status", "feedback"])
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "accessibility"), [])
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "visual"), [])
+        self.assertEqual(udi._task_matched_retrieval_terms("Explain document type and missing issuer values.", "content"), ["labels", "instructions"])
+
+    def test_strict_retrieval_suppresses_appendix_noise_when_task_is_not_standards_research(self):
+        import sqlite3, tempfile
+        from unittest.mock import patch
+        with tempfile.NamedTemporaryFile(suffix=".sqlite3") as tmp:
+            db = sqlite3.connect(tmp.name)
+            db.execute("CREATE VIRTUAL TABLE passages USING fts5(source UNINDEXED, locator UNINDEXED, content)")
+            db.executemany("INSERT INTO passages VALUES(?,?,?)", [
+                ("A Web for Everyone", "202", "Labels prompts instructions and feedback help users understand tasks. Provide guidance at the right time."),
+                ("A Web for Everyone", "253", "Appendix B WCAG 2.0 3.3.2 Labels or Instructions are provided when content requires user input."),
+            ])
+            db.commit(); db.close()
+            with patch.object(udi, "DB", Path(tmp.name)):
+                rows = udi.retrieve_for_topics("Explain document type and issuer labels and instructions.", 5, ["content"], strict=True)
+        self.assertEqual([row[1] for row in rows], ["202"], rows)
+
+    def test_strict_retrieval_does_not_fill_quota_with_unmatched_topic_defaults(self):
+        import sqlite3, tempfile
+        from unittest.mock import patch
+        with tempfile.NamedTemporaryFile(suffix=".sqlite3") as tmp:
+            db = sqlite3.connect(tmp.name)
+            db.execute("CREATE VIRTUAL TABLE passages USING fts5(source UNINDEXED, locator UNINDEXED, content)")
+            db.executemany("INSERT INTO passages VALUES(?,?,?)", [
+                ("About Face", "388", "Rich modeless feedback communicates the status of an object or process."),
+                ("Typography Book", "98", "Typography hierarchy and visual composition support clear reading."),
+                ("Accessibility Book", "20", "Accessibility guidance supports inclusive access for people with disabilities."),
+            ])
+            db.commit(); db.close()
+            with patch.object(udi, "DB", Path(tmp.name)):
+                rows = udi.retrieve_for_topics(
+                    "Audit supplier evidence review status, workflow and accessibility.", 12,
+                    ["interaction", "visual", "accessibility"], strict=True,
+                )
+        self.assertTrue(any(row[0] == "About Face" for row in rows), rows)
+        self.assertFalse(any(row[0] == "Accessibility Book" for row in rows), rows)
+        self.assertFalse(any(row[0] == "Typography Book" for row in rows), rows)
+
+    @unittest.skipUnless(udi.DB.exists(), "private local book index is not included in clean CI")
+    def test_procureproof_applied_pilot_retrieval_gold_set(self):
+        task = (
+            "Audit the supplier evidence passport workflow in ProcureProof: help an Indian MSME procurement user "
+            "understand document type, issuer, reference, expiry, review status and the difference between team "
+            "review and independent issuer verification. Prevent false trust, ambiguous status, missed expiry and "
+            "unsupported authenticity claims. Identify UX, accessibility, interaction states and verification "
+            "boundaries from the actual existing implementation."
+        )
+        topics = udi.selected_topics(task, "audit")
+        rows = udi.retrieve_for_topics(task, 12, topics, strict=True)
+        actual = {(source, locator) for source, locator, _ in rows}
+        expected = {
+            ("About_Face_The_Essentials_of_Interact_z_library_sk,_1lib_sk,.pdf", "388"),
+            ("Strategic Writing for UX Drive Engagement, Conversion, and Retention with Every Word (Torrey Podmajersky) (z-library.sk, 1lib.sk, z-lib.sk).pdf", "81"),
+        }
+        self.assertEqual(actual, expected, rows)
+
+    @unittest.skipUnless(
+        udi.DB.exists() and (Path(__file__).resolve().parents[2] / "benchmarks" / "applied_project_cases.json").exists(),
+        "private local book index / applied-project gold set is not included in clean CI",
+    )
+    def test_additional_real_project_retrieval_gold_sets(self):
+        cases_path = Path(__file__).resolve().parents[2] / "benchmarks" / "applied_project_cases.json"
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))["additional_cases"]
+        self.assertGreaterEqual(len(cases), 2)
+        for case in cases:
+            with self.subTest(project=case["project"], task=case["task_id"]):
+                topics = udi.selected_topics(case["task"], "audit")
+                rows = udi.retrieve_for_topics(case["task"], 12, topics, strict=True)
+                actual = {(source, locator) for source, locator, _ in rows}
+                expected = {
+                    (item["source_contains"], item["locator"])
+                    for item in case["expected_retrieval"]
+                }
+                for source_fragment, locator in expected:
+                    self.assertTrue(any(source_fragment in source and loc == locator for source, loc in actual), rows)
+                self.assertEqual(len(actual), len(expected), rows)
 
     def test_design_context_selects_relevant_research_notes_within_budget(self):
         topics = udi.selected_topics("design a SaaS dashboard", "design")
@@ -74,6 +167,49 @@ class UdiDesignTests(unittest.TestCase):
         name, workflow = udi.artifact_guidance("Design a React dashboard")
         self.assertEqual(name, "software / interactive product")
         self.assertIn("rendered inspection", workflow)
+
+    def test_systems_engineering_tasks_route_away_from_visual_design(self):
+        task = "Harden JARVIS write_file: prevent symlink substitution, concurrent file clobbering and unsafe overwrite; require approval and add regression tests."
+        name, workflow = udi.artifact_guidance(task)
+        self.assertEqual(name, "software engineering / systems implementation")
+        self.assertIn("threat, race and failure cases", workflow)
+        topics = udi.selected_topics(task, "implement")
+        self.assertIn("architecture", topics)
+        self.assertNotIn("visual", topics)
+        self.assertNotIn("interaction", topics)
+        notes = udi.select_research_notes(task, topics, "implement")
+        names = [name for name, _ in notes]
+        self.assertIn("DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md", names)
+        self.assertNotIn("OPERATIONAL-DESIGN-PRINCIPLES.md", names)
+        self.assertNotIn("PRODUCT-DISCOVERY-ETHICS-AND-RELIABILITY-NOTES.md", names)
+        rows = udi.retrieve_for_topics(task, 12, topics)
+        self.assertTrue(rows, "expected engineering evidence from the local library")
+        self.assertTrue(all("Designing_Data_Intensive_Applications" in row[0] for row in rows), rows)
+
+    def test_media_retrieval_prioritizes_caption_and_narration_evidence_not_generic_ui_labels(self):
+        task = "Audit a video walkthrough with narration, captions and pacing."
+        topics = udi.selected_topics(task, "audit")
+        self.assertIn("audio", topics)
+        self.assertIn("accessibility", topics)
+        self.assertIn("motion", topics)
+        self.assertNotIn("content", topics)
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "audio"), ["narration", "captions"])
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "accessibility"), ["captions"])
+        self.assertEqual(udi._task_matched_retrieval_terms(task, "motion"), [])
+
+    def test_video_about_software_is_not_misclassified_as_software_implementation(self):
+        task = "Audit a video walkthrough showing a race condition and concurrent approvals with captions and narration."
+        name, _ = udi.artifact_guidance(task)
+        self.assertEqual(name, "video / reel / motion / audio")
+        topics = udi.selected_topics(task, "audit")
+        self.assertIn("motion", topics)
+        self.assertIn("audio", topics)
+        self.assertNotIn("frontend", topics)
+        self.assertNotIn("interaction", topics)
+        caption_fix_name, _ = udi.artifact_guidance("Fix captions and narration timing in this video.")
+        self.assertEqual(caption_fix_name, "video / reel / motion / audio")
+        engineering_name, _ = udi.artifact_guidance("Fix a backend race condition and add integration tests.")
+        self.assertEqual(engineering_name, "software engineering / systems implementation")
 
     def test_presentation_and_brand_get_distinct_workflows(self):
         self.assertEqual(udi.artifact_guidance("Create a pitch deck")[0], "presentation / pitch deck")

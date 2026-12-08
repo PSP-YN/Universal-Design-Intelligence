@@ -14,37 +14,37 @@ TOPICS = {
     "research": ["interview", "observation", "usability", "research", "hypothesis", "field study"],
     "interaction": ["affordance", "feedback", "mental model", "mapping", "constraint", "navigation"],
     "visual": ["typography", "hierarchy", "contrast", "spacing", "grid", "color", "composition"],
-    "accessibility": ["inclusive design", "accessibility", "disability", "keyboard", "contrast", "cognitive accessibility"],
-    "content": ["content design", "microcopy", "voice", "UX writing", "error message", "empty state"],
+    "accessibility": ["inclusive design", "accessibility", "disability", "keyboard", "contrast", "cognitive accessibility", "captions", "subtitles", "audio description", "transcript"],
+    "content": ["content design", "microcopy", "voice", "UX writing", "error message", "empty state", "labels", "instructions", "plain language"],
     "behavior": ["choice architecture", "nudge", "behavior", "decision", "ethics", "motivation"],
     "frontend": ["responsive design", "CSS layout", "React", "CSS", "web performance", "interface", "mobile-first"],
     "journey": ["journey mapping", "experience mapping", "service blueprint", "storyboard", "touchpoint"],
-    "architecture": ["data model", "reliability", "consistency", "replication", "failure handling", "schema"],
+    "architecture": ["data model", "reliability", "consistency", "replication", "failure handling", "schema", "filesystem", "file system", "atomicity", "atomic", "concurrency", "race condition", "symlink", "path containment", "path traversal", "file overwrite", "file creation", "permissions", "security policy", "revocation", "transaction"],
     "engineering": ["types", "type system", "generics", "dependent types", "type families", "TypeScript", "component API"],
     "brand": ["brand identity", "visual identity", "logo system", "brand architecture", "positioning"],
     "graphic": ["graphic design", "poster", "infographic", "social card", "editorial layout"],
     "presentation": ["pitch deck", "presentation design", "slide design", "data storytelling", "speaker notes"],
-    "motion": ["motion design", "animation", "reduced motion", "motion graphics", "transition"],
-    "audio": ["audio production", "voiceover", "sound design", "mixing", "audio accessibility"],
+    "motion": ["motion design", "animation", "reduced motion", "motion graphics", "transition", "video", "storyboard", "pacing"],
+    "audio": ["audio production", "voiceover", "sound design", "mixing", "audio accessibility", "narration", "captions", "subtitles", "transcript", "captioning"],
     "illustration": ["illustration", "iconography", "image direction", "image licensing", "alt text"],
     "social": ["social publishing", "social media strategy", "content calendar", "platform publishing", "engagement measurement"],
 }
 TRIGGERS = {
     "research": ("research", "interview", "observe", "observation", "usability", "test users", "persona", "validate", "discovery", "contextual inquiry", "field study", "user research"),
-    "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "feedback", "onboarding", "dashboard", "app", "interface", "ui", "ux", "pattern", "patterns", "prototype", "prototyping", "component", "components", "design system", "figma"),
+    "interaction": ("interaction", "flow", "navigation", "form", "dialog", "menu", "feedback", "onboarding", "dashboard", "app", "interface", "ui", "ux", "pattern", "patterns", "prototype", "prototyping", "component", "components", "design system", "figma", "status", "review status", "workflow"),
     "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand", "landing page", "ui", "interface"),
-    "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "contrast", "disability"),
-    "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state", "onboarding", "form"),
-    "behavior": ("behavior", "behaviour", "nudge", "motivation", "conversion", "decision", "choice"),
-    "frontend": ("web", "mobile", "responsive", "react", "css", "html", "forms", "form", "frontend", "front-end", "performance", "dashboard", "app", "interface", "grid", "flexbox"),
+    "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "contrast", "disability", "captions", "subtitles", "audio description", "transcript"),
+    "content": ("content", "copy", "microcopy", "writing", "label", "labels", "instructions", "understand", "explain", "error message", "empty state", "onboarding", "form"),
+    "behavior": ("behavior", "behaviour", "nudge", "motivation", "conversion", "choice architecture", "choice design"),
+    "frontend": ("web", "mobile", "responsive", "react", "css", "html", "forms", "form", "frontend", "front-end", "web performance", "web vitals", "dashboard", "app", "interface", "grid", "flexbox"),
     "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard", "user flow"),
-    "architecture": ("architecture", "data model", "database", "reliability", "consistency", "offline", "latency", "replication"),
+    "architecture": ("architecture", "data model", "database", "reliability", "consistency", "offline", "latency", "replication", "filesystem", "file system", "atomicity", "atomic", "concurrency", "race condition", "symlink", "path containment", "path traversal", "file overwrite", "file creation", "permissions", "security policy", "revocation", "transaction", "destructive action", "write_file"),
     "engineering": ("typescript", "haskell", "type system", "type-level", "types", "generics", "component api", "component library", "design tokens", "react component"),
     "brand": ("brand", "branding", "visual identity", "logo system", "brand architecture", "brand guidelines"),
     "graphic": ("graphic design", "poster", "infographic", "social card", "editorial layout", "thumbnail design"),
     "presentation": ("pitch deck", "presentation", "slide design", "data storytelling", "speaker notes"),
-    "motion": ("motion design", "animation", "motion graphics", "reduced motion", "animated transition"),
-    "audio": ("audio", "voiceover", "voice over", "sound design", "podcast", "audio mixing", "narration"),
+    "motion": ("motion design", "animation", "motion graphics", "reduced motion", "animated transition", "video", "storyboard", "screen recording", "pacing"),
+    "audio": ("audio", "voiceover", "voice over", "sound design", "podcast", "audio mixing", "narration", "captions", "caption", "subtitles", "transcript"),
     "illustration": ("illustration", "iconography", "icon system", "image direction", "image licensing", "art direction"),
     "social": ("social media", "social publishing", "content calendar", "platform publishing", "social analytics", "reel publishing"),
 }
@@ -85,7 +85,7 @@ PREFERRED_SOURCES = {
     "behavior": ["Nudge"],
     "frontend": ["CSS_The_Definitive_Guide", "Learning_React", "HTML_CSS_QuickStart", "Web_Performance_in_Action"],
     "journey": ["Mapping Experiences", "Observing_the_user_experience", "Lean_UX"],
-    "architecture": ["Designing_Data_Intensive_Applications", "Learning_React", "CSS_The_Definitive_Guide"],
+    "architecture": ["Designing_Data_Intensive_Applications"],
     "engineering": ["Thinking_with_Types", "Learning_React"],
 }
 
@@ -135,7 +135,17 @@ def selected_topics(task: str, mode: str = "research") -> list[str]:
         selected = (["engineering"] if "engineering" in selected else []) + [topic for topic in selected if topic != "engineering"]
     if not selected:
         selected = ["interaction", "visual", "research", "accessibility"]
-    if mode in {"design", "audit", "implement", "critique"}:
+    media_task = any(matches(term) for term in ("video", "reel", "voiceover", "voice over", "narration", "podcast", "motion graphics", "storyboard"))
+    system_task = any(matches(term) for term in ("filesystem", "file system", "atomicity", "atomic", "concurrency", "race condition", "symlink", "path containment", "path traversal", "file overwrite", "file creation", "permissions", "security policy", "revocation", "transaction", "destructive action", "write_file"))
+    if system_task and not media_task:
+        selected = ["architecture"]
+    if media_task:
+        media_topics = {"motion", "audio", "accessibility", "visual", "presentation", "illustration", "graphic"}
+        selected = [topic for topic in selected if topic in media_topics]
+        for topic in ("motion", "audio"):
+            if topic not in selected:
+                selected.append(topic)
+    if mode == "design" and not system_task and not media_task:
         for topic in ("interaction", "visual", "accessibility", "research", "content", "frontend"):
             if topic not in selected:
                 selected.append(topic)
@@ -144,50 +154,154 @@ def selected_topics(task: str, mode: str = "research") -> list[str]:
 def retrieve(task: str, limit: int = 12) -> list[tuple[str, str, str]]:
     return retrieve_for_topics(task, limit, selected_topics(task))
 
-def retrieve_for_topics(task: str, limit: int, topics: list[str]) -> list[tuple[str, str, str]]:
-    if not DB.exists():
+def _looks_like_backmatter_index(content: str) -> bool:
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    if len(lines) < 8:
+        return False
+    entries = sum(1 for line in lines if re.search(r",\s*\d{1,4}(?:[–-]\d{1,4})?\s*$", line)
+                  or re.search(r"\bSee also\b", line, re.IGNORECASE))
+    return entries >= 5 and entries / len(lines) >= 0.30
+
+
+def _looks_like_contents_page(content: str) -> bool:
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    if len(lines) < 8:
+        return False
+    numbered = sum(bool(re.search(r"\s\d{1,4}$", line)) for line in lines)
+    return numbered >= 8 and numbered / len(lines) >= 0.45
+
+
+def _task_matched_retrieval_terms(task: str, topic: str) -> list[str]:
+    """Return only concepts explicitly present in the task or justified by a narrow alias."""
+    text = task.lower()
+    aliases = {
+        "interaction": {
+            "status": ["status", "feedback"], "state": ["feedback"],
+            "review status": ["status", "feedback"],
+            "error": ["constraint"], "mistake": ["constraint"],
+        },
+        "accessibility": {
+            "accessible": ["inclusive design"], "inclusive": ["inclusive design"],
+            "captions": ["captions"], "subtitles": ["subtitles"], "audio description": ["audio description"],
+            "transcript": ["transcript"],
+            "screen reader": ["keyboard", "accessibility"],
+            "assistive technology": ["keyboard", "accessibility"],
+            "keyboard": ["keyboard"], "contrast": ["contrast"],
+            "disability": ["disability"],
+        },
+        "content": {
+            "understand": ["labels", "instructions"], "explain": ["labels", "instructions"],
+            "label": ["labels"], "field label": ["labels"], "help text": ["instructions"],
+            "instruction": ["instructions"], "copy": ["UX writing"], "microcopy": ["microcopy"],
+        },
+        "visual": {"visual hierarchy": ["hierarchy"], "layout": ["composition"]},
+        "research": {"user": ["interview", "observation"]},
+        "frontend": {"web app": ["interface"], "react": ["React"], "responsive": ["responsive design"]},
+        "audio": {"narration": ["narration"], "voiceover": ["voiceover"], "captions": ["captions"], "subtitles": ["subtitles"], "transcript": ["transcript"]},
+        "motion": {"storyboard": ["storyboard"], "animation": ["animation"]},
+    }
+
+    def present(term: str) -> bool:
+        return re.search(r"(?<![a-z0-9])" + re.escape(term.lower()) + r"(?![a-z0-9])", text) is not None
+
+    selected = [term for term in TOPICS.get(topic, []) if present(term)]
+    if topic == "motion":
+        selected = [term for term in selected if term not in {"video", "pacing"}]
+    if topic == "accessibility" and not any(present(term) for term in (
+        "keyboard", "screen reader", "assistive technology", "contrast", "inclusive design", "disability"
+    )):
+        selected = [term for term in selected if term not in {"accessibility", "cognitive accessibility"}]
+    for trigger, expansions in aliases.get(topic, {}).items():
+        if present(trigger):
+            selected.extend(expansions)
+    # Stable de-duplication preserves the authored concept order.
+    return list(dict.fromkeys(selected))
+
+
+def retrieve_for_topics(task: str, limit: int, topics: list[str], strict: bool = False) -> list[tuple[str, str, str]]:
+    """Retrieve source-located passages; strict mode never searches unrelated topic defaults."""
+    if not DB.exists() or limit <= 0:
         return []
     con = sqlite3.connect(DB)
     output, seen = [], set()
     try:
-        per_topic = max(1, min(3, limit // max(1, len(topics))))
+        per_topic = 1 if strict else max(1, min(3, limit // max(1, len(topics))))
+        task_lower = task.lower()
         for topic in topics:
             preferred = list(PREFERRED_SOURCES.get(topic, []))
-            if topic == "engineering" and "typescript" in task.lower():
+            if topic == "engineering" and "typescript" in task_lower:
                 preferred.sort(key=lambda name: 0 if name == "Learning_React" else 1)
-            elif topic == "engineering" and "haskell" in task.lower():
+            elif topic == "engineering" and "haskell" in task_lower:
                 preferred.sort(key=lambda name: 0 if name == "Thinking_with_Types" else 1)
-            ordering = "CASE " + " ".join(f"WHEN source LIKE ? THEN {i}" for i, _ in enumerate(preferred)) + f" ELSE {len(preferred)} END, rank"
-            source_params = [f"%{name}%" for name in preferred]
-            task_lower = task.lower()
-            terms = sorted(TOPICS[topic], key=lambda term: 0 if term.lower() in task_lower else 1)
-            candidates, candidate_seen = [], set()
-            for term in terms:
-                match = '"' + term.replace('"', '""') + '"'
-                sql = f"SELECT source, locator, snippet(passages, 2, '[', ']', ' … ', 20) FROM passages WHERE passages MATCH ? ORDER BY {ordering} LIMIT ?"
-                rows = con.execute(sql, [match, *source_params, max(3, per_topic * 2)]).fetchall()
-                for source, locator, excerpt in rows:
-                    key = (source, locator)
-                    if key not in candidate_seen:
-                        candidate_seen.add(key)
-                        candidates.append((source, locator, excerpt))
-            # Prefer independent books before multiple passages from one source.
-            chosen, chosen_keys, chosen_sources = [], set(), set()
-            for row in candidates:
-                if row[0] not in chosen_sources:
-                    chosen.append(row); chosen_keys.add((row[0], row[1])); chosen_sources.add(row[0])
-                    if len(chosen) >= per_topic: break
+            terms = _task_matched_retrieval_terms(task, topic) if strict else list(TOPICS[topic])
+            if not terms:
+                continue
+            candidates: dict[tuple[str, str], tuple[float, int, str, str, str]] = {}
+
+            def collect(search_queries: list[str]) -> None:
+                for match in search_queries:
+                    source_guard = " AND source LIKE ?" if topic == "architecture" else ""
+                    params = [match]
+                    if topic == "architecture":
+                        params.append("%Designing_Data_Intensive_Applications%")
+                    sql = f"SELECT source, locator, snippet(passages, 2, '[', ']', ' … ', 20), bm25(passages), content FROM passages WHERE passages MATCH ?{source_guard} ORDER BY rank LIMIT ?"
+                    for source, locator, excerpt, score, content in con.execute(sql, [*params, 120]).fetchall():
+                        if _looks_like_backmatter_index(content) or _looks_like_contents_page(content):
+                            continue
+                        if strict and "appendix" in content.lower() and not any(
+                            term in task_lower for term in ("wcag", "success criterion", "standard", "regulation")
+                        ):
+                            continue
+                        key = (source, locator)
+                        coverage = sum(1 for concept in terms if re.search(
+                            r"(?<![a-z0-9])" + re.escape(concept.lower()) + r"(?![a-z0-9])",
+                            content.lower(),
+                        ))
+                        previous = candidates.get(key)
+                        candidate = (float(score), coverage, source, locator, excerpt)
+                        if previous is None or (-candidate[1], candidate[0]) < (-previous[1], previous[0]):
+                            candidates[key] = candidate
+
+            if strict and len(terms) > 1:
+                combined = ' AND '.join('"' + term.replace('"', '""') + '"' for term in terms)
+                collect([combined])
+                # If no passage covers the full concept set, retrieve the individual
+                # task-matched concepts and rank by passage-level concept coverage.
+                if not candidates:
+                    collect(['"' + term.replace('"', '""') + '"' for term in terms])
+            else:
+                collect(['"' + term.replace('"', '""') + '"' for term in terms])
+            preferred_rank = {name: index for index, name in enumerate(preferred)}
+            if strict:
+                ranked = sorted(candidates.values(), key=lambda item: (
+                    -item[1], item[0],
+                    min((rank for name, rank in preferred_rank.items() if name in item[2]), default=len(preferred)),
+                    item[2], item[3],
+                ))
+            else:
+                ranked = sorted(candidates.values(), key=lambda item: (
+                    min((rank for name, rank in preferred_rank.items() if name in item[2]), default=len(preferred)),
+                    item[0], item[2], item[3],
+                ))
+            chosen, chosen_sources = [], set()
+            for score, coverage, source, locator, excerpt in ranked:
+                if source not in chosen_sources:
+                    chosen.append((source, locator, excerpt)); chosen_sources.add(source)
+                    if len(chosen) >= per_topic:
+                        break
             if len(chosen) < per_topic:
-                for row in candidates:
-                    key = (row[0], row[1])
-                    if key not in chosen_keys:
-                        chosen.append(row); chosen_keys.add(key)
-                        if len(chosen) >= per_topic: break
+                chosen_keys = {(source, locator) for source, locator, _ in chosen}
+                for score, coverage, source, locator, excerpt in ranked:
+                    if (source, locator) not in chosen_keys:
+                        chosen.append((source, locator, excerpt)); chosen_keys.add((source, locator))
+                        if len(chosen) >= per_topic:
+                            break
             for row in chosen:
-                if (row[0], row[1]) not in seen:
-                    seen.add((row[0], row[1])); output.append(row)
-                    if len(output) >= limit: break
-            if len(output) >= limit: break
+                key = (row[0], row[1])
+                if key not in seen:
+                    seen.add(key); output.append(row)
+                    if len(output) >= limit:
+                        return output
     except sqlite3.OperationalError:
         return []
     finally:
@@ -203,9 +317,10 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
             "interaction": ("interaction", "flow", "navigation", "information architecture", "dashboard", "search", "filter", "form", "dialog", "menu", "onboarding", "pattern", "prototype", "component", "design system", "figma"),
             "visual": ("visual", "design", "layout", "dashboard", "typography", "color", "colour", "grid", "brand"),
             "accessibility": ("accessibility", "accessible", "inclusive", "wcag", "keyboard", "screen reader", "focus", "target size"),
-            "content": ("content", "copy", "microcopy", "writing", "label", "error message", "empty state"),
+            "content": ("content", "copy", "microcopy", "writing", "label", "labels", "instructions", "understand", "explain", "error message", "empty state"),
             "research": ("research", "interview", "observe", "observation", "usability", "discovery", "customer", "contextual inquiry", "field study", "user research"),
             "frontend": ("react", "next.js", "nextjs", "css", "html", "forms", "form", "frontend", "front-end", "performance", "web vitals", "grid", "flexbox"),
+            "architecture": ("filesystem", "file system", "atomicity", "atomic", "concurrency", "race condition", "symlink", "path containment", "path traversal", "file overwrite", "file creation", "permissions", "security policy", "revocation", "transaction", "destructive action", "write_file", "reliability", "consistency", "replication"),
             "journey": ("journey", "service blueprint", "touchpoint", "experience map", "storyboard"),
             "brand": ("brand", "branding", "visual identity", "logo system", "brand architecture"),
             "graphic": ("graphic design", "poster", "infographic", "social card", "editorial layout"),
@@ -217,10 +332,10 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
         }.items()
         if any(term in text for term in terms)
     }
-    explicit_priority = ("brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
+    explicit_priority = ("architecture", "brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "frontend", "research", "interaction", "visual", "accessibility", "content", "journey")
     if any(term in text for term in ("typography", "type scale", "type hierarchy", "grid system", "visual hierarchy", "composition")) and not any(term in text for term in ("css", "react", "next.js", "nextjs", "html", "frontend", "front-end")):
         explicit_priority = ("brand", "graphic", "visual", "interaction", "research", "accessibility", "content", "frontend", "journey")
-    fallback_priority = ("brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
+    fallback_priority = ("architecture", "brand", "graphic", "presentation", "motion", "audio", "illustration", "social", "interaction", "visual", "accessibility", "research", "content", "frontend", "journey")
     ordered_topics = [topic for topic in explicit_priority if topic in topics and topic in explicit]
     ordered_topics += [topic for topic in fallback_priority if topic in topics and topic not in ordered_topics]
     if mode == "research" and not explicit:
@@ -254,6 +369,8 @@ def select_research_notes(task: str, topics: list[str], mode: str = "design",
                 add(RESEARCH_NOTE_FILES.get(topic))
             else:
                 add(RESEARCH_NOTE_FILES.get(topic))
+        elif topic == "architecture":
+            add("DESIGNING-DATA-INTENSIVE-APPLICATIONS-CHAPTER-SYNTHESIS.md")
         elif topic == "interaction":
             if any(term in text for term in ("navigation", "information architecture", "dashboard", "search", "filter", "findability")):
                 add("INFORMATION-ARCHITECTURE-AND-NAVIGATION.md")
@@ -318,12 +435,23 @@ def artifact_guidance(task: str) -> tuple[str, str]:
          "Positioning -> audience -> brand thesis -> competitive distinction -> identity concepts -> typography/color/mark system -> responsive asset rules -> usage and rights. Deliver: identity brief, concept routes, rationale, system specification, asset list and usage rules."),
         ("graphic / illustration / static communication", ("poster", "infographic", "graphic design", "illustration", "thumbnail", "social card"),
          "Message hierarchy -> audience/context -> composition concept -> typography/color/image direction -> data/claim verification -> production specs -> accessibility/rights -> export. Deliver: creative brief, layout specification, copy, asset requirements and export checklist."),
+        ("software engineering / systems implementation", ("filesystem", "file system", "write_file", "backend", "api", "bug fix", "bug", "refactor", "security", "concurrency", "race condition", "symlink", "path containment", "path traversal", "atomic", "file overwrite", "file creation", "permissions", "security policy", "revocation", "transaction", "runtime", "protocol", "regression test", "unit test", "integration test"),
+         "Task and invariants -> inspect existing code and policy boundaries -> identify threat, race and failure cases -> preserve compatibility -> implement the smallest safe change -> focused regression tests -> full relevant suite -> static/security checks -> review diff and report verified behavior. Deliver: implementation plan, invariants, threat/failure matrix, code changes, regression tests and verification record. Verify filesystem and platform semantics against current official documentation; do not infer guarantees from design principles."),
         ("software / interactive product", ("app", "application", "website", "web app", "dashboard", "interface", "ui", "ux", "frontend", "front-end", "software", "product design", "product UI", "component", "design system"),
          "User/problem -> evidence -> journeys/IA -> interaction and visual direction -> states and tokens -> implementation in existing stack -> rendered inspection -> functional/accessibility/performance checks -> iteration. Deliver: product brief, flows, screen/state inventory, design spec, implementation plan and test criteria."),
     ]
     def matches(term: str) -> bool:
         return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text) is not None
     matched = [(name, workflow) for name, terms, workflow in groups if any(matches(term) for term in terms)]
+    media_task = any(matches(term) for term in ("reel", "video", "short-form", "short form", "motion graphics", "animation", "voiceover", "sound design", "podcast"))
+    code_intent = any(matches(term) for term in (
+        "implement backend", "implement api", "fix bug", "fix code", "fix backend",
+        "debug code", "debug backend", "refactor code", "harden backend", "harden security",
+        "write code", "add regression test", "unit test", "integration test", "build backend",
+        "develop api", "software implementation",
+    ))
+    if media_task and not code_intent:
+        matched = [(name, workflow) for name, workflow in matched if name != "software engineering / systems implementation"]
     if not matched:
         return "general creative / project work", "Goal and audience -> constraints/evidence -> concept options -> select direction -> production plan -> quality checks -> handoff. Deliver only the artefacts needed for the stated task; ask one question only when a critical unknown blocks progress."
     return " + ".join(name for name, _ in matched), "\n\n".join(workflow for _, workflow in matched)
@@ -345,7 +473,7 @@ def main() -> int:
     # accessibility, research, content and implementation; focused research stays narrow.
     if args.mode in {"design", "audit", "implement", "critique"}:
         topics = selected_topics(args.task, args.mode)
-        passages = retrieve_for_topics(args.task, limit, topics)
+        passages = retrieve_for_topics(args.task, limit, topics, strict=args.mode in {"audit", "critique", "implement"})
     else:
         passages = retrieve(args.task, limit)
     lines = [f"# UDI {args.mode.title()} Context", "", f"**Task:** {args.task}"]

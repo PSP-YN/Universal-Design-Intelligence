@@ -32,3 +32,11 @@ python3 scripts/udi_benchmark.py aggregate \
 ```
 
 The scoring tool rejects missing evidence, invalid scores, unexplained N/A dimensions, missing UDI context fingerprints and acceptance tests left `not-run`. The full case-defined acceptance-test list must remain intact; every test needs a pass/fail/not-applicable result and evidence; N/A also needs a reason. Comparison requires exactly one baseline and one UDI-assisted run with the same case, model/version, tool, UDI revision, project commit and environment metadata, plus the same trial number. It recalculates both scores from the scorecards rather than trusting stored results, then reports the paired difference. A critical blocker overrides the score. The `aggregate` command requires matching trial numbers, the same case and model/version; it reports median scores, ranges and paired-delta median/range. Aggregate repeated paired trials separately and report sample size and conditions; do not generalize from one pair.
+
+## Local retrieval relevance benchmark
+
+The local corpus search has a separate relevance benchmark from the AI-assisted project benchmark above. Run `python3 scripts/benchmark_retrieval.py` on the owner's machine to compare current retrieval against the pre-change implementation at the same private index snapshot. It reports Hit@5, MRR, nDCG@5, exact/fallback rates and no-result rate. Its manually judged case file, `benchmarks/retrieval_cases.json`, is local-only and ignored by Git because it contains private corpus filenames and locators. Do not commit that file or the private index. See `docs/validation/RETRIEVAL-QUALITY-BENCHMARK-2026-12-06.md` for the current pilot results and limitations.
+
+## Applied-project retrieval validation
+
+The owner-local `applied_project_cases.json` file contains private project task prompts and manually judged source/locator gold sets; it is ignored by Git. Run `python3 scripts/evaluate_applied_retrieval.py` to compare strict task-matched retrieval with a reconstructed broad non-strict baseline on the same local corpus. The baseline force-adds the six legacy core design topics; it is an emulation, not a frozen checkout of the previous implementation. Treat results as a small manually judged pilot, not a general retrieval benchmark or proof of improved project outcomes.

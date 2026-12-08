@@ -11,7 +11,7 @@ This schema separates synthesis drafting from evidence acceptance. A note may be
 | locator | string | Recorded locator |
 | evidence_span | concise description | Passage/figure/page checked; do not copy long excerpts |
 | source_text_review | not_started, text_checked, verified, blocked | Human review state |
-| figure_review | not_applicable, not_started, checked, blocked | Visual review state |
+| figure_review | not_applicable, not_started, visually_checked, blocked | Visual review state |
 | claim_review | not_started, pass, revise, blocked | Attribution and interpretation review |
 | reviewer | human reviewer identifier | Person who checked it |
 | reviewed_on | ISO date or blank | Actual review date |

@@ -34,7 +34,7 @@ def _validate_text(value: str, field: str, max_length: int = 2000) -> str:
 
 @server.tool()
 def search_udi_knowledge(query: str, limit: int = 8, source: str = "") -> dict[str, Any]:
-    """Search the local private PDF/EPUB design corpus and return source-located snippets."""
+    """Search the local private PDF/EPUB design corpus. Partial-term fallback is labelled lower confidence."""
     query = _validate_text(query, "query", 500)
     if source and len(source) > 160:
         raise ToolError("source filter must be at most 160 characters")
@@ -42,13 +42,14 @@ def search_udi_knowledge(query: str, limit: int = 8, source: str = "") -> dict[s
     index_available = search_knowledge.DB.exists()
     # A clean clone intentionally has no private index. Treat that as an empty
     # result, not a tool crash; the user can build the private index locally.
-    rows = search_knowledge.search(query, bounded_limit, source) if index_available else []
+    rows = search_knowledge.search_detailed(query, bounded_limit, source) if index_available else []
     return {
         "count": len(rows),
         "index_available": index_available,
         "results": [
-            {"source": book, "locator": locator, "snippet": snippet}
-            for book, locator, snippet in rows
+            {"source": row["source"], "locator": row["locator"], "snippet": row["snippet"],
+             "match_mode": row["match_mode"]}
+            for row in rows
         ],
         "privacy": "Read-only snippets from the local index; no full book text or source files are returned.",
     }
@@ -68,7 +69,7 @@ def build_udi_context(
     bounded_limit = max(1, min(int(limit), 20))
     topics = udi_design.selected_topics(task, mode)
     passages = (
-        udi_design.retrieve_for_topics(task, bounded_limit, topics)
+        udi_design.retrieve_for_topics(task, bounded_limit, topics, strict=mode in {"audit", "critique", "implement"})
         if mode in {"design", "audit", "implement", "critique"}
         else udi_design.retrieve(task, bounded_limit)
     )

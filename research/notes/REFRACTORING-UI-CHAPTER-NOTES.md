@@ -79,14 +79,15 @@ Review status: targeted retrieval from the supplied PDF, not an exhaustive revie
 
 **Application**
 - Define semantic roles and tonal steps rather than scattering raw color values through components.
-- Check each shade against its actual surface and text role; equal numeric lightness changes do not guarantee equal perceived contrast.
-- Pair status colors with labels, icons, patterns or shape differences.
+- Use HSL when its intuitive controls are useful for quick palette editing; consider OKLCH/OKLab when generating or interpolating perceptually more consistent palette steps. Neither color space replaces contrast testing.
+- Check each foreground/background pair using the applicable WCAG relative-luminance contrast calculation; do not infer compliance from HSL lightness, perceived brightness, hue or a visual swatch.
+- Pair status colors with explicit text or another visible cue (such as an icon or shape); ensure the cue is understandable and not color-dependent itself.
 - Treat depth and elevation as optional hierarchy cues; avoid using shadows to compensate for weak layout or contrast.
 
 **Validation**
-- Run contrast checks on actual foreground/background pairs in each theme and state.
-- Inspect semantic status in grayscale and high-contrast modes.
-- Confirm that color choices remain legible in disabled, hover, focus, selected and error states.
+- Test text contrast against WCAG 2.2 SC 1.4.3 (4.5:1 for normal text; 3:1 for large text), and test applicable non-text UI components/graphics against SC 1.4.11 (3:1).
+- Verify status is not conveyed by color alone under SC 1.4.1; inspect grayscale and forced-colors/high-contrast modes as additional robustness checks.
+- Confirm legibility and state differentiation in disabled, hover, focus, selected and error states; include focus indicators and chart/data encodings where present.
 
 ## Surface detail and visual consistency
 - PDF locator 22: consistent corner treatment contributes to a coherent interface.
@@ -109,7 +110,7 @@ Refactoring UI is most useful here as a practical visual-craft source: feature-f
 ## Working with Images
 - PDF locator 174: imagery is treated as a deliberate visual asset rather than a filler element.
 - PDF locator 176: text over imagery needs reliable contrast; a fixed color choice is not sufficient when the underlying image varies.
-- PDF locator 181: image dimensions and intended display size should inform how the asset is prepared and placed.
+- PDF locator 181: bitmap images can lose definition when enlarged, and the source specifically cautions against scaling icons up simply because they are vector assets. This is a narrower claim about intended icon sizing and rendering, not a general image-preparation rule.
 - PDF locator 187: user-uploaded content is unpredictable and needs defensive layout and presentation decisions.
 
 **Application**
@@ -166,4 +167,4 @@ Refactoring UI is most useful here as a practical visual-craft source: feature-f
 | Finishing Touches | Selected synthesis added; source-page image verification remains pending |
 | Leveling Up | Concluding synthesis added; not represented as an exhaustive chapter review |
 
-The TOC and section locators are useful for navigation. The supplied PDF still has no usable title/copyright page, so exact edition/revision provenance remains unverified; see `SOURCE-IDENTITY-AND-EDITION-AUDIT.md`.
+The TOC and section locators are useful for navigation. Selected source passages and figures for eight of the nine synthesis sections have now been checked at the listed physical pages; the Typography and Legibility section remains unreviewed. This is not a page-by-page review of the checked sections. The supplied PDF has no usable title/copyright page, so exact edition/revision provenance remains unverified; see `SOURCE-IDENTITY-AND-EDITION-AUDIT.md`.

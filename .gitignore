@@ -54,3 +54,5 @@ benchmarks/runs/
 # Local virtual environments and generic tool caches
 .venv/
 .cache/
+/benchmarks/retrieval_cases.json
+benchmarks/applied_project_cases.json

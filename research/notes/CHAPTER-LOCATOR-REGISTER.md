@@ -189,7 +189,7 @@ python3 scripts/audit_source_corpus.py
   - 4. Typeface alphabets, column width, leading, margins, page numbers, and type roles — TOC printed pp. 19, 30, 34, 39, 42 and 45
   - 5. Construction of the type area and construction of the grid — TOC printed pp. 49 and 57
   - 6. Type and picture areas with 8, 20, and 32 grid fields — TOC printed pp. 72, 76 and 87
-  - Photography, illustration and solid tint in the grid system — TOC printed p. 101 for solid tint; preceding entries lack legible page numbers
+  - 7. Photography, illustration, and solid tint in the grid system — TOC printed pp. 97, 99 and 101 respectively (all three entries visually verified against PDF physical p. 9)
   - Practical examples — TOC printed p. 104
   - The grid system in corporate identity — TOC printed p. 133
   - 10. The grid in three-dimensional design and exhibition examples — TOC printed pp. 141–149 (three-dimensional design p. 141; exhibitions p. 149)

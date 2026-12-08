@@ -11,6 +11,27 @@
 5. Verify changing technical requirements against current official platform and standards documentation.
 6. Do not copy the books' prose, examples, diagrams or page layouts. Synthesize the underlying principles into original product decisions.
 
+## Integrated cross-book decision rules
+
+The 31 principles below are a source-linked working catalogue, not a flat set of universal requirements. Apply them through `docs/validation/CROSS-BOOK-CONSISTENCY-UNIFIED-UDI-DESIGN-FRAMEWORK-2026-12-07.md`, which reconciles the relevant design, accessibility, content, research, visual-craft and engineering sources.
+
+1. Start from a concrete user task and evidence; keep user, business and system goals distinct.
+2. Treat personas and mental models as provisional tools, not representative evidence. Include relevant abilities, contexts and people who may be excluded.
+3. Optimize for successful, safe and comprehensible task completion—not minimum clicks. Preserve decision-critical information, consent and recovery.
+4. Prefer familiar conventions, but validate justified departures against first-use discoverability and repeat-use efficiency.
+5. Keep direct manipulation as an efficient option, not the sole path where keyboard or alternative pointer operation is needed.
+6. Match undo, confirmation and authorization to impact, reversibility, privacy and domain obligations. A compensating action is not literal reversal.
+7. Make feedback truthful and proportionate: visible and programmatic state, meaningful announcements, no false success, no unnecessary interruption.
+8. Let visual craft serve content and hierarchy; accessibility, responsive behavior, user preferences and actual language/content constrain aesthetic choices.
+9. Simplify wording without simplifying away facts, conditions, units, uncertainty or consequences.
+10. Use defaults to reduce effort only when they serve users and preserve informed, discoverable choice.
+11. Treat prototypes as evidence about a hypothesis, not proof of production reliability. Verify real data, persistence, latency, failure and recovery contracts.
+12. Combine standards checks, manual/AT evaluation, task research, automated tests and operational evidence; never substitute one for all others.
+
+**Conflict-resolution order:** applicable law/safety/privacy/security; normative standards and platform contracts; observed user needs; system/data truth; validated interaction model; visual/content heuristics; personal preference or novelty. A lower-level preference cannot silently override a higher-level constraint.
+
+**Evidence labels:** mark each applied recommendation as normative, informative, research evidence, heuristic, governance or engineering contract. Record source/locator, scope, alternatives, test configuration, result and residual risk. Use “not tested” when no test occurred.
+
 ## Product framing and user research
 
 ### P01 — Begin with a concrete user task

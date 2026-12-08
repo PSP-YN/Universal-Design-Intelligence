@@ -77,13 +77,16 @@ A grid is a practical system for organizing visual information. It creates repea
 
 ### 7. Photography, illustration, and solid tint in the grid system
 
-**Core idea:** Images and tonal areas should participate in the same spatial logic as typography.
+**TOC locators:** photography, printed p. 97 (PDF physical p. 101); illustration, printed p. 99 (PDF physical p. 103); solid tint, printed p. 101 (PDF physical p. 105). The bilingual table of contents was visually checked on PDF physical page 9; all three chapter-opening pages and their text were compared with the synthesis.
 
-- Photographs, illustrations, and color fields can align with or span grid modules.
-- Their scale, crop, and placement affect hierarchy and the relationship between image and text.
-- Image treatment should preserve the intended meaning and visual balance.
+**Core idea:** Photographs, illustrations and tonal fields should be integrated into the same spatial order as typography, but their content and production constraints affect how that integration can be achieved.
 
-**Application:** Establish crop and aspect-ratio rules, image focal-point behavior, and caption relationships. For responsive interfaces, ensure that cropping does not remove meaningful content or context.
+- **Photography:** The source notes that photographs are often made without a known grid or final placement because photographers may not know the design context or reproduction size. Close collaboration can allow the photographer to compose against the designer's grid; the source describes using a grid drawing on the camera focusing screen or a physical grid construction. It explicitly acknowledges that this work is difficult and time-consuming.
+- **Photograph placement:** The illustrated examples show cut-out photographs stabilized by a backing colour area or bounded by a line border, and show a photograph combined with a colour area. These treatments connect the image to the grid and can make it visually dominant; they are options, not universal requirements.
+- **Illustration:** Drawings, statistics and tables are aligned to grid fields like photographs. For irregular cut-out illustrations, the source recommends placing them so the background corresponds to a grid field; a light halftone background can retain the illustration's character while integrating it into the layout. In colour printing, a solid tint may replace the halftone where appropriate.
+- **Solid tint with text:** When a colour field and text share the same lateral boundaries, text beginning and ending directly at the colour edge can look unsatisfactory. The source describes two alternatives: inset the text block slightly within the colour field, or extend the colour field beyond the text block. It says neither is entirely satisfactory in every case; choice depends on alignment with preceding and following lines.
+
+**Application:** Define image placement, crop, caption and background relationships as part of the layout system, but preserve subject meaning and production constraints. Treat the source's camera-grid workflow as a historical print-production example, not a required digital workflow. For digital layouts, establish responsive crop/focal-point behavior and verify that meaningful content is not lost. For text on tinted surfaces, test both inset text and extended colour-field treatments at actual output sizes; assess legibility, edge alignment and reading flow rather than mechanically copying either solution.
 
 ### 8. Practical examples — printed p. 104
 
